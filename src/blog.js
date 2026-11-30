@@ -14,7 +14,8 @@ function articleImage(image,title,eager){
  return `<img src="${esc(url.href)}" alt="${esc(image.altText||title)}" width="800" height="650" loading="${eager?'eager':'lazy'}" decoding="async">`;
 }
 function photo(article,eager=false){
- const primary=articleImage(article.image,article.title,eager);
+ const image=articleImage(article.image,article.title,eager);
+ const primary=article.image?.detail?`<span class="journal-photo-detail">${image}</span>`:image;
  const comparison=articleImage(article.comparisonImage,article.title,eager);
  return comparison?`<div class="journal-photo-pair">${primary}${comparison}</div>`:primary;
 }

@@ -10,14 +10,23 @@
     ],
     "isPublished": true,
     "image": {
-      "url": "https://cdn.shopify.com/s/files/1/0967/9559/0922/articles/1000007749.jpg?v=1795673975",
-      "altText": "Apfelbalsamico: Fünf Ideen, die über Salatsauce hinausgehen"
+      "url": "https://cdn.shopify.com/s/files/1/0967/9559/0922/files/1000007749.png?v=1792606864",
+      "altText": "Apfelbalsamico von Biottos Lädeli, 100 ml",
+      "width": 1254,
+      "height": 1254
     },
     "publishedAt": "2026-11-26T06:19:34Z",
     "purchase": [
       {
         "handle": "apfelbalsamico",
-        "title": "Apfelbalsamico"
+        "title": "Apfelbalsamico",
+        "size": "100 ml",
+        "image": {
+          "url": "https://cdn.shopify.com/s/files/1/0967/9559/0922/files/1000007749.png?v=1792606864",
+          "altText": "Apfelbalsamico von Biottos Lädeli, 100 ml",
+          "width": 1254,
+          "height": 1254
+        }
       }
     ]
   },
@@ -33,22 +42,40 @@
     "isPublished": true,
     "image": {
       "url": "https://cdn.shopify.com/s/files/1/0967/9559/0922/files/rn-image_picker_lib_temp_ff2a8155-abdd-460b-845d-4b608fc97d57.png?v=1791927478",
-      "altText": "Goldgelber Apfelessig von Biottos Lädeli in der Flasche"
+      "altText": "Apfelessig von Biottos Lädeli, 100 ml",
+      "width": 1254,
+      "height": 1254
     },
     "publishedAt": "2026-11-26T06:19:36Z",
     "purchase": [
       {
         "handle": "apfelessig",
-        "title": "Apfelessig"
+        "title": "Apfelessig",
+        "size": "100 ml",
+        "image": {
+          "url": "https://cdn.shopify.com/s/files/1/0967/9559/0922/files/rn-image_picker_lib_temp_ff2a8155-abdd-460b-845d-4b608fc97d57.png?v=1791927478",
+          "altText": "Apfelessig von Biottos Lädeli, 100 ml",
+          "width": 1254,
+          "height": 1254
+        }
       },
       {
         "handle": "apfelbalsamico",
-        "title": "Apfelbalsamico"
+        "title": "Apfelbalsamico",
+        "size": "100 ml",
+        "image": {
+          "url": "https://cdn.shopify.com/s/files/1/0967/9559/0922/files/1000007749.png?v=1792606864",
+          "altText": "Apfelbalsamico von Biottos Lädeli, 100 ml",
+          "width": 1254,
+          "height": 1254
+        }
       }
     ],
     "comparisonImage": {
-      "url": "https://cdn.shopify.com/s/files/1/0967/9559/0922/files/apfelbalsamico-500ml-vorderseite-weiss.png?v=1794947968",
-      "altText": "Apfelbalsamico von Biottos Lädeli"
+      "url": "https://cdn.shopify.com/s/files/1/0967/9559/0922/files/1000007749.png?v=1792606864",
+      "altText": "Apfelbalsamico von Biottos Lädeli, 100 ml",
+      "width": 1254,
+      "height": 1254
     }
   },
   {
@@ -62,14 +89,24 @@
     ],
     "isPublished": true,
     "image": {
-      "url": "https://cdn.shopify.com/s/files/1/0967/9559/0922/files/apfelbalsamico-500ml-rueckseite-weiss.png?v=1794947982",
-      "altText": "Rückseitenetikett des Apfelbalsamico von Biottos Lädeli"
+      "url": "https://cdn.shopify.com/s/files/1/0967/9559/0922/files/1000007749.png?v=1792606864",
+      "altText": "Ausschnitt des Etiketts der 100-ml-Apfelbalsamico-Flasche",
+      "width": 1254,
+      "height": 1254,
+      "detail": true
     },
     "publishedAt": "2026-11-26T06:19:38Z",
     "purchase": [
       {
         "handle": "apfelbalsamico",
-        "title": "Apfelbalsamico"
+        "title": "Apfelbalsamico",
+        "size": "100 ml",
+        "image": {
+          "url": "https://cdn.shopify.com/s/files/1/0967/9559/0922/files/1000007749.png?v=1792606864",
+          "altText": "Apfelbalsamico von Biottos Lädeli, 100 ml",
+          "width": 1254,
+          "height": 1254
+        }
       }
     ]
   },
