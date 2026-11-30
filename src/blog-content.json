@@ -45,7 +45,11 @@
         "handle": "apfelbalsamico",
         "title": "Apfelbalsamico"
       }
-    ]
+    ],
+    "comparisonImage": {
+      "url": "https://cdn.shopify.com/s/files/1/0967/9559/0922/files/apfelbalsamico-500ml-vorderseite-weiss.png?v=1794947968",
+      "altText": "Apfelbalsamico von Biottos Lädeli"
+    }
   },
   {
     "title": "Was in unserem Apfelbalsamico steckt",

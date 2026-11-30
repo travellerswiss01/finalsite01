@@ -8,10 +8,15 @@ export const plainText=value=>String(value||'').replace(/<[^>]*>/g,'').trim();
 // The checked-in editorial snapshot comes from the merchant's published Shopify articles.
 // Map Shopify links to this storefront's actual routes, without changing external links.
 export function localArticleBody(body){return body.replace(/href="\/products\//g,'href="/produkte/').replace(/href="\/collections\/all"/g,'href="/sortiment"').replace(/href="\/pages\/contact"/g,'href="/kontakt"');}
+function articleImage(image,title,eager){
+ if(!image?.url)return '';
+ const url=new URL(image.url);url.searchParams.set('width','800');
+ return `<img src="${esc(url.href)}" alt="${esc(image.altText||title)}" width="800" height="650" loading="${eager?'eager':'lazy'}" decoding="async">`;
+}
 function photo(article,eager=false){
- if(!article.image?.url)return '';
- const url=new URL(article.image.url);url.searchParams.set('width','800');
- return `<img src="${esc(url.href)}" alt="${esc(article.image.altText||article.title)}" width="800" height="650" loading="${eager?'eager':'lazy'}" decoding="async">`;
+ const primary=articleImage(article.image,article.title,eager);
+ const comparison=articleImage(article.comparisonImage,article.title,eager);
+ return comparison?`<div class="journal-photo-pair">${primary}${comparison}</div>`:primary;
 }
 function cards(items){return items.map(article=>`<article class="journal-card"><a class="journal-photo" href="${articleUrl(article)}" aria-label="${esc(article.title)}">${photo(article)}</a><div class="journal-card-copy"><p class="journal-kicker">${esc(article.tags[0]||'Aus dem Lädeli')}</p><h2><a href="${articleUrl(article)}">${esc(article.title)}</a></h2><p>${esc(plainText(article.summary))}</p><a class="journal-read" href="${articleUrl(article)}">Artikel lesen <span aria-hidden="true">↗</span></a></div></article>`).join('');}
 export function blogTeaser(){return `<section class="container journal-teaser" aria-labelledby="JournalTeaser"><div class="journal-heading"><div><p class="journal-kicker">GUTE IDEEN FÜR DEINEN ALLTAG</p><h2 id="JournalTeaser">Aus dem Lädeli</h2><p>Küchenideen, kleine Geschenke und ein Blick auf unsere Spezialitäten.</p></div><a class="journal-read" href="${BLOG_PATH}">Alle Artikel ansehen →</a></div><div class="journal-grid">${cards(articles.slice(0,3))}</div></section>`;}
