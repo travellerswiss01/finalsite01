@@ -161,7 +161,7 @@ export function createApp({store=createStorefront(),origin=process.env.PUBLIC_OR
     res.writeHead(200,{'Content-Type':'application/xml; charset=utf-8','Cache-Control':'public, max-age=300'});
     res.end(req.method==='HEAD'?undefined:xml);return;
    }
-   // Editorial routes do not depend on a Shopify catalog request.
+   // Keep the journal readable when Shopify is unavailable.
    if(pathname===BLOG_PATH||pathname===BLOG_PATH+'/'){
     if(pathname.endsWith('/')){res.writeHead(301,{Location:BLOG_PATH});res.end();return;}
     const content=view.shell(blogIndex(),{path:BLOG_PATH,title:'Aus dem Lädeli – Küchenideen & Geschichten',description:'Küchenideen mit Apfelbalsamico und Birnel, Geschenkideen aus dem Thurgau und Einblicke in unsere Spezialitäten.',origin:publicOrigin});
@@ -169,7 +169,9 @@ export function createApp({store=createStorefront(),origin=process.env.PUBLIC_OR
    }
    const article=articles.find(item=>articleUrl(item)===pathname);
    if(article){
-    const content=view.shell(articlePage(article),{path:pathname,title:article.title,description:plainText(article.summary),article,origin:publicOrigin});
+    let products=[];
+    if(req.method==='GET'&&article.purchase?.length){try{products=await store.catalog();}catch{ /* Product links remain usable as a fallback. */ }}
+    const content=view.shell(articlePage(article,view.articlePurchase(article.purchase,products)),{path:pathname,title:article.title,description:plainText(article.summary),article,origin:publicOrigin});
     res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'});res.end(req.method==='HEAD'?undefined:content);return;
    }
    // Scanner paths are not storefront pages: do not wake Shopify for a 404.

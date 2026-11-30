@@ -13,7 +13,13 @@
       "url": "https://cdn.shopify.com/s/files/1/0967/9559/0922/articles/1000007749.jpg?v=1795673975",
       "altText": "Apfelbalsamico: Fünf Ideen, die über Salatsauce hinausgehen"
     },
-    "publishedAt": "2026-11-26T06:19:34Z"
+    "publishedAt": "2026-11-26T06:19:34Z",
+    "purchase": [
+      {
+        "handle": "apfelbalsamico",
+        "title": "Apfelbalsamico"
+      }
+    ]
   },
   {
     "title": "Apfelessig oder Apfelbalsamico – was passt wozu?",
@@ -26,10 +32,20 @@
     ],
     "isPublished": true,
     "image": {
-      "url": "https://cdn.shopify.com/s/files/1/0967/9559/0922/articles/1000007749_2fd830fd-695b-4658-ab19-264b9eb95240.jpg?v=1795673977",
-      "altText": "Apfelessig oder Apfelbalsamico – was passt wozu?"
+      "url": "https://cdn.shopify.com/s/files/1/0967/9559/0922/files/rn-image_picker_lib_temp_ff2a8155-abdd-460b-845d-4b608fc97d57.png?v=1791927478",
+      "altText": "Goldgelber Apfelessig von Biottos Lädeli in der Flasche"
     },
-    "publishedAt": "2026-11-26T06:19:36Z"
+    "publishedAt": "2026-11-26T06:19:36Z",
+    "purchase": [
+      {
+        "handle": "apfelessig",
+        "title": "Apfelessig"
+      },
+      {
+        "handle": "apfelbalsamico",
+        "title": "Apfelbalsamico"
+      }
+    ]
   },
   {
     "title": "Was in unserem Apfelbalsamico steckt",
@@ -42,10 +58,16 @@
     ],
     "isPublished": true,
     "image": {
-      "url": "https://cdn.shopify.com/s/files/1/0967/9559/0922/articles/1000007749_329c32ba-37ba-4447-982a-788438b5b74b.jpg?v=1795673979",
-      "altText": "Was in unserem Apfelbalsamico steckt"
+      "url": "https://cdn.shopify.com/s/files/1/0967/9559/0922/files/apfelbalsamico-500ml-rueckseite-weiss.png?v=1794947982",
+      "altText": "Rückseitenetikett des Apfelbalsamico von Biottos Lädeli"
     },
-    "publishedAt": "2026-11-26T06:19:38Z"
+    "publishedAt": "2026-11-26T06:19:38Z",
+    "purchase": [
+      {
+        "handle": "apfelbalsamico",
+        "title": "Apfelbalsamico"
+      }
+    ]
   },
   {
     "title": "Ein kleines Mitbringsel aus dem Thurgau",
@@ -60,7 +82,13 @@
       "url": "https://cdn.shopify.com/s/files/1/0967/9559/0922/articles/balsamico-duo-2x100ml-weiss.jpg?v=1795673981",
       "altText": "Ein kleines Mitbringsel aus dem Thurgau"
     },
-    "publishedAt": "2026-11-26T06:19:40Z"
+    "publishedAt": "2026-11-26T06:19:40Z",
+    "purchase": [
+      {
+        "handle": "balsamico-duo",
+        "title": "Balsamico-Duo"
+      }
+    ]
   },
   {
     "title": "Birnel in der Küche: Vier einfache Ideen",
@@ -76,7 +104,13 @@
       "url": "https://cdn.shopify.com/s/files/1/0967/9559/0922/articles/birnel-250g-vorne-weiss.jpg?v=1795673984",
       "altText": "Birnel in der Küche: Vier einfache Ideen"
     },
-    "publishedAt": "2026-11-26T06:19:42Z"
+    "publishedAt": "2026-11-26T06:19:42Z",
+    "purchase": [
+      {
+        "handle": "birnel",
+        "title": "Birnel"
+      }
+    ]
   },
   {
     "title": "Für gemütliche Wintertage: Ein Blick ins Lädeli",
@@ -92,6 +126,16 @@
       "url": "https://cdn.shopify.com/s/files/1/0967/9559/0922/articles/weihnachtspunsch-500ml-vorderseite-weiss.jpg?v=1795673986",
       "altText": "Für gemütliche Wintertage: Ein Blick ins Lädeli"
     },
-    "publishedAt": "2026-11-26T06:19:45Z"
+    "publishedAt": "2026-11-26T06:19:45Z",
+    "purchase": [
+      {
+        "handle": "weihnachtspunsch",
+        "title": "Weihnachtspunsch"
+      },
+      {
+        "handle": "quittenpunsch",
+        "title": "Quittenpunsch"
+      }
+    ]
   }
 ]
