@@ -92,7 +92,7 @@ test('homepage local business schema includes verified address, phone and openin
  assert.equal(store.address.streetAddress,'Hauptstrasse 90');assert.equal(store.address.postalCode,'8357');
  assert.equal(store.address.addressLocality,'Guntershausen');assert.equal(store.address.addressCountry,'CH');
  assert.equal(store.openingHoursSpecification[0].opens,'08:00');
- assert.equal(store.openingHoursSpecification[0].closes,'22:00');
+ assert.equal(store.openingHoursSpecification[0].closes,'21:00');
  assert.deepEqual(store.openingHoursSpecification[0].dayOfWeek,['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']);
  assert.equal(organization.email,'biottoslaedeli@gmail.com');
  assert.equal(organization.telephone,'+41523653658');
