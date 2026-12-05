@@ -51,7 +51,7 @@ function nav(path){return `<ul class="nav-list"><li><a href="/" ${path==='/'?'ar
 const pickupFaq=[
  {question:'Wo befindet sich Biottos Lädeli?',answer:'An der Hauptstrasse 90 in Maischhausen (Gemeinde Aadorf), Postort 8357 Guntershausen im Thurgau.'},
  {question:'Wann ist die Abholung möglich?',answer:'Montag bis Samstag von 08:00 bis 21:00 Uhr. Sonntag geschlossen.'},
- {question:'Ist Biottos Lädeli ein Selbstbedienungsladen?',answer:'Ja, du kannst vor Ort selbstständig einkaufen. Bei Fragen ist eine Ansprechperson telefonisch erreichbar.'},
+ {question:'Wie funktioniert die Abholung?',answer:'Bestell online. Sobald deine Bestellung bereit ist, kannst du sie in Guntershausen abholen.'},
  {question:'Sind individuelle Geschenke für Firmen möglich?',answer:'Ja. Für Firmengeschenke und persönliche Geschenkharasse kannst du uns über die Kontaktseite eine Anfrage senden.'}
 ];
 const policyNames={privacyPolicy:['datenschutz','Datenschutz'],refundPolicy:['rueckgabe','Rückgabe'],termsOfService:['agb','AGB'],shippingPolicy:['versand','Versand und Abholung']};
@@ -63,7 +63,7 @@ export function shell(content,{path='/',title='Geschenke aus dem Thurgau',descri
  const imageUrl=article?.image?.url||product?.featuredImage?.url||origin+'/assets/hero.jpg';
  const structuredData=[];
  if(status===200){
-  if(path==='/')structuredData.push({'@context':'https://schema.org','@type':'Store','@id':origin+'/#store',name:BRAND,url:origin+'/',email:EMAIL,telephone:PHONE,description:'Selbstbedienungsladen in Maischhausen (Gemeinde Aadorf, Thurgau) mit regionalen Spezialitäten und Geschenkharassen.',address:{'@type':'PostalAddress',streetAddress:'Hauptstrasse 90',postalCode:'8357',addressLocality:'Guntershausen',addressRegion:'Thurgau',addressCountry:'CH'},openingHoursSpecification:[{'@type':'OpeningHoursSpecification',dayOfWeek:['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],opens:'08:00',closes:'21:00'}]});
+  if(path==='/')structuredData.push({'@context':'https://schema.org','@type':'Store','@id':origin+'/#store',name:BRAND,url:origin+'/',email:EMAIL,telephone:PHONE,description:'Lädeli in Maischhausen (Gemeinde Aadorf, Thurgau) mit regionalen Spezialitäten, Geschenkkörben und Abholung von Onlinebestellungen.',address:{'@type':'PostalAddress',streetAddress:'Hauptstrasse 90',postalCode:'8357',addressLocality:'Guntershausen',addressRegion:'Thurgau',addressCountry:'CH'},openingHoursSpecification:[{'@type':'OpeningHoursSpecification',dayOfWeek:['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],opens:'08:00',closes:'21:00'}]});
   if(path==='/')structuredData.push({'@context':'https://schema.org','@type':'Organization','@id':origin+'/#organization',name:BRAND,url:origin+'/',email:EMAIL,telephone:PHONE,logo:origin+'/assets/logo.png'},{'@context':'https://schema.org','@type':'WebSite',name:BRAND,url:origin+'/',inLanguage:'de-CH'});
   if(path==='/kontakt')structuredData.push({'@context':'https://schema.org','@type':'FAQPage',mainEntity:pickupFaq.map(({question,answer})=>({'@type':'Question',name:question,acceptedAnswer:{'@type':'Answer',text:answer}}))});
   if(article)structuredData.push({'@context':'https://schema.org','@type':'BlogPosting',headline:article.title,datePublished:article.publishedAt,author:{'@type':'Organization',name:BRAND},publisher:{'@type':'Organization',name:BRAND},mainEntityOfPage:canonical,image:article.image?.url});
