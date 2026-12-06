@@ -3,6 +3,16 @@ import * as queries from './queries.js';
 export class StorefrontError extends Error {
   constructor(message, status = 502, details = []) { super(message); this.status = status; this.details = details; }
 }
+// Keep the former 450 ml SKU in Shopify for order history, not in this shop.
+function publishedProduct(product){
+ const variants=product.variants.nodes;
+ if(product.handle!=='tomatensauce')return {...product,variants,images:product.images.nodes};
+ const current=variants.filter(v=>/^500\s*ml$/i.test(v.title.trim()));
+ if(!current.length)return null;
+ return {...product,variants:current,availableForSale:current.some(v=>v.availableForSale),
+  title:'Tomatensauce 500 ml',description:'Hausgemachte Tomatensauce aus sonnengereiften Thurgauer Tomaten. Inhalt: 500 ml.',
+  featuredImage:current[0].image||product.featuredImage,images:product.images.nodes};
+}
 export function createStorefront({domain = process.env.SHOPIFY_STORE_DOMAIN || 'biottoslaedeli.myshopify.com', version = process.env.SHOPIFY_API_VERSION || '2026-10', token = process.env.SHOPIFY_STOREFRONT_TOKEN, fetchImpl = fetch, cacheMs = 30000} = {}) {
   if (!/^[a-z0-9][a-z0-9-]*\.myshopify\.com$/i.test(domain)) throw new Error('Ungültige Shopify-Domain.');
   if (!/^20\d{2}-(01|04|07|10)$/.test(version)) throw new Error('Ungültige API-Version.');
@@ -37,7 +47,8 @@ export function createStorefront({domain = process.env.SHOPIFY_STORE_DOMAIN || '
           variantAfter = next.product.variants.pageInfo.hasNextPage ? next.product.variants.pageInfo.endCursor : null;
         }
         if (!product.variants.nodes.length) continue;
-        products.push({...product,variants:product.variants.nodes,images:product.images.nodes});
+        const normalized=publishedProduct(product);
+        if(normalized) products.push(normalized);
       }
       after = connection.pageInfo.hasNextPage ? connection.pageInfo.endCursor : null;
       if (after && cursors.has(after)) throw new StorefrontError('Der Katalog konnte nicht vollständig geladen werden.');

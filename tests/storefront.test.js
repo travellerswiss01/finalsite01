@@ -27,3 +27,14 @@ test('cart note mutation stores the Shopify order note with the right variables'
  assert.equal(result.cart.note,note);
 });
 test('invalid store domains cannot turn the API proxy into an arbitrary URL proxy',()=>assert.throws(()=>createStorefront({domain:'attacker.example'}),/Domain/));
+test('tomato sauce only offers the priced 500 ml SKU and reflects its availability',async()=>{
+ const source={...catalogProduct,handle:'tomatensauce',variants:{nodes:[
+  {...catalogProduct.variants.nodes[0],id:'gid://shopify/ProductVariant/450',title:'450 ml',availableForSale:true},
+  {...catalogProduct.variants.nodes[0],id:'gid://shopify/ProductVariant/500',title:'500 ml',availableForSale:false,price:{amount:'7.00',currencyCode:'CHF'}}
+ ],pageInfo:{hasNextPage:false}}};
+ const [p]=await createStorefront({fetchImpl:async()=>respond({products:{nodes:[source],pageInfo:{hasNextPage:false}}})}).catalog();
+ assert.equal(p.title,'Tomatensauce 500 ml');
+ assert.deepEqual(p.variants.map(v=>v.id),['gid://shopify/ProductVariant/500']);
+ assert.equal(p.variants[0].price.amount,'7.00');
+ assert.equal(p.availableForSale,false);
+});
