@@ -123,8 +123,15 @@ document.addEventListener('change',async e=>{
  if(e.target.matches('[data-variant-select]')){
   const option=e.target.selectedOptions[0];const root=e.target.closest('.imagefilm-shop')||e.target.closest('.product-detail')||e.target.closest('.product-card');root.querySelector('[data-price]').textContent=option.dataset.price;
   const gallery=root.querySelector('[data-product-gallery]');
-  if(gallery){const thumb=[...gallery.querySelectorAll('[data-gallery-image]')].find(item=>item.dataset.galleryImage===option.dataset.image);if(thumb)thumb.click();}
-  else{const image=root.querySelector('.detail-main-image')||root.querySelector('.product-image img');if(image&&option.dataset.image){image.removeAttribute('srcset');image.src=option.dataset.image;image.alt=option.dataset.alt||image.alt;}}
+  if(gallery){
+   const thumbs=[...gallery.querySelectorAll('[data-gallery-image]')];
+   const size=option.dataset.gallerySize||'';
+   gallery.dataset.selectedSize=size;
+   const sameSize=thumbs.filter(item=>item.dataset.gallerySize===size);
+   const thumb=size?(sameSize.find(item=>item.dataset.galleryLabel.endsWith('Vorderseite'))||sameSize[0]||thumbs[0]):thumbs.find(item=>item.dataset.galleryImage===option.dataset.image)||thumbs[0];
+   if(thumb) showGalleryPhoto(gallery,thumb);
+  }
+  else{const image=root.querySelector('.detail-main-image,.product-image img,.imagefilm-product');if(image&&option.dataset.image){image.removeAttribute('srcset');image.src=option.dataset.image;image.alt=option.dataset.alt||image.alt;} const note=root.querySelector('[data-card-image-note]');if(note){note.textContent=option.dataset.imageNote||'';note.hidden=!note.textContent;}}
   const button=e.target.closest('form').querySelector('button[type="submit"]');
   if(button){button.disabled=option.dataset.available!=='true';button.textContent=option.dataset.pricePending==='true'?'Preis folgt':button.disabled?'Ausverkauft':button.dataset.purchaseLabel||'In den Warenkorb';}
  }
@@ -548,14 +555,27 @@ if(offerCarousel){
 }
 
 
-// Keep front/back image selection independent of the purchasable variant.
+// A gallery click only changes the photo, never the cart selection.
+function showGalleryPhoto(gallery,thumb){
+ const image=gallery.querySelector('.detail-main-image');
+ const small=thumb.querySelector('img');
+ const source=new URL(thumb.dataset.galleryImage);
+ source.searchParams.set('width',1200);
+ image.src=source.href;
+ if(small.srcset) image.srcset=small.srcset; else image.removeAttribute('srcset');
+ image.alt=thumb.dataset.galleryAlt;
+ gallery.querySelector('[data-gallery-full]').href=thumb.dataset.galleryImage;
+ gallery.querySelector('[data-gallery-caption]').textContent=thumb.dataset.galleryLabel;
+ const note=gallery.querySelector('[data-gallery-note]');
+ const selected=gallery.dataset.selectedSize, shown=thumb.dataset.gallerySize;
+ const hasMatchingPhoto=[...gallery.querySelectorAll('[data-gallery-image]')].some(item=>item.dataset.gallerySize===selected);
+ note.textContent=selected&&selected!==shown?(hasMatchingPhoto?`Ausgewählt: ${selected}. Abgebildet: ${shown||thumb.dataset.galleryLabel}.`:`Kein Foto für ${selected}. Abgebildet: ${shown||thumb.dataset.galleryLabel}.`):'';
+ note.hidden=!note.textContent;
+ gallery.querySelectorAll('[data-gallery-image]').forEach(item=>{if(item===thumb)item.setAttribute('aria-current','true');else item.removeAttribute('aria-current');});
+}
 document.addEventListener('click',event=>{
  const thumb=event.target.closest('[data-gallery-image]');if(!thumb)return;
  if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
  event.preventDefault();
- const gallery=thumb.closest('[data-product-gallery]');const image=gallery.querySelector('.detail-main-image');
- image.removeAttribute('srcset');image.src=thumb.dataset.galleryImage;image.alt=thumb.dataset.galleryAlt;
- gallery.querySelector('[data-gallery-full]').href=thumb.dataset.galleryImage;
- gallery.querySelector('[data-gallery-caption]').textContent=thumb.dataset.galleryLabel;
- gallery.querySelectorAll('[data-gallery-image]').forEach(item=>{if(item===thumb)item.setAttribute('aria-current','true');else item.removeAttribute('aria-current');});
+ showGalleryPhoto(thumb.closest('[data-product-gallery]'),thumb);
 });
