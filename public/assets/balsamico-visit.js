@@ -1,6 +1,24 @@
-(()=>{const form=document.getElementById('BtDegustationForm');if(!form)return;
- form.addEventListener('submit',event=>{event.preventDefault();if(!form.reportValidity())return;
- const data=new FormData(form);const group=String(data.get('people')||'');if(!/^(?:[1-9]|10)$/.test(group))return;
- const body=['Guten Tag Biottos Lädeli','','Ich interessiere mich für eine private Balsamico-Degustation.','','Anzahl Personen: '+group,'Wunschtermin: '+String(data.get('date')||'').trim(),'','Freundliche Grüsse'].join(String.fromCharCode(10));
- window.location.href='mailto:'+form.dataset.recipient+'?subject='+form.dataset.subject+'&body='+encodeURIComponent(body);
- });form.hidden=false;})();
+(()=>{
+ const form=document.getElementById('BtDegustationForm');
+ const date=document.getElementById('BtDegustationDate');
+ if(!form||!date)return;
+ date.removeAttribute('placeholder');
+ date.removeAttribute('maxlength');
+ date.type='date';
+ const today=()=>{const parts=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{
+  timeZone:'Europe/Zurich',year:'numeric',month:'2-digit',day:'2-digit'
+ }).formatToParts(new Date()).map(part=>[part.type,part.value]));
+ return parts.year+'-'+parts.month+'-'+parts.day;};
+ const setMin=()=>{date.min=today();};
+ setMin();date.addEventListener('focus',setMin);
+ form.addEventListener('submit',event=>{
+  event.preventDefault();setMin();if(!form.reportValidity())return;
+  const data=new FormData(form);const group=String(data.get('people')||'');if(!/^(?:[1-9]|10)$/.test(group))return;
+  const selected=String(data.get('date')||'');
+  if(selected&&(!/^\d{4}-\d{2}-\d{2}$/.test(selected)||selected<date.min))return;
+  const body=['Guten Tag Biottos Lädeli','','Ich interessiere mich für eine private Balsamico-Degustation.','','Anzahl Personen: '+group];
+  if(selected)body.push('Wunschtermin: '+selected.split('-').reverse().join('.'));
+  body.push('','Freundliche Grüsse');
+  window.location.href='mailto:'+form.dataset.recipient+'?subject='+form.dataset.subject+'&body='+encodeURIComponent(body.join('\n'));
+ });form.hidden=false;
+})();
