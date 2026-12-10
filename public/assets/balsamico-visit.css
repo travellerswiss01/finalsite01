@@ -1,0 +1,17 @@
+#degustation{background:#f6f0e5;color:#22372b;border-bottom:1px solid #e4dac8;scroll-margin-top:1rem}
+ .bt-degu-wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(22px,5vw,68px);align-items:center;max-width:1240px;margin:auto;padding:clamp(24px,4vw,64px) clamp(20px,5vw,68px)}
+ #degustation .bt-degu-eyebrow{text-transform:uppercase;font-size:.76rem;letter-spacing:.12em;font-weight:700;color:#594223;margin:0 0 12px}
+ #DegustationTitle{font:600 clamp(2.25rem,6vw,5rem)/1 Georgia,serif;letter-spacing:-.045em;color:#173226;margin:0;overflow-wrap:break-word}
+ #degustation .bt-degu-story{font:500 clamp(1.25rem,2.5vw,2rem)/1.16 Georgia,serif;color:#664623;margin:12px 0}
+ #degustation p{line-height:1.5;max-width:52ch}.bt-degu-facts{font-weight:700;margin:12px 0 16px}
+ .bt-degu-request summary,.bt-degu-button{display:inline-flex;min-height:46px;padding:10px 16px;align-items:center;gap:12px;background:#244532;color:#fff;border:1px solid #244532;border-radius:3px;cursor:pointer;font:inherit;font-weight:700;text-decoration:none}
+ .bt-degu-request summary{list-style:none}.bt-degu-request summary::-webkit-details-marker{display:none}.bt-degu-request[open] summary span{transform:rotate(45deg)}
+ #degustation :focus-visible{outline:2px solid #765426;outline-offset:3px}.bt-degu-links{display:flex;flex-wrap:wrap;gap:7px 20px;margin-top:8px}.bt-degu-links a{display:inline-flex;align-items:center;min-height:44px;color:#284432;text-underline-offset:3px}
+ .bt-degu-photo{margin:0;min-width:0}.bt-degu-photo img{display:block;width:100%;height:auto;max-height:370px;object-fit:contain;mix-blend-mode:multiply}
+ .bt-degu-panel{margin:12px 0 0;padding:15px;max-width:430px;background:#fcfaf6;border:1px solid #d9cab3;border-radius:3px;overflow-wrap:anywhere}
+ .bt-degu-panel label{display:block;font-weight:650;margin:8px 0 4px}.bt-degu-panel label span{font-weight:400}.bt-degu-panel input,.bt-degu-panel select{min-height:44px;box-sizing:border-box;width:100%;padding:8px 10px;border:1px solid #8a8173;border-radius:3px;background:#fff;color:#22372b;font:inherit;font-size:1rem}
+ .bt-degu-panel form{margin-bottom:11px}.bt-degu-panel button{margin-top:10px}.bt-degu-panel p{margin:7px 0}.bt-degu-panel [hidden]{display:none!important}.bt-degu-panel a{color:#244532;text-decoration:underline}
+ .bt-degu-history{max-width:1240px;margin:auto;padding:18px clamp(20px,5vw,68px) 22px;display:grid;gap:12px 46px;grid-template-columns:1fr 1fr;border-top:1px solid #d9cab3}
+ #degustation .bt-degu-history h2{font:500 clamp(1.3rem,2.7vw,2rem)/1.15 Georgia,serif;color:#664623;margin:0 0 5px}
+ #degustation .bt-degu-history p{margin:0}
+ @media(max-width:749px){.bt-degu-wrap,.bt-degu-history{grid-template-columns:1fr}.bt-degu-photo img{max-height:200px}.bt-degu-wrap{gap:12px}}
