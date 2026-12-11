@@ -272,21 +272,21 @@
 .bt-vinegar-near-hero .bt-vinegar-purchase{position:relative;inset:auto;display:grid;grid-template-rows:auto 1fr;height:100%;padding:0;border-radius:6px;text-decoration:none}
 .bt-vinegar-near-hero .bt-vinegar-stage{position:relative;display:block;height:calc(var(--bt-bottle-height) + 16px);overflow:hidden;transition:transform .24s cubic-bezier(.2,.65,.3,1)}
 .bt-vinegar-near-hero .bt-vinegar-tile .bt-vinegar-stage>img{position:absolute;top:auto;left:50%;bottom:8px;display:block;width:calc(var(--bt-bottle-height) * var(--bt-photo-scale));height:auto;max-width:none;aspect-ratio:1;object-fit:contain;transform:translate(var(--bt-photo-x),var(--bt-photo-y));transform-origin:center;mix-blend-mode:multiply}
-.bt-vinegar-near-hero .bt-vinegar-name{display:block;align-self:start;padding:3px 6px 11px;line-height:1.24;font-size:clamp(.75rem,2.7vw,.98rem);font-weight:690;text-wrap:balance;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:#837353;text-underline-offset:.22em;transition:text-decoration-color .2s}
+.bt-vinegar-near-hero .bt-vinegar-name{display:block;align-self:start;padding:3px 4px 11px;line-height:1.24;font-size:clamp(.69rem,2.85vw,.98rem);font-weight:690;text-wrap:balance}
 .bt-vinegar-near-hero .vinegar-detail-grid{--bt-bottle-height:clamp(108px,28vw,285px);grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,2vw,20px);margin-top:8px}
 .bt-vinegar-near-hero .vinegar-detail-grid .bt-vinegar-tile{height:auto;min-width:0;container-type:normal;position:static;background:#fff}
 .bt-vinegar-near-hero .vinegar-detail-grid .bt-vinegar-purchase{height:auto}
 .bt-vinegar-near-hero .bt-vinegar-purchase:focus-visible{outline:2px solid #244532;outline-offset:2px}
 @media(hover:hover) and (pointer:fine){
  .bt-vinegar-near-hero .bt-vinegar-purchase:hover .bt-vinegar-stage{transform:translateY(-3px)}
- .bt-vinegar-near-hero .bt-vinegar-purchase:hover .bt-vinegar-name{text-decoration-color:currentColor}
+ .bt-vinegar-near-hero .bt-vinegar-purchase:hover .bt-vinegar-product-name{text-decoration-color:currentColor}
 }
 .bt-vinegar-near-hero .bt-vinegar-purchase:active .bt-vinegar-stage{transform:scale(.98)}
 @media(max-width:749px){
  .bt-vinegar-near-hero{--bt-bottle-height:clamp(82px,27vw,138px);padding-inline:17px}
 }
 @media(prefers-reduced-motion:reduce){
- .bt-vinegar-near-hero .bt-vinegar-purchase .bt-vinegar-stage,.bt-vinegar-near-hero .bt-vinegar-purchase .bt-vinegar-name{transition:none}
+ .bt-vinegar-near-hero .bt-vinegar-purchase .bt-vinegar-stage,.bt-vinegar-near-hero .bt-vinegar-purchase .bt-vinegar-product-name{transition:none}
  .bt-vinegar-near-hero .bt-vinegar-purchase:is(:hover,:active) .bt-vinegar-stage{transform:none}
 }
 
@@ -317,6 +317,11 @@
 }
 
 /* Fine champagne edging frames the collection without tinting the original images. */
-.bt-season-gift{border-color:#bca475;background:#fcfaf6}
+.bt-season-gift{border:2px solid #a9894e;background:#fcfaf6}
 .bt-season-gift>div{padding:clamp(14px,2vw,26px)}
 .bt-season-gift h2{color:#25372a;letter-spacing:-.02em}
+
+/* The card stays clickable; reserve two name lines so the volumes line up. */
+.bt-vinegar-near-hero .bt-vinegar-product-name{display:block;min-block-size:2.48em;overflow-wrap:anywhere;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:#837353;text-underline-offset:.22em;transition:text-decoration-color .2s}
+.bt-vinegar-near-hero .bt-vinegar-volume{display:block;margin-top:3px;color:#5d6358;font-size:.88em;font-weight:500;text-decoration:none}
+@media(prefers-reduced-motion:reduce){.bt-vinegar-near-hero .bt-vinegar-product-name{transition:none}}
