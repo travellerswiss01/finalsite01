@@ -185,8 +185,8 @@ function thurgauerChoerbli(products){
  <div class="bt-choerbli-actions">${basketReady?`<strong class="bt-choerbli-price">${productPrice(basket)}</strong>`:''}${hostedBasketOrder(basket,'Chörbli in den Warenkorb')}</div></div></section>`;
 }
 const featuredGiftBaskets=[
- {handle:'thurgauer-apfelharass',title:'Thurgauer Apfelharass',photo:'https://cdn.shopify.com/s/files/1/0967/9559/0922/files/thurgauer-apfelharass.jpg?v=1797018038',contents:'Apfelsaft, Öpfelessig und Öpfelbalsamico, dazu gedörrte Zwetschgen.'},
- {handle:'thurgauer-festtags-harass',title:'Thurgauer Festtags-Harass',photo:'https://cdn.shopify.com/s/files/1/0967/9559/0922/files/thurgauer-festtags-harass.jpg?v=1797018038',contents:'Quittenpunsch, Birnensaft, Birnel, hausgemachte Brezeli und Apfelbalsamico.'}
+ {handle:'thurgauer-apfelharass',title:'Thurgauer Apfelharass',photo:'https://cdn.shopify.com/s/files/1/0967/9559/0922/files/thurgauer-apfelharass.jpg?v=1797018038',intro:'Vier Spezialitäten rund um den Thurgauer Apfel.',contents:[['Biottos Apfelsaft'],['Öpfelessig','apfelessig','100ml'],['Öpfelbalsamico','apfelbalsamico','100ml'],['Gedörrte Zwetschgen']]},
+ {handle:'thurgauer-festtags-harass',title:'Thurgauer Festtags-Harass',photo:'https://cdn.shopify.com/s/files/1/0967/9559/0922/files/thurgauer-festtags-harass.jpg?v=1797018038',intro:'Fünf Spezialitäten für festliche Genussmomente.',contents:[['Quittenpunsch','quittenpunsch'],['Birnensaft'],['Birnel','birnel','250g'],['Hausgemachte Brezeli'],['Apfelbalsamico','apfelbalsamico']]}
 ];
 function hostedBasketOrder(product,label){
  const variant=product?.variants?.find(isPurchasable);
@@ -198,7 +198,7 @@ function seasonalGiftBaskets(products){
  return `<section class="container bt-season-gifts" id="weitere-harasse" aria-label="Weitere Thurgauer Geschenke">${featuredGiftBaskets.map(item=>{
   const product=products.find(p=>p.handle===item.handle);
   const ready=product?.variants.some(isPurchasable);
-  return `<article class="bt-season-gift" id="${escape(item.handle)}"><figure>${image({url:item.photo,width:1536,height:2048},{title:item.title,width:600,sizes:'(min-width: 750px) 45vw, 90vw'})}</figure><div><h2>${escape(item.title)}</h2><p>${escape(item.contents)}</p>${ready?`<p data-price>${productPrice(product)}</p>`:''}${hostedBasketOrder(product,'In den Warenkorb')}</div></article>`;
+  return `<article class="bt-season-gift" id="${escape(item.handle)}"><figure>${image({url:item.photo,width:1536,height:2048},{title:item.title,width:600,sizes:'(min-width: 750px) 45vw, 90vw'})}</figure><div><h2>${escape(item.title)}</h2><p>${escape(item.intro)}</p><details class="bt-choerbli-contents"><summary>Inhalt ansehen</summary><ul aria-label="Inhalt: ${escape(item.title)}">${item.contents.map(([name,handle,size])=>{const product=handle&&products.find(p=>p.handle===handle);const exact=size&&product?.variants?.find(v=>v.title.replace(/\s/g,'').toLowerCase()===size);const target=product&&(!size||exact)?productUrl(product)+(exact?'?variant='+encodeURIComponent(exact.id.split('/').pop()):''):'';return `<li>${target?`<a href="${escape(target)}">${escape(name)}</a>`:escape(name)}</li>`;}).join('')}</ul></details>${ready?`<p data-price>${productPrice(product)}</p>`:''}${hostedBasketOrder(product,'In den Warenkorb')}</div></article>`;
  }).join('')}</section>`;
 }
 export function home(products){
