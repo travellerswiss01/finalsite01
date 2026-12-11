@@ -100,3 +100,34 @@
 .featured .inquiry-card .gift-description{margin:0 0 12px}
 .featured .inquiry-card .button{background:#234531;color:#fff;min-height:46px}
 .featured .inquiry-card .button:hover{background:#153426;color:#fff}
+
+/* Thurgauer Chörbli: one genuine basket photo and a legible contents list. */
+.bt-choerbli{margin-block:clamp(14px,4vw,44px);display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:0;background-clip:content-box;align-items:stretch;scroll-margin-top:20px}
+.bt-choerbli-main{margin:0;min-width:0;position:relative;background:#eee6d7;overflow:hidden;border-radius:8px 0 0 8px;min-height:340px}
+.bt-choerbli-main>img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:54% 67%}
+.bt-choerbli-copy{min-width:0;padding:clamp(18px,3vw,36px);background:#f6f0e5;border:1px solid #ded3bf;border-radius:0 8px 8px 0;color:#1d372b}
+.bt-choerbli-copy h2{margin:0;font-size:clamp(1.65rem,4vw,2.85rem);line-height:1.08;text-wrap:balance}
+.bt-choerbli-intro{margin:8px 0 16px;font-size:.96rem}
+.bt-choerbli-items{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0;padding:0}
+.bt-choerbli-items li{min-width:0;display:grid;grid-template-columns:62px minmax(0,1fr);gap:6px 8px;align-items:center;background:#fffdf9;border:1px solid #e7ddcd;border-radius:5px;padding:6px;font-size:.86rem;line-height:1.19}
+.bt-choerbli-items strong,.bt-choerbli-items small{display:block;color:inherit;overflow-wrap:anywhere}
+.bt-choerbli-items small{margin-top:4px;color:#5a4d37;font-size:.78rem}
+.bt-choerbli-thumb{height:68px;display:grid;place-items:center;position:relative;overflow:hidden;border-radius:3px;isolation:isolate;background:white}
+.bt-choerbli-thumb>img{display:block;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.bt-choerbli-jar{position:absolute;inset:0;overflow:hidden}
+.bt-choerbli-jar img{display:block;position:absolute;width:clamp(265px,480%,315px);max-width:none;height:auto;left:50%;top:51%;transform:translate(-60%,-50%)}
+.bt-choerbli-actions{display:flex;gap:8px 18px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.bt-choerbli-actions a:not(.bt-degu-button){padding-block:12px;text-underline-offset:3px}
+.bt-choerbli-actions .bt-degu-button:hover{color:#fff;background:#173226}
+@media(max-width:799px){
+ .bt-choerbli{grid-template-columns:1fr}
+ .bt-choerbli-main{min-height:0;aspect-ratio:1.32;border-radius:8px 8px 0 0}
+ .bt-choerbli-copy{border-radius:0 0 8px 8px;padding:15px}
+ .bt-choerbli-items li{grid-template-columns:1fr;align-content:start;gap:5px;text-align:center;font-size:.85rem}
+ .bt-choerbli-thumb{height:76px}
+ .bt-choerbli-jar img{width:clamp(330px,400%,455px)}
+}
+.bt-vinegar-home .vinegar-lineup{align-items:stretch}
+.bt-choerbli-jar img{transform:translate(-60%,-54%)}
+.bt-choerbli-thumb>img{position:absolute;inset:0;max-width:100%;object-position:center}
+@media(max-width:799px){.bt-choerbli-thumb{height:86px}}
