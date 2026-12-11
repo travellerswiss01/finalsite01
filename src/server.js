@@ -36,6 +36,7 @@ async function readJson(req){
 }
 const validQuantity=q=>Number.isInteger(q)&&q>=1&&q<=250;
 const validVariantId=id=>typeof id==='string'&&/^gid:\/\/shopify\/ProductVariant\/\d+$/.test(id);
+const validLineId=id=>typeof id==='string'&&id.startsWith('gid://shopify/CartLine/')&&id.length<=1000;
 export function normalizeGreetingCard(value){
  if(value===undefined)return '';
  if(typeof value!=='string'||value.length>500)throw new StorefrontError('Der Grusstext darf höchstens 500 Zeichen lang sein.',400);
@@ -46,6 +47,28 @@ export function normalizeCartAddLines(body){
  if(!lines||lines.length<1||lines.length>50)throw new StorefrontError('Bitte wähle 1 bis 50 Produkte für dein Geschenk.',400);
  for(const line of lines){if(!line||!validVariantId(line.merchandiseId)||!validQuantity(line.quantity))throw new StorefrontError('Bitte prüfe Produktauswahl und Mengen.',400);}
  return lines.map(line=>({merchandiseId:line.merchandiseId,quantity:line.quantity}));
+}
+function normalizeCartUpdateLines(body){
+ const input=body.lines===undefined?[{id:body.lineId,quantity:body.quantity}]:body.lines;
+ if(!Array.isArray(input)||!input.length||input.length>250)throw new StorefrontError('Bitte prüfe die Warenkorbpositionen.',400);
+ const ids=new Set();
+ return input.map(line=>{
+  if(!line||!validLineId(line.id)||ids.has(line.id))throw new StorefrontError('Ungültige Warenkorbposition.',400);
+  if(!validQuantity(line.quantity))throw new StorefrontError('Bitte wähle eine gültige Menge.',400);
+  ids.add(line.id);
+  return {id:line.id,quantity:line.quantity};
+ });
+}
+function normalizeStockCheckLines(input){
+ if(!Array.isArray(input)||!input.length||input.length>50)throw new StorefrontError('Bitte prüfe die Warenkorbpositionen.',400);
+ const ids=new Set();
+ return input.map(line=>{
+  if(!line||!validVariantId(line.merchandiseId)||!validQuantity(line.quantity)||ids.has(line.merchandiseId)){
+   throw new StorefrontError('Bitte prüfe Produktauswahl und Mengen.',400);
+  }
+  ids.add(line.merchandiseId);
+  return {merchandiseId:line.merchandiseId,quantity:line.quantity};
+ });
 }
 export function createApp({store=createStorefront(),origin=process.env.PUBLIC_ORIGIN}={}) {
  let lastKnownSitemapProducts=[];
@@ -108,21 +131,39 @@ export function createApp({store=createStorefront(),origin=process.env.PUBLIC_OR
    if(pathname.startsWith('/api/')){
     let cartId=readCartCookie(req.headers.cookie);
     if(req.method==='GET'&&pathname==='/api/catalog'){
-      const products=await store.catalog();
+      const products=await store.catalog({includeInventory:true});
       sendJson(res,200,{products:products.map(product=>({...product,variants:product.variants.map(variant=>
         ({...variant,cartImage:view.cartProductImage(product,variant)}))}))});
       return;
     }
     if(req.method==='GET'&&pathname==='/api/cart'){
-      const cart=await store.cart(cartId);if(cartId&&!cart)res.setHeader('Set-Cookie',cookie(null,secure));sendJson(res,200,{cart:publicCart(cart),warnings:[]});return;
+      const cart=await store.cart(cartId,{includeInventory:true});if(cartId&&!cart)res.setHeader('Set-Cookie',cookie(null,secure));sendJson(res,200,{cart:publicCart(cart),warnings:[]});return;
     }
     if(req.method!=='POST'){sendJson(res,405,{error:'Methode nicht erlaubt.'});return;}
     const requestHeader=req.headers.origin;
     if(requestHeader&&requestHeader!==new URL(requestOrigin).origin)throw new StorefrontError('Diese Anfrage stammt nicht von der Webseite.',403);
     if(req.headers['sec-fetch-site']==='cross-site')throw new StorefrontError('Diese Anfrage stammt nicht von der Webseite.',403);
     if(!(req.headers['content-type']||'').startsWith('application/json'))throw new StorefrontError('Bitte sende eine gültige JSON-Anfrage.',415);
-    if(!['/api/cart/add','/api/cart/update','/api/cart/remove','/api/cart/checkout'].includes(pathname))throw new StorefrontError('Schnittstelle nicht gefunden.',404);
+    if(!['/api/cart/add','/api/cart/update','/api/cart/remove','/api/cart/checkout','/api/cart/validate-quantities'].includes(pathname))throw new StorefrontError('Schnittstelle nicht gefunden.',404);
     const body=await readJson(req);
+    if(pathname==='/api/cart/validate-quantities'){
+      const lines=normalizeStockCheckLines(body.lines);
+      const products=await store.catalog();
+      const variants=new Map(products.flatMap(product=>product.variants.map(variant=>[variant.id,{title:product.title,variant}])));
+      for(const line of lines){
+        if(!hasPrice(variants.get(line.merchandiseId)?.variant))throw new StorefrontError('Ungültige Produktauswahl.',422);
+      }
+      const accepted=await store.validateCartQuantities(lines);
+      const requested=new Map(lines.map(line=>[line.merchandiseId,line.quantity]));
+      const warnings=accepted.filter(line=>line.quantity<requested.get(line.merchandiseId)).map(line=>{
+        const title=variants.get(line.merchandiseId).title;
+        const message=line.quantity
+          ? `Für ${title} sind derzeit höchstens ${line.quantity} Stück möglich.`
+          : `${title} ist momentan nicht verfügbar.`;
+        return {code:line.quantity?'MERCHANDISE_NOT_ENOUGH_STOCK':'MERCHANDISE_OUT_OF_STOCK',target:line.merchandiseId,message};
+      });
+      sendJson(res,200,{lines:accepted,warnings});return;
+    }
     if(pathname==='/api/cart/checkout'){
       const cart=await store.cart(cartId);if(!cart?.totalQuantity)throw new StorefrontError('Dein Warenkorb ist leer.',422);
       if(cart.lines.nodes.some(line=>!hasPrice(line.merchandise)))throw new StorefrontError('Ein Produkt im Warenkorb hat noch keinen Preis. Bitte entferne es vor dem Checkout.',422);
@@ -150,9 +191,12 @@ export function createApp({store=createStorefront(),origin=process.env.PUBLIC_OR
       }
     }else{
       if(!cartId)throw new StorefrontError('Dein Warenkorb ist nicht mehr verfügbar. Bitte lade ihn erneut.',409);
-      if(typeof body.lineId!=='string'||!body.lineId.startsWith('gid://shopify/CartLine/')||body.lineId.length>1000)throw new StorefrontError('Ungültige Warenkorbposition.',400);
-      if(pathname==='/api/cart/update'&&!validQuantity(body.quantity))throw new StorefrontError('Bitte wähle eine gültige Menge.',400);
-      result=await store.mutateCart(pathname.endsWith('remove')?'remove':'update',cartId,pathname.endsWith('remove')?{lineIds:[body.lineId]}:{lines:[{id:body.lineId,quantity:body.quantity}]});
+      if(pathname==='/api/cart/remove'){
+       if(!validLineId(body.lineId))throw new StorefrontError('Ungültige Warenkorbposition.',400);
+       result=await store.mutateCart('remove',cartId,{lineIds:[body.lineId]});
+      }else{
+       result=await store.mutateCart('update',cartId,{lines:normalizeCartUpdateLines(body)});
+      }
     }
     res.setHeader('Set-Cookie',cookie(result.cart.id,secure));sendJson(res,200,{cart:publicCart(result.cart),warnings:result.warnings});return;
    }

@@ -1,4 +1,5 @@
-import {cartVariantId, createFallbackCart, shopifyCartUrl} from './cart-fallback.js?v=2';
+import {cartVariantId, createFallbackCart, shopifyCartUrl} from './cart-fallback.js?v=3';
+import {clampQuantity, previewCart, quantityBounds} from './cart-quantity.js?v=1';
 
 const drawer=document.getElementById('CartDrawer');
 const status=document.getElementById('CartStatus');
@@ -7,6 +8,10 @@ const confirmationText=confirmation?.querySelector('[data-cart-confirmation-text
 const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=value=>`CHF ${Number(value.amount).toLocaleString('de-CH',{minimumFractionDigits:2,maximumFractionDigits:2})}`;
 let busy=false,cart=null,opener,oldOverflow='',confirmationTimer,cartVersion=0;
+const pendingQuantities=new Map();
+const learnedLimits=new Map();
+const editingQuantities=new WeakSet();
+let quantityTimer,quantitySave;
 async function api(path,data){
  const response=await fetch(path,{credentials:'same-origin',cache:'no-store',headers:data?{'Content-Type':'application/json'}:{},method:data?'POST':'GET',...(data?{body:JSON.stringify(data)}:{})});
  let payload;try{payload=await response.json();}catch{throw new Error('Die Verbindung ist unterbrochen. Bitte lade den Warenkorb erneut.');}
@@ -38,6 +43,7 @@ function acknowledgeAdd(){
 }
 
 async function addToCart(lines,greetingCard=''){
+ if(!await flushQuantities())throw new Error('Bitte prüfe zuerst die Mengen im Warenkorb.');
  const previousQuantity=cart?.totalQuantity||0;
  let result;
  if(fallbackCart.active){
@@ -66,28 +72,152 @@ function cartLine(line){
  const name=variant.product.handle?'<a class="cart-row-title" href="'+url+'">'+escape(title)+'</a>':'<span class="cart-row-title">'+escape(title)+'</span>';
  const photo=variant.image?'<figure class="cart-line-photo"><a href="'+url+'"><img src="'+escape(variant.image.url)+'" width="90" height="90" alt="'+escape(variant.image.altText||title)+'" loading="lazy"></a>'+
   (variant.image.note?'<figcaption>'+escape(variant.image.note)+'</figcaption>':'')+'</figure>':'<span aria-hidden="true"></span>';
- return `<div class="cart-item" data-line="${escape(line.id)}">${photo}<div>${name}${size?'<small>'+escape(size)+'</small>':''}<p>${money(line.cost.totalAmount)}</p>
- <div class="quantity-controls"><button type="button" data-delta="-1" aria-label="Menge für ${label} verringern" ${line.quantity===1?'disabled':''}>−</button>
- <input type="number" min="1" max="250" step="1" value="${line.quantity}" data-cart-quantity aria-label="Menge für ${label}">
- <button type="button" data-delta="1" aria-label="Menge für ${label} erhöhen" ${line.quantity>=250?'disabled':''}>+</button></div>
+ return `<div class="cart-item" data-line="${escape(line.id)}" data-cart-variant="${escape(variant.id)}">${photo}<div>${name}${size?'<small>'+escape(size)+'</small>':''}<p data-line-total>${money(line.cost.totalAmount)}</p>
+ <div class="quantity-controls"><button type="button" data-delta="-1" aria-label="Menge für ${label} verringern">−</button>
+ <input type="number" inputmode="numeric" value="${line.quantity}" data-cart-quantity aria-label="Menge für ${label}">
+ <button type="button" data-delta="1" aria-label="Menge für ${label} erhöhen">+</button></div><p class="cart-quantity-message" data-quantity-message></p>
  <button type="button" class="cart-remove" data-remove aria-label="Entfernen: ${label}">Entfernen</button></div></div>`;
 }
 function cartMarkup(value,inDrawer){
  const continueShopping=inDrawer?'<button class="cart-continue" type="button" data-cart-close>Weiter einkaufen</button>':'<a href="/sortiment">Weiter einkaufen</a>';
  if(!value?.totalQuantity)return '<p>Dein Warenkorb ist leer.</p>'+continueShopping;
- return `<div class="cart-form">${value.lines.nodes.map(cartLine).join('')}${value.note?`<p class="cart-note"><strong>Grusskarte / Bestellnotiz</strong><br>${escape(value.note).replace(/\n/g,'<br>')}</p>`:''}<div class="cart-summary"><p class="cart-total">Zwischensumme <strong>${money(value.cost.subtotalAmount)}</strong></p><p class="checkout-note">Abhol- und Lieferoptionen, Rabatte und allfällige Kosten werden beim Bezahlen angezeigt.</p><div class="cart-buttons"><button class="button cart-checkout" type="button" data-checkout>Zur Kasse</button>${continueShopping}</div></div></div>`;
+ return `<div class="cart-form">${value.lines.nodes.map(cartLine).join('')}${value.note?`<p class="cart-note"><strong>Grusskarte / Bestellnotiz</strong><br>${escape(value.note).replace(/\n/g,'<br>')}</p>`:''}<div class="cart-summary"><p class="cart-total">Zwischensumme <strong data-cart-total>${money(value.cost.subtotalAmount)}</strong></p><p class="checkout-note">Abhol- und Lieferoptionen, Rabatte und allfällige Kosten werden beim Bezahlen angezeigt.</p><div class="cart-buttons"><button class="button cart-checkout" type="button" data-checkout>Zur Kasse</button>${continueShopping}</div></div></div>`;
 }
-function renderCart(value,warnings=[]){
+
+function paintQuantities(){
+ const view=previewCart(cart,line=>pendingQuantities.get(line.id)?.quantity??line.quantity);
+ document.querySelectorAll('[data-cart-count]').forEach(el=>{el.textContent=view.totalQuantity;el.hidden=!view.totalQuantity;});
+ document.querySelectorAll('[data-cart-total]').forEach(el=>{el.textContent=money({amount:view.amount});});
+ for(const row of document.querySelectorAll('[data-line]')){
+  const state=view.lines.get(row.dataset.line);
+  const line=cart?.lines.nodes.find(item=>item.id===row.dataset.line);
+  if(!state||!line)continue;
+  const {quantity,amount}=state;
+  const {minimum,maximum,step}=limitsFor(line);
+  const input=row.querySelector('[data-cart-quantity]');
+  input.min=minimum;input.max=Math.max(maximum,minimum);input.step=step;
+  input.readOnly=maximum<minimum;
+  if(!editingQuantities.has(input))input.value=quantity;
+  row.querySelector('[data-delta="-1"]').setAttribute('aria-disabled',String(quantity<=minimum||maximum<minimum));
+  row.querySelector('[data-delta="1"]').setAttribute('aria-disabled',String(quantity+step>maximum));
+  row.querySelector('[data-line-total]').textContent=money({amount});
+  row.querySelector('[data-quantity-message]').textContent=maximum<minimum?'Derzeit nicht verfügbar.':maximum<250&&quantity>=maximum?`Maximal ${maximum} Stück.`:'';
+ }
+}
+
+function retainCartRows(container,lines){
+ const rows=[...container.querySelectorAll('[data-line]')];
+ if(!rows.length||rows.length!==lines.length)return false;
+ if(!rows.every((row,index)=>row.dataset.line===lines[index].id||row.dataset.cartVariant===lines[index].merchandise.id))return false;
+ rows.forEach((row,index)=>{row.dataset.line=lines[index].id;});
+ return true;
+}
+
+function renderCart(value,warnings=[],retainRows=false){
  cart=value;cartVersion++;
- document.querySelectorAll('[data-cart-count]').forEach(el=>{el.textContent=value?.totalQuantity||0;el.hidden=!value?.totalQuantity;});
- for(const selector of ['[data-cart-content]','[data-cart-page-content]'])document.querySelectorAll(selector).forEach(el=>el.innerHTML=cartMarkup(value,selector==='[data-cart-content]'));
+ for(const selector of ['[data-cart-content]','[data-cart-page-content]']){
+  for(const area of document.querySelectorAll(selector)){
+   if(!retainRows||!retainCartRows(area,value?.lines.nodes||[]))area.innerHTML=cartMarkup(value,selector==='[data-cart-content]');
+  }
+ }
+ paintQuantities();
  const message=warnings.map(w=>w.message).join(' ');document.querySelectorAll('[data-cart-message]').forEach(el=>{el.textContent=message;el.classList.toggle('cart-warning',Boolean(message));});
  if(status)status.textContent=`${value?.totalQuantity||0} Artikel im Warenkorb. ${message}`;
 }
-async function syncCart(){const version=cartVersion;const result=fallbackCart.active?await fallbackCart.read():await api('/api/cart');if(version===cartVersion)renderCart(result.cart,result.warnings);return result.cart;}
+async function syncCart(retainRows=false){const version=cartVersion;const result=fallbackCart.active?await fallbackCart.read():await api('/api/cart');if(version===cartVersion)renderCart(result.cart,result.warnings,retainRows);return result.cart;}
 function error(message){const active=drawer?.open?document.getElementById('CartError'):document.querySelector('[data-cart-page-error]');if(active)active.textContent=message;else if(status)status.textContent=message;}
 function clearErrors(){document.querySelectorAll('#CartError,[data-cart-page-error]').forEach(el=>el.textContent='');}
 function setBusy(value){busy=value;document.querySelectorAll('[data-cart-content],[data-cart-page-content]').forEach(el=>{el.setAttribute('aria-busy',String(value));el.querySelectorAll('button,input').forEach(control=>{if(value){control.dataset.previousDisabled=String(control.disabled);control.disabled=true;}else if(control.dataset.previousDisabled!==undefined){control.disabled=control.dataset.previousDisabled==='true';delete control.dataset.previousDisabled;}});});}
+
+function limitsFor(line){
+ return quantityBounds(line.merchandise,learnedLimits.get(line.merchandise.id));
+}
+
+function queueQuantity(line,value){
+ const allowed=clampQuantity(value,limitsFor(line));
+ if(allowed===null)return;
+ if((pendingQuantities.get(line.id)?.quantity??line.quantity)!==allowed){
+  clearErrors();
+  if(!quantitySave&&allowed===line.quantity)pendingQuantities.delete(line.id);
+  else pendingQuantities.set(line.id,{quantity:allowed,variantId:line.merchandise.id});
+  clearTimeout(quantityTimer);
+  if(!quantitySave&&pendingQuantities.size)quantityTimer=setTimeout(flushQuantities,160);
+ }
+ paintQuantities();
+}
+
+function findCartLine(lines,id,variantId){
+ return lines.find(line=>line.id===id)||lines.find(line=>line.merchandise.id===variantId);
+}
+
+function rekeyQuantities(lines){
+ for(const [id,entry] of [...pendingQuantities]){
+  const line=findCartLine(lines,id,entry.variantId);
+  if(line?.id===id)continue;
+  pendingQuantities.delete(id);
+  if(line)pendingQuantities.set(line.id,entry);
+ }
+}
+
+async function saveQuantities(){
+ let saved=true;
+ while(pendingQuantities.size){
+  const batch=[...pendingQuantities];
+  const lines=batch.map(([id,{quantity}])=>({id,quantity}));
+  try{
+   const result=await commitQuantities(batch,lines);
+   const returned=result.cart.lines.nodes;
+   for(const [id,entry] of batch){
+    const line=findCartLine(returned,id,entry.variantId);
+    if(line&&line.quantity<entry.quantity)learnedLimits.set(entry.variantId,line.quantity);
+    if(pendingQuantities.get(id)===entry)pendingQuantities.delete(id);
+   }
+   rekeyQuantities(returned);
+   for(const [id,entry] of pendingQuantities){
+    const line=returned.find(item=>item.id===id);
+    const allowed=clampQuantity(entry.quantity,limitsFor(line));
+    if(allowed===null||allowed===line.quantity)pendingQuantities.delete(id);
+    else if(allowed!==entry.quantity)pendingQuantities.set(id,{...entry,quantity:allowed});
+   }
+   renderCart(result.cart,result.warnings,true);
+  }catch(err){
+   for(const [id,entry] of batch){if(pendingQuantities.get(id)===entry)pendingQuantities.delete(id);}
+   await syncCart(true).catch(()=>{});
+   rekeyQuantities(cart?.lines.nodes||[]);
+   paintQuantities();
+   error(err.message);
+   saved=false;
+  }
+ }
+ return saved;
+}
+
+async function commitQuantities(batch,lines){
+ if(!fallbackCart.active){
+  try{return await api('/api/cart/update',{lines});}
+  catch(err){if(err.status&&err.status<500)throw err;}
+ }
+ const requested=batch.map(([,entry])=>({merchandiseId:entry.variantId,quantity:entry.quantity}));
+ const check=requested.filter(item=>{
+  const variant=cart.lines.nodes.find(line=>line.merchandise.id===item.merchandiseId)?.merchandise;
+  return !Number.isInteger(variant?.quantityAvailable);
+ });
+ const validation=check.length?await api('/api/cart/validate-quantities',{lines:check}).catch(()=>null):null;
+ const verified=new Map(validation?.lines?.map(item=>[item.merchandiseId,item.quantity]));
+ const changes=requested.map(item=>[item.merchandiseId,verified.get(item.merchandiseId)??item.quantity]);
+ const result=await fallbackCart.changeQuantities(changes,cart);
+ if(validation?.warnings?.length)result.warnings.push(...validation.warnings);
+ if(check.length&&!validation)result.warnings.push({message:'Shopify prüft die verfügbare Menge an der Kasse.'});
+ return result;
+}
+
+function flushQuantities(){
+ clearTimeout(quantityTimer);
+ if(quantitySave)return quantitySave;
+ if(!pendingQuantities.size)return Promise.resolve(true);
+ quantitySave=saveQuantities().finally(()=>{quantitySave=null;});
+ return quantitySave;
+}
 function openCart(trigger){
  if(!drawer||typeof drawer.showModal!=='function'){location.href='/warenkorb';return;}
  if(drawer.open)return;opener=trigger;oldOverflow=document.body.style.overflow;drawer.showModal();document.body.style.overflow='hidden';
@@ -156,9 +286,18 @@ if(giftForm){
  });
  updateGiftBuilder();
 }
-async function changeLine(lineId,quantity,remove=false){
+async function removeCartLine(lineId){
  if(busy)return;clearErrors();setBusy(true);
- try{const result=fallbackCart.active?await fallbackCart.change(lineId,quantity):await api(remove?'/api/cart/remove':'/api/cart/update',remove?{lineId}:{lineId,quantity});renderCart(result.cart,result.warnings);const focusRoot=drawer?.open?drawer:document;const input=[...focusRoot.querySelectorAll('[data-line]')].find(el=>el.dataset.line===lineId)?.querySelector('[data-cart-quantity]');(input||focusRoot.querySelector('[data-checkout]')||drawer?.querySelector('[data-cart-close]'))?.focus({preventScroll:true});}
+ const variantId=cart?.lines.nodes.find(line=>line.id===lineId)?.merchandise.id;
+ try{
+  if(!await flushQuantities())return;
+  const line=findCartLine(cart?.lines.nodes||[],lineId,variantId);
+  if(!line)return;
+  const result=fallbackCart.active?await fallbackCart.change(line.id,0):await api('/api/cart/remove',{lineId:line.id});
+  renderCart(result.cart,result.warnings);
+  const focusRoot=drawer?.open?drawer:document;
+  (focusRoot.querySelector('[data-checkout]')||drawer?.querySelector('[data-cart-close]'))?.focus({preventScroll:true});
+ }
  catch(err){await syncCart().catch(()=>{});error(err.message);}
  finally{setBusy(false);}
 }
@@ -196,11 +335,19 @@ document.addEventListener('click',async e=>{
  const trigger=e.target.closest('[data-cart-open]');
  if(trigger&&regularClick){e.preventDefault();clearErrors();openCart(trigger);if(busy||cart)return;setBusy(true);try{await syncCart();}catch(err){error(err.message);}finally{setBusy(false);}}
  const row=e.target.closest('[data-line]');
- if(row&&e.target.closest('[data-remove]'))await changeLine(row.dataset.line,0,true);
- const delta=e.target.closest('[data-delta]');if(row&&delta&&!busy){const input=row.querySelector('input');const quantity=Number(input.value)+Number(delta.dataset.delta);if(quantity>=1&&quantity<=250)await changeLine(row.dataset.line,quantity);}
+ if(row&&e.target.closest('[data-remove]'))await removeCartLine(row.dataset.line);
+ const delta=e.target.closest('[data-delta]');
+ if(row&&delta&&!busy){
+  const line=cart?.lines.nodes.find(item=>item.id===row.dataset.line);
+  if(line){
+   const current=pendingQuantities.get(line.id)?.quantity??line.quantity;
+   if(delta.getAttribute('aria-disabled')!=='true')queueQuantity(line,current+Number(delta.dataset.delta)*limitsFor(line).step);
+  }
+ }
  if(e.target.closest('[data-checkout]')){
   if(busy)return;clearErrors();setBusy(true);
   try{
+   if(!await flushQuantities())return;
    const checkoutUrl=fallbackCart.active?(await fallbackCart.read()).cart.checkoutUrl:(await api('/api/cart/checkout',{})).checkoutUrl;
    if(!checkoutUrl)throw new Error('Bitte prüfe die verfügbaren Varianten in deinem Warenkorb.');
    location.assign(checkoutUrl);
@@ -209,8 +356,30 @@ document.addEventListener('click',async e=>{
  }
  if(!e.target.closest('.nav-dropdown'))document.querySelectorAll('.nav-dropdown[open]').forEach(el=>el.open=false);
 });
-document.addEventListener('change',async e=>{
- if(e.target.matches('[data-cart-quantity]')){const value=Number(e.target.value);if(!Number.isInteger(value)||value<1||value>250){e.target.reportValidity();return;}await changeLine(e.target.closest('[data-line]').dataset.line,value);}
+
+function editQuantity(input,commit){
+ if(busy)return;
+ const line=cart?.lines.nodes.find(item=>item.id===input.closest('[data-line]')?.dataset.line);
+ if(!line)return;
+ const value=input.valueAsNumber;
+ if(commit)editingQuantities.delete(input);
+ else editingQuantities.add(input);
+ if(Number.isSafeInteger(value)&&value>=1)queueQuantity(line,value);
+ else if(commit)paintQuantities();
+ if(commit)void flushQuantities();
+}
+
+document.addEventListener('input',e=>{
+ if(e.target.matches('[data-cart-quantity]'))editQuantity(e.target,false);
+});
+document.addEventListener('focusin',e=>{
+ if(e.target.matches('[data-cart-quantity]')&&!e.target.readOnly)e.target.select();
+});
+document.addEventListener('focusout',e=>{
+ if(e.target.matches('[data-cart-quantity]')&&editingQuantities.has(e.target))editQuantity(e.target,true);
+});
+document.addEventListener('change',e=>{
+ if(e.target.matches('[data-cart-quantity]'))editQuantity(e.target,true);
  if(e.target.matches('[data-variant-select]')){
   const option=e.target.selectedOptions[0];const root=e.target.closest('.imagefilm-shop')||e.target.closest('.product-detail')||e.target.closest('.product-card');root.querySelector('[data-price]').textContent=option.dataset.price;
   const gallery=root.querySelector('[data-product-gallery]');
@@ -233,7 +402,10 @@ document.addEventListener('change',async e=>{
 
  }
 });
-document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.nav-dropdown[open],.mobile-nav[open]').forEach(el=>el.open=false);});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape')document.querySelectorAll('.nav-dropdown[open],.mobile-nav[open]').forEach(el=>el.open=false);
+ if(e.key==='Enter'&&e.target?.matches?.('[data-cart-quantity]')){e.preventDefault();editQuantity(e.target,true);}
+});
 syncCart().catch(err=>{if(document.querySelector('[data-cart-page-content]')){document.querySelector('[data-cart-page-content]').textContent='Warenkorb konnte nicht geladen werden.';error(err.message);}});
 
 const offerCarousel=document.querySelector('[data-offer-carousel]');

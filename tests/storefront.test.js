@@ -61,3 +61,31 @@ test('public cart operations do not depend on a catalog token',async()=>{
  assert.equal(seen[1]['X-Shopify-Storefront-Access-Token'],undefined);
  assert.equal(seen[2]['X-Shopify-Storefront-Access-Token'],'synthetic-catalog-token');
 });
+
+test('catalog stock is optionally enriched and inventory scope errors leave the catalog available',async()=>{
+ const source={...catalogProduct,variants:{...catalogProduct.variants,pageInfo:{hasNextPage:false}}};
+ for(const permitted of [true,false]){
+  const requestNames=[];
+  const store=createStorefront({token:'synthetic-inventory-token',fetchImpl:async(_url,options)=>{
+   const {query,variables}=JSON.parse(options.body);
+   if(query.includes('query Catalog')){
+    requestNames.push('catalog');
+    assert.doesNotMatch(query,/quantityAvailable/);
+    return respond({products:{nodes:[source],pageInfo:{hasNextPage:false}}});
+   }
+   assert.match(query,/query ProductInventory/);
+   requestNames.push('inventory');
+   assert.equal(options.headers['X-Shopify-Storefront-Access-Token'],'synthetic-inventory-token');
+   return permitted
+     ? respond({nodes:[{id:variables.ids[0],quantityAvailable:3}]})
+     : {ok:true,status:200,json:async()=>({data:{nodes:[null]},errors:[{message:'access denied'}]})};
+  }});
+  const [plain]=await store.catalog();
+  assert.equal(plain.variants[0].quantityAvailable,undefined);
+  const [stocked]=await store.catalog({includeInventory:true});
+  assert.equal(stocked.variants[0].quantityAvailable,permitted?3:undefined);
+  const [cached]=await store.catalog({includeInventory:true});
+  assert.equal(cached.variants[0].quantityAvailable,permitted?3:undefined);
+  assert.deepEqual(requestNames,['catalog','inventory']);
+ }
+});

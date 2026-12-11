@@ -1,4 +1,5 @@
 import * as queries from './queries.js';
+import {verifyNativeCartQuantities} from './cart-inventory.js';
 
 export class StorefrontError extends Error {
   constructor(message, status = 502, details = []) { super(message); this.status = status; this.details = details; }
@@ -18,15 +19,50 @@ export function createStorefront({domain = process.env.SHOPIFY_STORE_DOMAIN || '
   if (!/^20\d{2}-(01|04|07|10)$/.test(version)) throw new Error('Ungültige API-Version.');
   const endpoint = `https://${domain}/api/${version}/graphql.json`;
   let cachedCatalog, expires = 0, pending;
-  async function graphql(query, variables = {}, {cartOperation=false}={}) {
+  async function graphql(query, variables = {}, {cartOperation=false, timeout=15000}={}) {
     let response;
     try {
-      response = await fetchImpl(endpoint, {method:'POST', headers:{'Content-Type':'application/json', ...(token && !cartOperation ? {'X-Shopify-Storefront-Access-Token':token} : {})}, body:JSON.stringify({query,variables}), signal:AbortSignal.timeout(15000)});
+      response = await fetchImpl(endpoint, {method:'POST', headers:{'Content-Type':'application/json', ...(token && !cartOperation ? {'X-Shopify-Storefront-Access-Token':token} : {})}, body:JSON.stringify({query,variables}), signal:AbortSignal.timeout(timeout)});
     } catch { throw new StorefrontError('Der Onlineshop ist momentan nicht erreichbar. Bitte versuche es später erneut.', 503); }
     let payload;
     try { payload = await response.json(); } catch { throw new StorefrontError('Der Onlineshop hat keine gültige Antwort geliefert.'); }
     if (!response.ok || payload.errors?.length || !payload.data) throw new StorefrontError('Die Verbindung zum Onlineshop ist unterbrochen.', response.status === 429 ? 503 : 502);
     return payload.data;
+  }
+  const inventory = new Map();
+  let nextInventoryLookup = 0;
+  function withKnownInventory(variant) {
+    const stock = inventory.get(variant?.id);
+    return Number.isInteger(stock?.quantity) && stock.expires > Date.now()
+      ? {...variant,quantityAvailable:stock.quantity}
+      : variant;
+  }
+  async function loadInventory(variants) {
+    if (!token || Date.now() < nextInventoryLookup) return;
+    const now = Date.now();
+    const ids = [...new Set(variants.map(variant=>variant?.id).filter(id=>id?.startsWith('gid://shopify/ProductVariant/')))]
+      .filter(id=>!(inventory.get(id)?.expires > now));
+    try {
+      await Promise.all(Array.from({length:Math.ceil(ids.length/250)},async (_,batch)=>{
+        const requested=ids.slice(batch*250,(batch+1)*250);
+        const {nodes}=await graphql(queries.PRODUCT_INVENTORY,{ids:requested},{timeout:1500});
+        const expires=Date.now()+8000;
+        const stocks=new Map((nodes || []).filter(node=>node?.id).map(node=>[node.id,node.quantityAvailable]));
+        for(const id of requested){
+          const available=stocks.get(id);
+          const quantity=Number.isInteger(available)&&available>=0?available:null;
+          inventory.set(id,{quantity,expires});
+        }
+      }));
+    }catch{
+      // This separate query can be denied even when the catalog scope works.
+      nextInventoryLookup=Date.now()+30000;
+    }
+  }
+  function cartWithKnownInventory(value) {
+    if (!value || !inventory.size) return value;
+    return {...value,lines:{...value.lines,nodes:value.lines.nodes.map(line=>
+      ({...line,merchandise:withKnownInventory(line.merchandise)}))}};
   }
   async function loadCatalog() {
     const products = []; const productIds = new Set(); const cursors = new Set(); let after = null;
@@ -57,14 +93,21 @@ export function createStorefront({domain = process.env.SHOPIFY_STORE_DOMAIN || '
     } while (after);
     return products;
   }
-  async function catalog({fresh=false}={}) {
-    if (!fresh && cachedCatalog && Date.now()<expires) return cachedCatalog;
-    if (!pending) pending=loadCatalog().then(products=>{cachedCatalog=products;expires=Date.now()+cacheMs;return products;}).finally(()=>pending=null);
-    return pending;
+  async function catalog({fresh=false,includeInventory=false}={}) {
+    if (fresh || !cachedCatalog || Date.now()>=expires) {
+      if (!pending) pending=loadCatalog().then(products=>{cachedCatalog=products;expires=Date.now()+cacheMs;return products;}).finally(()=>pending=null);
+      await pending;
+    }
+    const products=cachedCatalog;
+    if (!includeInventory || !token) return products;
+    await loadInventory(products.flatMap(product=>product.variants));
+    return products.map(product=>({...product,variants:product.variants.map(withKnownInventory)}));
   }
-  async function cart(id) {
+  async function cart(id,{includeInventory=false}={}) {
     if (!id) return null;
-    const data=await graphql(queries.CART,{id},{cartOperation:true});return data.cart;
+    const data=await graphql(queries.CART,{id},{cartOperation:true});
+    if (includeInventory && data.cart) await loadInventory(data.cart.lines.nodes.map(line=>line.merchandise));
+    return cartWithKnownInventory(data.cart);
   }
   async function mutateCart(action, id, variables={}) {
     const operations={create:[queries.CREATE_CART,'cartCreate'],add:[queries.ADD_LINES,'cartLinesAdd'],update:[queries.UPDATE_LINES,'cartLinesUpdate'],remove:[queries.REMOVE_LINES,'cartLinesRemove'],note:[queries.CART_NOTE_UPDATE,'cartNoteUpdate']};
@@ -74,9 +117,16 @@ export function createStorefront({domain = process.env.SHOPIFY_STORE_DOMAIN || '
     if (result.userErrors?.length) throw new StorefrontError(result.userErrors.map(e=>e.message).join(' '),422,result.userErrors);
     if (!result.cart) throw new StorefrontError('Der Warenkorb konnte nicht aktualisiert werden.');
     if(result.cart.lines.pageInfo.hasNextPage)throw new StorefrontError('Der Warenkorb enthält zu viele Positionen. Bitte fahre zur Kasse fort.',422);
-    return {cart:result.cart,warnings:result.warnings||[]};
+    return {cart:cartWithKnownInventory(result.cart),warnings:result.warnings||[]};
+  }
+  async function validateCartQuantities(lines) {
+    try {
+      return await verifyNativeCartQuantities(`https://${domain}`,lines,fetchImpl);
+    } catch {
+      throw new StorefrontError('Der Lagerbestand konnte gerade nicht überprüft werden.',503);
+    }
   }
   let cachedShop;
   async function shop() { if(!cachedShop)cachedShop=graphql(queries.SHOP).then(d=>d.shop).catch(()=>{cachedShop=null;return null;});return cachedShop; }
-  return {domain,version,catalog,cart,mutateCart,shop};
+  return {domain,version,catalog,cart,mutateCart,validateCartQuantities,shop};
 }

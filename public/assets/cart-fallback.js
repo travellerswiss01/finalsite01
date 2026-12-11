@@ -1,3 +1,5 @@
+import {clampQuantity, quantityBounds} from './cart-quantity.js?v=1';
+
 const variantPrefix = 'gid://shopify/ProductVariant/';
 const maximumLines = 50;
 const storageKey = 'biottos-cart-selection';
@@ -78,6 +80,29 @@ export function createFallbackCart(loadCatalog) {
 
   const purchasable = variant => variant?.availableForSale && Number(variant.price?.amount) > 0;
 
+  async function changeQuantities(changes, existingCart) {
+    const next = new Map(selection || existingCart?.lines.nodes.map(line => [line.merchandise.id, line.quantity]) || []);
+    const current = next.size ? await variants() : new Map();
+    const warnings = [];
+    for (const [id, quantity] of changes) {
+      if (!next.has(id)) throw new Error('Diese Position ist nicht mehr im Warenkorb.');
+      if (!quantity) {
+        next.delete(id);
+        continue;
+      }
+      const variant = current.get(id);
+      const allowed = clampQuantity(quantity, quantityBounds(variant));
+      if (allowed === null || !purchasable(variant)) throw selectionError('Diese Variante ist momentan nicht verfügbar.');
+      if (allowed < quantity) warnings.push({message: `Für ${variant.product.title} sind derzeit höchstens ${allowed} Stück möglich.`});
+      next.set(id, allowed);
+    }
+    const nextNote = next.size ? (selection ? note : existingCart?.note || '') : '';
+    const result = await view(next, nextNote);
+    result.warnings.push(...warnings);
+    save(next, nextNote);
+    return result;
+  }
+
   async function view(next, currentNote) {
     const current = next.size ? await variants() : new Map();
     const lines = [];
@@ -86,7 +111,7 @@ export function createFallbackCart(loadCatalog) {
     let subtotal = 0;
     for (const [id, quantity] of next) {
       const merchandise = current.get(id);
-      if (!purchasable(merchandise)) {
+      if (!purchasable(merchandise) || clampQuantity(quantity, quantityBounds(merchandise)) !== quantity) {
         warnings.push({message: 'Eine früher ausgewählte Variante ist momentan nicht verfügbar. Bitte entferne sie oder ändere deine Auswahl.'});
       }
       const amount = Math.round(Number(merchandise?.price?.amount || 0) * 100) * quantity;
@@ -109,29 +134,27 @@ export function createFallbackCart(loadCatalog) {
       if (Array.from(greetingCard).length > 500) throw selectionError('Der Grusstext darf höchstens 500 Zeichen lang sein.');
       const current = await variants();
       const next = new Map(selection || existingCart?.lines.nodes.map(line => [line.merchandise.id, line.quantity]) || []);
+      const warnings = [];
       for (const line of lines) {
         const id = cartVariantId(line.merchandiseId);
-        if (!purchasable(current.get(id))) throw selectionError('Diese Variante ist momentan nicht verfügbar.');
+        const variant = current.get(id);
+        if (!purchasable(variant)) throw selectionError('Diese Variante ist momentan nicht verfügbar.');
         const quantity = (next.get(id) || 0) + line.quantity;
         if (quantity > 250) throw selectionError('Bitte wähle höchstens 250 Stück dieser Variante.');
-        next.set(id, quantity);
+        const allowed = clampQuantity(quantity, quantityBounds(variant));
+        if (allowed === null) throw selectionError('Diese Variante ist momentan nicht verfügbar.');
+        if (allowed < quantity) warnings.push({message: `Für ${variant.product.title} sind derzeit höchstens ${allowed} Stück möglich.`});
+        next.set(id, allowed);
       }
       if (next.size > maximumLines) throw selectionError('Der Warenkorb kann höchstens 50 verschiedene Varianten enthalten.');
       const nextNote = [selection ? note : existingCart?.note, greetingCard && `Grusskarte:\n${greetingCard}`].filter(Boolean).join('\n\n');
       if (new URLSearchParams({note: nextNote}).toString().length > 5000) throw selectionError('Die Grusskarten sind zusammen zu lang. Bitte kürze deinen Grusstext.');
       const result = await view(next, nextNote);
+      result.warnings.push(...warnings);
       save(next, nextNote);
       return result;
     },
-    async change(id, quantity) {
-      const next = new Map(selection);
-      if (!next.has(id)) throw new Error('Diese Position ist nicht mehr im Warenkorb.');
-      if (quantity) next.set(id, quantity);
-      else next.delete(id);
-      const nextNote = next.size ? note : '';
-      const result = await view(next, nextNote);
-      save(next, nextNote);
-      return result;
-    }
+    change(id, quantity) { return changeQuantities([[id,quantity]]); },
+    changeQuantities
   };
 }

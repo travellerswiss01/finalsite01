@@ -1,11 +1,46 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
 import {createApp,readCartCookie} from '../src/server.js';import {normalizedProduct,cartFixture} from './fixtures.js';
-async function run(fn){let mutations=[];const store={catalog:async()=>[normalizedProduct],shop:async()=>null,cart:async id=>id?cartFixture():null,mutateCart:async(action,id,input)=>{mutations.push({action,id,input});return{cart:cartFixture(),warnings:[]};}};const app=createApp({store});await new Promise(r=>app.listen(0,'127.0.0.1',r));const origin=`http://127.0.0.1:${app.address().port}`;try{await fn({origin,mutations});}finally{app.closeAllConnections();await new Promise(r=>app.close(r));}}
+async function run(fn,overrides={}){let mutations=[];const store={catalog:async()=>[normalizedProduct],shop:async()=>null,cart:async id=>id?cartFixture():null,mutateCart:async(action,id,input)=>{mutations.push({action,id,input});return{cart:cartFixture(),warnings:[]};},...overrides};const app=createApp({store});await new Promise(r=>app.listen(0,'127.0.0.1',r));const origin=`http://127.0.0.1:${app.address().port}`;try{await fn({origin,mutations});}finally{app.closeAllConnections();await new Promise(r=>app.close(r));}}
 test('product metadata is rendered server-side and invalid handles return 404',()=>run(async({origin})=>{const response=await fetch(origin+'/produkte/test-produkt');assert.equal(response.status,200);const html=await response.text();assert.ok(html.includes('Testprodukt'));assert.ok(html.includes('application/ld+json'));assert.ok(html.includes('8.50'));assert.equal((await fetch(origin+'/produkte/missing')).status,404);}));
 test('API stores cart secret only in HttpOnly cookie and returns safe cart',()=>run(async({origin,mutations})=>{const response=await fetch(origin+'/api/cart/add',{method:'POST',headers:{'Content-Type':'application/json',Origin:origin},body:JSON.stringify({variantId:'gid://shopify/ProductVariant/1',quantity:1})});assert.equal(response.status,200);assert.match(response.headers.get('set-cookie'),/HttpOnly/);assert.match(response.headers.get('set-cookie'),/SameSite=Lax/);assert.ok(!('id' in (await response.json()).cart));assert.equal(mutations[0].action,'create');}));
 test('rejects cross-origin mutations, invalid amounts and form-post CSRF',()=>run(async({origin,mutations})=>{const send=(body,headers)=>fetch(origin+'/api/cart/add',{method:'POST',headers,body:JSON.stringify(body)});assert.equal((await send({variantId:'gid://shopify/ProductVariant/1',quantity:1},{'Content-Type':'application/json',Origin:'https://attacker.example'})).status,403);assert.equal((await send({variantId:'gid://shopify/ProductVariant/1',quantity:-1},{'Content-Type':'application/json',Origin:origin})).status,400);assert.equal((await send({},{'Content-Type':'text/plain'})).status,415);assert.equal(mutations.length,0);}));
 test('cart checkout uses Shopify generated URL and empty cart cannot checkout',()=>run(async({origin})=>{let response=await fetch(origin+'/api/cart/checkout',{method:'POST',headers:{'Content-Type':'application/json',Origin:origin},body:'{}'});assert.equal(response.status,422);response=await fetch(origin+'/api/cart/checkout',{method:'POST',headers:{'Content-Type':'application/json',Origin:origin,Cookie:'biottos_cart='+encodeURIComponent(cartFixture().id)},body:'{}'});assert.equal(response.status,200);assert.equal((await response.json()).checkoutUrl,cartFixture().checkoutUrl);}));
+test('cart updates batch distinct line quantities and retain legacy updates',()=>run(async({origin,mutations})=>{
+ const lineId=cartFixture().lines.nodes[0].id;
+ const send=body=>fetch(origin+'/api/cart/update',{method:'POST',headers:{'Content-Type':'application/json',Origin:origin,Cookie:'biottos_cart='+encodeURIComponent(cartFixture().id)},body:JSON.stringify(body)});
+ const batch=[{id:lineId,quantity:10},{id:'gid://shopify/CartLine/second',quantity:20}];
+ assert.equal((await send({lines:batch})).status,200);
+ assert.equal((await send({lineId,quantity:20})).status,200);
+ for(const body of [{lines:[]},{lines:{}},{lines:[batch[0],batch[0]]},{lines:[{id:lineId,quantity:0}]},{lines:[{id:'unknown',quantity:1}]}]){
+  assert.equal((await send(body)).status,400);
+ }
+ assert.deepEqual(mutations.map(mutation=>[mutation.action,mutation.input]),[
+  ['update',{lines:batch}],['update',{lines:[{id:lineId,quantity:20}]}]
+ ]);
+}));
+test('stock verification only checks distinct published variants and returns the quantity Shopify accepted',async()=>{
+ const checked=[];
+ const merchandiseId=normalizedProduct.variants[0].id;
+ const line={merchandiseId,quantity:20};
+ await run(async({origin,mutations})=>{
+  const send=(lines,requestOrigin=origin)=>fetch(origin+'/api/cart/validate-quantities',{method:'POST',
+   headers:{'Content-Type':'application/json',Origin:requestOrigin,Cookie:'biottos_cart='+encodeURIComponent(cartFixture().id)},
+   body:JSON.stringify({lines})});
+  assert.equal((await send([line],'https://unrelated.example')).status,403);
+  assert.equal((await send([line,line])).status,400);
+  assert.equal((await send([{merchandiseId:'gid://shopify/ProductVariant/999',quantity:20}])).status,422);
+  const response=await send([line]);
+  assert.equal(response.status,200);
+  assert.equal(response.headers.get('set-cookie'),null);
+  const result=await response.json();
+  assert.deepEqual(result.lines,[{merchandiseId,quantity:3}]);
+  assert.equal(result.warnings[0].code,'MERCHANDISE_NOT_ENOUGH_STOCK');
+  assert.equal(result.warnings[0].target,merchandiseId);
+  assert.deepEqual(checked,[[line]]);
+  assert.equal(mutations.length,0);
+ },{validateCartQuantities:async lines=>{checked.push(lines);return [{merchandiseId,quantity:3}];}});
+});
 test('search, categories and sitemap contain real product routes',()=>run(async({origin})=>{const html=await(await fetch(origin+'/suche?q=Testprodukt')).text();assert.ok(html.includes('1 Produkt'));const sitemap=await(await fetch(origin+'/sitemap.xml')).text();assert.ok(sitemap.includes('/produkte/test-produkt'));assert.ok(!sitemap.includes('/warenkorb'));}));
 test('invalid cookie cannot crash the cart endpoint',()=>{assert.equal(readCartCookie('biottos_cart=%'),null);assert.equal(readCartCookie('biottos_cart=other'),null);assert.equal(readCartCookie('biottos_cart='+encodeURIComponent(cartFixture().id)),cartFixture().id);});
 

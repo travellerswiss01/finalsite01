@@ -1,10 +1,15 @@
+const QUANTITY_FIELDS = `
+  currentlyNotInStock
+  quantityRule { minimum maximum increment }
+`;
+
 export const PRODUCT_FIELDS = `
   id handle title description productType tags availableForSale
   featuredImage { url altText width height }
   images(first: 20) { nodes { url altText width height } }
   variants(first: 100) {
     nodes {
-      id title availableForSale selectedOptions { name value }
+      id title availableForSale selectedOptions { name value } ${QUANTITY_FIELDS}
       price { amount currencyCode }
       image { url altText width height }
     }
@@ -23,7 +28,7 @@ export const VARIANTS = `query Variants($id: ID!, $after: String) @inContext(cou
   product(id: $id) {
     variants(first: 100, after: $after) {
       nodes {
-        id title availableForSale selectedOptions { name value }
+      id title availableForSale selectedOptions { name value } ${QUANTITY_FIELDS}
         price { amount currencyCode }
         image { url altText width height }
       }
@@ -37,10 +42,10 @@ export const CART_FIELDS = `fragment CartFields on Cart {
   cost { subtotalAmount { amount currencyCode } totalAmount { amount currencyCode } }
   lines(first: 250) {
     nodes {
-      id quantity cost { totalAmount { amount currencyCode } }
+      id quantity cost { subtotalAmount { amount currencyCode } totalAmount { amount currencyCode } }
       merchandise {
         ... on ProductVariant {
-          id title availableForSale price { amount currencyCode }
+          id title availableForSale price { amount currencyCode } ${QUANTITY_FIELDS}
           image { url altText width height }
           product { title handle }
         }
@@ -87,6 +92,9 @@ export const REMOVE_LINES = `mutation RemoveLines($cartId: ID!, $lineIds: [ID!]!
     warnings { code message target }
   }
 } ${CART_FIELDS}`;
+export const PRODUCT_INVENTORY = `query ProductInventory($ids: [ID!]!) @inContext(country: CH, language: DE) {
+  nodes(ids: $ids) { ... on ProductVariant { id quantityAvailable } }
+}`;
 export const SHOP = `query Shop {
   shop {
     name description
