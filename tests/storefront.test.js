@@ -38,3 +38,12 @@ test('tomato sauce only offers the priced 500 ml SKU and reflects its availabili
  assert.equal(p.variants[0].price.amount,'7.00');
  assert.equal(p.availableForSale,false);
 });
+test('stocked 250 ml sauce becomes directly purchasable but legacy 450 ml stays hidden',async()=>{
+ const make=(id,title,availableForSale)=>({...catalogProduct.variants.nodes[0],id:'gid://shopify/ProductVariant/'+id,title,availableForSale,price:{amount:id===250?'3.50':'5.00',currencyCode:'CHF'}});
+ const source={...catalogProduct,handle:'tomatensauce',variants:{nodes:[make(450,'450 ml',true),make(500,'500 ml',true),make(250,'250 ml',true)],pageInfo:{hasNextPage:false}}};
+ const get=()=>createStorefront({fetchImpl:async()=>respond({products:{nodes:[source],pageInfo:{hasNextPage:false}}})}).catalog();
+ let [p]=await get();
+ assert.equal(p.title,'Tomatensauce');assert.deepEqual(p.variants.map(v=>v.title),['500 ml','250 ml']);assert.equal(p.variants[1].price.amount,'3.50');
+ source.variants.nodes[2].availableForSale=false;
+ [p]=await get();assert.deepEqual(p.variants.map(v=>v.title),['500 ml']);
+});

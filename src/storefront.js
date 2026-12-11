@@ -7,10 +7,10 @@ export class StorefrontError extends Error {
 function publishedProduct(product){
  const variants=product.variants.nodes;
  if(product.handle!=='tomatensauce')return {...product,variants,images:product.images.nodes};
- const current=variants.filter(v=>/^500\s*ml$/i.test(v.title.trim()));
+ const current=variants.filter(v=>/^500\s*ml$/i.test(v.title.trim()) || (/^250\s*ml$/i.test(v.title.trim()) && v.availableForSale && Number(v.price?.amount)>0));
  if(!current.length)return null;
  return {...product,variants:current,availableForSale:current.some(v=>v.availableForSale),
-  title:'Tomatensauce 500 ml',description:'Hausgemachte Tomatensauce aus sonnengereiften Thurgauer Tomaten. Inhalt: 500 ml.',
+  title:current.length===1?'Tomatensauce '+current[0].title.trim():'Tomatensauce',description:'Hausgemachte Tomatensauce aus sonnengereiften Thurgauer Tomaten.'+(current.length===1?' Inhalt: '+current[0].title.trim()+'.':' Erhältlich in 250 ml und 500 ml.'),
   featuredImage:current[0].image||product.featuredImage,images:product.images.nodes};
 }
 export function createStorefront({domain = process.env.SHOPIFY_STORE_DOMAIN || 'biottoslaedeli.myshopify.com', version = process.env.SHOPIFY_API_VERSION || '2026-10', token = process.env.SHOPIFY_STOREFRONT_TOKEN, fetchImpl = fetch, cacheMs = 30000} = {}) {
