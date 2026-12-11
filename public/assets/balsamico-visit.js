@@ -3,7 +3,12 @@
  const request=document.getElementById('BtDegustationRequest');
  const trigger=document.querySelector('a[href="#BtDegustationRequest"]');
  const show=()=>{if(request)request.open=true;};
- trigger?.addEventListener('click',()=>{show();request?.querySelector('select')?.focus({preventScroll:true});});
+ trigger?.addEventListener('click',event=>{
+  if(!request)return;event.preventDefault();show();
+  if(location.hash!=='#BtDegustationRequest')history.replaceState(null,'','#BtDegustationRequest');
+  const field=request.querySelector('select');field?.focus({preventScroll:true});
+  if(matchMedia('(max-width: 749px)').matches&&field?.getBoundingClientRect().bottom>innerHeight)request.scrollIntoView({block:'nearest',behavior:'instant'});
+ });
  if(location.hash==='#BtDegustationRequest')show();
  const labels=document.querySelector('[data-bt-labels]');
  const dialog=document.querySelector('[data-bt-label-dialog]');

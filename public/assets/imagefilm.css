@@ -32,3 +32,28 @@
 @media(max-width:1050px){.imagefilm{padding:32px;gap:32px}.imagefilm-shop{grid-template-columns:80px minmax(0,1fr) minmax(220px,.9fr);gap:20px;padding:24px}.imagefilm-product{height:120px}.imagefilm-shop-eyebrow{letter-spacing:1px;font-size:9px}}
 @media(max-width:799px){.imagefilm{grid-template-columns:1fr;gap:28px;margin-top:40px;margin-bottom:40px;padding:28px 22px;border-radius:14px}.imagefilm-copy{padding:0}.imagefilm-copy h2{font-size:40px}.imagefilm-copy>p:not(.imagefilm-eyebrow){max-width:48ch;margin-bottom:20px}.imagefilm-eyebrow{font-size:10px;margin-bottom:20px;letter-spacing:1.7px}.imagefilm-shop{grid-template-columns:72px minmax(0,1fr);gap:16px;padding:20px}.imagefilm-product{height:110px}.imagefilm-purchase{grid-column:1/-1;padding-top:18px;border-top:1px solid #e2d8c8}.imagefilm-shop h3{font-size:25px}.imagefilm-shop-copy>p:not(.imagefilm-shop-eyebrow){font-size:13px}.imagefilm-shop-eyebrow{line-height:1.6;margin-bottom:8px}.imagefilm-play-circle{width:60px;height:60px}}
 @media(prefers-reduced-motion:reduce){.imagefilm-play-circle,.imagefilm-shop .button{transition:none}}
+
+
+/* A quiet editorial film and a separate compact shop row. */
+.imagefilm{background:#faf7ef;color:#153e2c;box-shadow:none;border:1px solid #e7ddcb;border-radius:10px;padding:clamp(18px,4vw,46px);gap:clamp(18px,3vw,36px);margin-block:clamp(30px,5vw,66px)}
+.imagefilm-copy{padding:0}
+.imagefilm-eyebrow{color:#6a5637;margin-bottom:13px}
+.imagefilm-eyebrow:before{background:#a78e64}
+.imagefilm-copy h2{color:#173e2c;font-size:clamp(1.9rem,4vw,3.4rem);margin-bottom:10px;text-wrap:balance}
+.imagefilm-copy>p:not(.imagefilm-eyebrow){color:#46574b;font-size:.98rem;line-height:1.6;margin-bottom:12px}
+.imagefilm-duration{color:#665537}
+.imagefilm-media{border:0;border-radius:7px;box-shadow:none;background:#142c24}
+.imagefilm-play{background:none;text-shadow:none}
+.imagefilm-play-circle{width:54px;height:54px;color:#173e2c;background:#faf7ef;border:1px solid #fff;backdrop-filter:none;box-shadow:0 2px 12px #0006}
+.imagefilm-play:hover .imagefilm-play-circle{background:#fff;color:#173e2c}
+.imagefilm-shop{border:0;border-top:1px solid #ddd1ba;border-radius:0;background:transparent;gap:12px 22px;padding:14px 0 0;grid-template-columns:66px minmax(0,1fr) minmax(230px,1fr)}
+.imagefilm-product{height:76px}
+.imagefilm-shop h3{font-size:clamp(1.28rem,2.4vw,1.65rem);margin:0}
+.imagefilm-details{margin-top:5px}
+.imagefilm-price{font-size:1.07rem;margin:0 0 4px}
+.imagefilm-shop .product-form{gap:5px}
+@media(max-width:799px){
+ .imagefilm-shop{grid-template-columns:56px minmax(0,1fr);gap:8px 12px}
+ .imagefilm-purchase{padding:4px 0 0;border:0}
+ .imagefilm-product{height:63px}
+}

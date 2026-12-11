@@ -54,7 +54,7 @@ function setup({reduced=false,hover=true}={}){
 
 test('the three bottles link to products and have no movement controls or hover handlers',()=>{
  const markup=home([]);
- const bottleLinks=[...markup.matchAll(/<a class="vinegar-bottle-trigger"[^>]+href="([^"]+)"/g)];
+ const bottleLinks=[...markup.matchAll(/<a class="vinegar-bottle-trigger bt-vinegar-purchase" data-vinegar-bottle href="([^"]+)"/g)];
  assert.equal(bottleLinks.length,3);
  assert.match(markup,/<span class="mosti-mascot"><img /);
  assert.doesNotMatch(markup,/data-vinegar-(?:motion|sound)/);
