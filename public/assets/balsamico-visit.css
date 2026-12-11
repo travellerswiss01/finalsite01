@@ -15,3 +15,60 @@
  #degustation .bt-degu-history h2{font:500 clamp(1.3rem,2.7vw,2rem)/1.15 Georgia,serif;color:#664623;margin:0 0 5px}
  #degustation .bt-degu-history p{margin:0}
  @media(max-width:749px){.bt-degu-wrap,.bt-degu-history{grid-template-columns:1fr}.bt-degu-photo img{max-height:200px}.bt-degu-wrap{gap:12px}}
+
+/* Storefront introduction and event information */
+.bt-market{display:flex;justify-content:center;align-items:baseline;gap:8px 16px;flex-wrap:wrap;background:#eae1ce;color:#2b3c2d;padding:10px 16px;font-size:.89rem;line-height:1.35;text-align:center}
+.bt-market strong{font-weight:750}
+.bt-degu-copy{min-width:0}
+#DegustationTitle{font-size:clamp(2.3rem,5vw,4.7rem);max-width:15ch;text-wrap:balance;overflow-wrap:normal}
+.bt-degu-wrap{column-gap:clamp(20px,5vw,76px)}
+.bt-degu-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+.bt-degu-secondary{display:inline-flex;align-items:center;min-height:46px;padding:9px 15px;border:1px solid #244532;border-radius:3px;color:#244532;background:transparent;font:inherit;font-weight:700;text-decoration:none}
+.bt-degu-secondary:hover{background:#e8dfce;color:#173226}
+#degustation .bt-degu-button:hover{background:#183323;color:white}
+.bt-degu-request{margin-top:12px;scroll-margin-top:18px}
+.bt-degu-request summary{background:transparent;color:#244532;border:0;padding-left:0;text-decoration:underline;text-underline-offset:3px}
+.js .bt-degu-request:not([open]) summary{position:absolute;width:1px;height:1px;min-height:0;overflow:hidden;clip-path:inset(50%);pointer-events:none}
+.js .bt-degu-request:not([open]) summary:focus-visible{position:static;width:auto;height:auto;min-height:44px;clip-path:none;pointer-events:auto}
+.bt-home-choices{display:flex;flex-wrap:wrap;gap:8px 14px;padding-block:16px}
+.bt-home-choices a{display:inline-flex;gap:8px;align-items:center;justify-content:space-between;min-height:44px;padding:6px 11px;border-bottom:1px solid #cfc4af;color:#244532;font-weight:650;text-decoration:none}
+.bt-home-choices a:hover,.bt-home-choices a:focus-visible{background:#f6f0e5}
+.featured[aria-label="Geschenkideen"] .product-card{border-color:#d9cebc}
+.bt-firm-link{padding-top:12px}
+.bt-lucia-home{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:28px;margin-block:28px;padding-block:24px;border-block:1px solid #d9cebc}
+.bt-lucia-home h2{margin-bottom:10px}
+.bt-lucia-home img{display:block;width:100%;height:clamp(188px,29vw,330px);object-fit:cover;object-position:center 29%;border-radius:4px}
+@media(max-width:749px){
+ .bt-market{gap:1px;flex-direction:column;align-items:center;padding-block:8px}
+ .bt-degu-wrap{padding:20px 17px;grid-template-columns:minmax(0,1fr) minmax(0,24%);gap:9px;align-items:start}
+ #DegustationTitle{font-size:clamp(1.65rem,6.4vw,2.65rem);letter-spacing:-.045em}
+ #degustation .bt-degu-eyebrow{font-size:.62rem;letter-spacing:.075em;margin-bottom:8px}
+ #degustation .bt-degu-story{margin:7px 0 8px;font-size:1.14rem}
+ #degustation .bt-degu-copy>p:not([class]){font-size:.93rem;margin:0}
+ .bt-degu-photo{margin-top:32px}
+ .bt-degu-photo img{max-height:170px}
+ .bt-degu-actions{margin-top:11px;gap:6px}
+ .bt-degu-actions a{font-size:.87rem;padding-inline:9px;min-height:44px}
+ .bt-degu-history{padding:13px 17px;gap:12px}
+ #degustation .bt-degu-history h2{font-size:1.18rem}
+ .bt-degu-history p{font-size:.9rem}
+ .bt-home-choices a{font-size:.88rem}
+ .bt-lucia-home{grid-template-columns:1fr;gap:14px}
+}
+.bt-vinegar-home{padding-block:22px}
+.bt-vinegar-home .vinegar-lineup{position:static;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;transform:none;max-width:810px;margin-inline:auto}
+.bt-vinegar-home .vinegar-lineup-item{position:static;transform:none;margin:0;text-align:center;min-width:0}
+.bt-vinegar-home .vinegar-bottle-trigger{display:block;height:auto}
+.bt-vinegar-home .vinegar-bottle-trigger img{width:100%;height:clamp(94px,22vw,235px);object-fit:contain}
+.bt-vinegar-home .vinegar-lineup-item figcaption{position:static;transform:none;white-space:normal;font-size:clamp(.72rem,2.1vw,1rem)}
+.bt-vinegar-home [hidden]{display:none}
+.bt-vinegar-home{position:relative}
+.bt-vinegar-home .mosti-mascot{position:static;display:block;width:52px;margin:0 0 3px auto;transform:none;pointer-events:none}
+.bt-vinegar-home .mosti-mascot img{display:block;width:100%;height:auto}
+.bt-vinegar-home .vinegar-lineup{height:auto;grid-template-rows:auto;overflow:visible;padding:0}
+.bt-vinegar-home .vinegar-lineup .vinegar-lineup-item{height:auto;container-type:normal}
+.bt-vinegar-home .vinegar-lineup .vinegar-bottle-trigger{position:static;inset:auto}
+.bt-vinegar-home .vinegar-lineup .vinegar-lineup-item img{position:static;display:block;width:100%;height:clamp(94px,22vw,235px);transform:none;object-fit:contain;object-position:center}
+.bt-vinegar-home .vinegar-lineup .vinegar-lineup-item figcaption{display:block;min-height:0;padding:6px 2px;box-shadow:none;border:0;background:none}
+.bt-vinegar-home [data-bt-labels]{margin-top:12px}
+@media(max-width:749px){.bt-degu-photo img{transform:scale(1.34);transform-origin:50% 30%}}

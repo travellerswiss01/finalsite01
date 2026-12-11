@@ -1,4 +1,17 @@
 (()=>{
+ document.documentElement.classList.add('js');
+ const request=document.getElementById('BtDegustationRequest');
+ const trigger=document.querySelector('a[href="#BtDegustationRequest"]');
+ const show=()=>{if(request)request.open=true;};
+ trigger?.addEventListener('click',()=>{show();request?.querySelector('select')?.focus({preventScroll:true});});
+ if(location.hash==='#BtDegustationRequest')show();
+ const labels=document.querySelector('[data-bt-labels]');
+ const dialog=document.querySelector('[data-bt-label-dialog]');
+ if(labels&&typeof dialog?.showModal==='function'){
+  labels.hidden=false;
+  labels.addEventListener('click',()=>dialog.showModal());
+  dialog.addEventListener('close',()=>labels.focus());
+ }
  const form=document.getElementById('BtDegustationForm');
  const date=document.getElementById('BtDegustationDate');
  if(!form||!date)return;
