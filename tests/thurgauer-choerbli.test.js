@@ -18,3 +18,19 @@ test('Chörbli presents the confirmed contents with both original photo sizes, w
  }
  assert.doesNotMatch(listing([],{gifts:false}),/id="thurgauer-choerbli"/);
 });
+
+test('Chörbli links to exact Shopify sizes and uses the cart only for a configured basket',()=>{
+ const v=(id,title)=>({id:'gid://shopify/ProductVariant/'+id,title,availableForSale:true,price:{amount:'9.90',currencyCode:'CHF'}});
+ const p=(handle,variants)=>({id:'gid://shopify/Product/11',handle,title:handle,productType:'Spezialitäten',images:[],availableForSale:true,variants});
+ const items=[p('birnenweggen',[v('11','Default Title')]),p('birnen-balsamico',[v('21','250ml'),v('22','100ml')]),p('apfelbalsamico',[v('31','100ml')]),p('tomatensauce',[v('41','500 ml')])];
+ const card=home(items).match(/<section [^>]*id="thurgauer-choerbli"[\s\S]*?<\/section>/)[0];
+ assert.match(card,/href="\/produkte\/birnenweggen"/);
+ assert.match(card,/href="\/produkte\/birnen-balsamico\?variant=22"/);
+ assert.match(card,/href="\/produkte\/apfelbalsamico\?variant=31"/);
+ assert.doesNotMatch(card,/href="\/produkte\/tomatensauce/);
+ assert.match(card,/mailto:biottoslaedeli@gmail.com\?subject=Tomatensauce%20250%20ml/);
+ items.push(p('thurgauer-choerbli',[v('51','Default Title')]));
+ const ready=home(items);
+ assert.match(ready,/name="variantId" type="hidden" value="gid:\/\/shopify\/ProductVariant\/51"/);
+ assert.match(ready,/Chörbli in den Warenkorb/);
+});
