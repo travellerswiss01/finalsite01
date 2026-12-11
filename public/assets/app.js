@@ -26,7 +26,7 @@ function cartMarkup(value){
 }
 function renderCart(value,warnings=[]){
  cart=value;
- document.querySelectorAll('[data-cart-count]').forEach(el=>el.textContent=value?.totalQuantity||0);
+ document.querySelectorAll('[data-cart-count]').forEach(el=>{el.textContent=value?.totalQuantity||0;el.hidden=!value?.totalQuantity;});
  for(const selector of ['[data-cart-content]','[data-cart-page-content]'])document.querySelectorAll(selector).forEach(el=>el.innerHTML=cartMarkup(value));
  const message=warnings.map(w=>w.message).join(' ');document.querySelectorAll('[data-cart-message]').forEach(el=>{el.textContent=message;el.classList.toggle('cart-warning',Boolean(message));});
  if(status)status.textContent=`${value?.totalQuantity||0} Artikel im Warenkorb. ${message}`;
@@ -110,13 +110,14 @@ async function changeLine(lineId,quantity,remove=false){
 }
 document.addEventListener('submit',async e=>{
  const form=e.target.closest('.product-form');
- if(form&&!form.hasAttribute('data-shopify-direct')){
+ if(form){
   e.preventDefault();if(busy)return;clearErrors();setBusy(true);
   const button=form.querySelector('button[type=submit]');const formError=form.querySelector('.form-error');
   button.disabled=true;form.setAttribute('aria-busy','true');formError.hidden=true;
   const data=new FormData(form);const quantity=Number(data.get('quantity')||1);
-  try{const result=await api('/api/cart/add',{variantId:data.get('variantId'),quantity});renderCart(result.cart,result.warnings);openCart(button);}
-  catch(err){await syncCart().catch(()=>{});offerShopifyCart(formError,err,[{merchandiseId:data.get('variantId'),quantity}]);formError.hidden=false;}
+  const variantId=data.get('variantId')||(data.get('id')?'gid://shopify/ProductVariant/'+data.get('id'):'');
+  try{const result=await api('/api/cart/add',{variantId,quantity});renderCart(result.cart,result.warnings);openCart(button);}
+  catch(err){await syncCart().catch(()=>{});offerShopifyCart(formError,err,[{merchandiseId:variantId,quantity}]);formError.hidden=false;}
   finally{setBusy(false);button.disabled=false;form.removeAttribute('aria-busy');}
  }
  if(e.target.id==='InquiryForm'){
@@ -124,6 +125,18 @@ document.addEventListener('submit',async e=>{
  }
 });
 document.addEventListener('click',async e=>{
+ const add=e.target.closest('[data-cart-add]');
+ if(add&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.shiftKey){
+  e.preventDefault();if(busy)return;
+  const variantId='gid://shopify/ProductVariant/'+add.dataset.cartAdd;
+  const area=add.parentElement;let formError=area.querySelector('[data-basket-error]');
+  if(!formError){formError=document.createElement('p');formError.dataset.basketError='';formError.setAttribute('role','alert');add.after(formError);}
+  formError.hidden=true;formError.textContent='';clearErrors();setBusy(true);add.setAttribute('aria-busy','true');
+  try{const result=await api('/api/cart/add',{variantId,quantity:1});renderCart(result.cart,result.warnings);openCart(add);}
+  catch(err){await syncCart().catch(()=>{});offerShopifyCart(formError,err,[{merchandiseId:variantId,quantity:1}]);formError.hidden=false;}
+  finally{setBusy(false);add.removeAttribute('aria-busy');}
+  return;
+ }
  if(e.target.closest('[data-cart-close]'))drawer?.close();
  const trigger=e.target.closest('[data-cart-open]');
  if(trigger){e.preventDefault();if(busy)return;clearErrors();setBusy(true);try{await syncCart();openCart(trigger);}catch(err){openCart(trigger);error(err.message);}finally{setBusy(false);}}
@@ -243,13 +256,11 @@ if(offerCarousel){
   clearErrors();errorNode.textContent='';setBusy(true);
   event.currentTarget.disabled=true;event.currentTarget.textContent='Wird hinzugefügt …';
   try{
-   const id=mostVariant.id.match(/^gid:\/\/shopify\/ProductVariant\/([0-9]{1,20})$/)?.[1];
-   if(!id)throw new Error('Diese Grösse konnte nicht ausgewählt werden.');
-   const params=new URLSearchParams({id,quantity:String(quantity),return_to:'/cart'});
-   location.assign('https://biottoslaedeli.myshopify.com/cart/add?'+params);
+   const result=await api('/api/cart/add',{variantId:mostVariant.id,quantity});
+   renderCart(result.cart,result.warnings);mostDialog.close();openCart(mostOpener);
   }catch(error){
    await syncCart().catch(()=>{});
-   errorNode.textContent=error.message;
+   offerShopifyCart(errorNode,error,[{merchandiseId:mostVariant.id,quantity}]);
   }finally{
    setBusy(false);
    const add=mostDialog.querySelector('[data-most-add]');
