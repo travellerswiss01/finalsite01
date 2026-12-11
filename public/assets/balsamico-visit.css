@@ -251,3 +251,11 @@ body:has(.bt-market) .announcement{display:none}
 .bt-gift-pending{color:#5e6359;font-size:.9rem}
 .bt-degu-photo a{display:block;border-radius:4px}
 .bt-degu-photo a:hover{background:#eee6d6}
+
+/* Match the other gift cards without cropping the original photo. */
+.bt-choerbli.bt-season-gift{padding:0;margin-inline:auto;margin-block:20px}
+.bt-choerbli.bt-season-gift>figure{position:relative;min-height:0;border-radius:0;align-self:center}
+.bt-choerbli.bt-season-gift>div{align-self:center;background:transparent;border:0;border-radius:0}
+.bt-choerbli-contents summary{cursor:pointer;font-weight:650;min-height:44px;padding-block:11px}
+.bt-choerbli-contents[open] summary{margin-bottom:4px}
+.bt-choerbli-contents+.bt-choerbli-actions{margin-top:6px}

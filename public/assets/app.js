@@ -110,7 +110,7 @@ async function changeLine(lineId,quantity,remove=false){
 }
 document.addEventListener('submit',async e=>{
  const form=e.target.closest('.product-form');
- if(form){
+ if(form&&!form.hasAttribute('data-shopify-direct')){
   e.preventDefault();if(busy)return;clearErrors();setBusy(true);
   const button=form.querySelector('button[type=submit]');const formError=form.querySelector('.form-error');
   button.disabled=true;form.setAttribute('aria-busy','true');formError.hidden=true;
@@ -243,10 +243,10 @@ if(offerCarousel){
   clearErrors();errorNode.textContent='';setBusy(true);
   event.currentTarget.disabled=true;event.currentTarget.textContent='Wird hinzugefügt …';
   try{
-   const result=await api('/api/cart/add',{variantId:mostVariant.id,quantity});
-   renderCart(result.cart,result.warnings);
-   mostDialog.close();
-   openCart(event.currentTarget);
+   const id=mostVariant.id.match(/^gid:\/\/shopify\/ProductVariant\/([0-9]{1,20})$/)?.[1];
+   if(!id)throw new Error('Diese Grösse konnte nicht ausgewählt werden.');
+   const params=new URLSearchParams({id,quantity:String(quantity),return_to:'/cart'});
+   location.assign('https://biottoslaedeli.myshopify.com/cart/add?'+params);
   }catch(error){
    await syncCart().catch(()=>{});
    errorNode.textContent=error.message;
