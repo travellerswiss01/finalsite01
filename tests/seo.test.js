@@ -16,6 +16,24 @@ async function run(fn,{catalog=async()=>[normalizedProduct]}={}){
 const meta=(html,name)=>html.match(new RegExp(`<meta name="${name}" content="([^"]*)"`))?.[1];
 const data=html=>[...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map(match=>JSON.parse(match[1]));
 
+test('flagship and gift pages expose accurate search snippets and page-specific previews',()=>run(async get=>{
+ const product=await get('/produkte/apfelbalsamico?utm_source=qa');
+ assert.equal(product.status,200);
+ assert.match(product.html,/<title>Apfelbalsamico aus dem Thurgau \| Biottos Lädeli<\/title>/);
+ assert.match(meta(product.html,'description'),/drei Jahre gereiftem Thurgauer Apfelessig/);
+ assert.match(product.html,/rel="canonical" href="https:\/\/biottoslaedeli\.ch\/produkte\/apfelbalsamico"/);
+ assert.equal(data(product.html).find(item=>item['@type']==='Product').name,'Apfelbalsamico');
+ const gift=await get('/geschenkkoerbe');
+ assert.match(gift.html,/<title>Thurgauer Geschenkkörbe &amp; Geschenksets \| Biottos Lädeli<\/title>/);
+ assert.match(meta(gift.html,'description'),/regionale Geschenksets/);
+ assert.ok(gift.html.includes('property="og:image" content="'+canonicalOrigin+'/assets/thurgauer-choerbli-920.webp"'));
+ const photo=await get('/assets/thurgauer-choerbli-920.webp');
+ assert.equal(photo.status,200);
+ assert.match(photo.headers.get('content-type'),/image\/webp/);
+ const home=await get('/');
+ assert.ok(home.html.includes('property="og:image" content="'+canonicalOrigin+'/assets/hero.jpg"'));
+},{catalog:async()=>[{...normalizedProduct,handle:'apfelbalsamico',title:'Apfelbalsamico'}]}));
+
 test('key pages have distinct server-rendered descriptions and canonical URLs',()=>run(async get=>{
  const routes=['/','/sortiment','/saisonales','/geschenkkoerbe','/geschenk-konfigurator','/kontakt','/ueber-uns','/garten','/kochservice',productUrl(normalizedProduct)];
  const descriptions=new Set();

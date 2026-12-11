@@ -91,7 +91,8 @@ export function shell(content,{path='/',title='Geschenke aus dem Thurgau',descri
  const canonical=origin+(product?productUrl(product):path);
  const pageTitle=title.includes(BRAND)?title:`${title} | ${BRAND}`;
  const productData=product?{'@context':'https://schema.org','@type':'Product',name:product.title,description:product.description,url:canonical,image:[...new Set([product.featuredImage?.url,...product.images.map(i=>i.url)].filter(Boolean))],offers:product.variants.filter(hasPrice).map(v=>({'@type':'Offer',price:v.price.amount,priceCurrency:v.price.currencyCode,availability:'https://schema.org/'+(v.availableForSale?'InStock':'OutOfStock'),url:origin+productUrl(product)}))}:null;
- const imageUrl=article?.image?.url||product?.featuredImage?.url||origin+'/assets/hero.jpg';
+ const fallbackImage=status===200&&path==='/geschenkkoerbe'?'/assets/thurgauer-choerbli-920.webp':'/assets/hero.jpg';
+ const imageUrl=article?.image?.url||product?.featuredImage?.url||origin+fallbackImage;
  const structuredData=[];
  if(status===200){
   if(path==='/')structuredData.push({'@context':'https://schema.org','@type':'Store','@id':origin+'/#store',name:BRAND,url:origin+'/',email:EMAIL,telephone:PHONE,description:'Lädeli in Maischhausen (Gemeinde Aadorf, Thurgau) mit regionalen Spezialitäten, Geschenkkörben und Abholung von Onlinebestellungen.',address:{'@type':'PostalAddress',streetAddress:'Hauptstrasse 90',postalCode:'8357',addressLocality:'Guntershausen',addressRegion:'Thurgau',addressCountry:'CH'},openingHoursSpecification:[{'@type':'OpeningHoursSpecification',dayOfWeek:['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],opens:'08:00',closes:'21:00'}]});

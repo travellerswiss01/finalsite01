@@ -185,7 +185,7 @@ export function createApp({store=createStorefront(),origin=process.env.PUBLIC_OR
     '/':'Regionale Spezialitäten und Geschenkharassen aus dem Thurgau bei Biottos Lädeli entdecken. Abholung in Guntershausen.',
     '/sortiment':'Entdecke das Sortiment von Biottos Lädeli: Säfte, Essig und Balsamico, Spezialitäten, Dörrfrüchte, Backwaren und Geschenkharassen.',
     '/saisonales':'Entdecke die saisonale Auswahl von Biottos Lädeli. Hier findest du die aktuell als saisonal gekennzeichneten Produkte aus unserem Sortiment.',
-    '/geschenkkoerbe':'Geschenkkörbe und Geschenkharassen aus dem Thurgau entdecken. Wähle ein Geschenk von Biottos Lädeli oder stelle es individuell zusammen.',
+    '/geschenkkoerbe':'Thurgauer Geschenkkörbe und regionale Geschenksets entdecken. Mit Apfelbalsamico, Birnenweggen und weiteren Spezialitäten aus Biottos Lädeli.',
     '/kontakt':'Fragen zu Geschenkharassen, Firmengeschenken oder Abholung in Guntershausen? Kontaktiere Biottos Lädeli per E-Mail für deine individuelle Anfrage.',
     '/ueber-uns':'Lerne Biottos Lädeli kennen: Spezialitäten aus dem Thurgau, Säfte, Essig, Balsamico und Geschenkharassen. Entdecke unser Sortiment.',
     '/suche':'Durchsuche das Sortiment von Biottos Lädeli nach Produkten und Kategorien.',
@@ -200,10 +200,20 @@ export function createApp({store=createStorefront(),origin=process.env.PUBLIC_OR
    else if(pathname==='/kochservice'){content=view.cookingService();title='Kochen mit Lucia im Thurgau';description='Kochservice bei dir zu Hause für private Anlässe, Geburtstage und Familienfeiern bis 20 Personen im Kanton Thurgau.';}
    else if(['/sortiment','/saisonales','/geschenkkoerbe','/suche'].includes(pathname)){
     const q=(url.searchParams.get('q')||'').slice(0,200);const category=(url.searchParams.get('kategorie')||'').slice(0,100);
-    const seasonal=pathname==='/saisonales';content=view.listing(await store.catalog(),{q,category,gifts:pathname==='/geschenkkoerbe',search:pathname==='/suche',seasonal});title=seasonal?'Saisonales':pathname==='/geschenkkoerbe'?'Geschenkkörbe aus dem Thurgau':pathname==='/suche'?'Produkte suchen':'Sortiment';
+    const seasonal=pathname==='/saisonales';content=view.listing(await store.catalog(),{q,category,gifts:pathname==='/geschenkkoerbe',search:pathname==='/suche',seasonal});title=seasonal?'Saisonales':pathname==='/geschenkkoerbe'?'Thurgauer Geschenkkörbe & Geschenksets':pathname==='/suche'?'Produkte suchen':'Sortiment';
    }else if(pathname.startsWith('/produkte/')){
     let handle;try{handle=decodeURIComponent(pathname.slice('/produkte/'.length));}catch{throw new StorefrontError('Ungültige Adresse.',400);}product=(await store.catalog()).find(p=>p.handle===handle);
-    if(product){const variant=url.searchParams.get('variant');const selected=/^\d{1,20}$/.test(variant||'')?product.variants.find(item=>item.id==='gid://shopify/ProductVariant/'+variant):undefined;content=view.productPage(product,selected);title=product.title;description=(product.description.trim()||product.title).replace(/\s+/g,' ').slice(0,160);}
+    if(product){
+     const variant=url.searchParams.get('variant');
+     const selected=/^\d{1,20}$/.test(variant||'')?product.variants.find(item=>item.id==='gid://shopify/ProductVariant/'+variant):undefined;
+     content=view.productPage(product,selected);
+     title=product.title;
+     description=(product.description.trim()||product.title).replace(/\s+/g,' ').slice(0,160);
+     if(product.handle==='apfelbalsamico'){
+      title='Apfelbalsamico aus dem Thurgau';
+      description='Unser Apfelbalsamico entsteht aus drei Jahre gereiftem Thurgauer Apfelessig und Apfeldicksaft. Für Salate, Käse und als kulinarisches Geschenk.';
+     }
+    }
    }else if(pathname==='/firmengeschenke'){content=view.corporateGifts();title='Firmengeschenke aus dem Thurgau';description='Regionale Geschenkharassen und Spezialitäten für Mitarbeitende und Kunden. Individuelle Firmengeschenke bei Biottos Lädeli in Guntershausen anfragen.';}
    else if(pathname==='/kontakt'){content=view.contact();title='Kontakt & individuelle Geschenke';}
    else if(pathname==='/ueber-uns'){content=view.about();title='Über Biottos Lädeli';}
