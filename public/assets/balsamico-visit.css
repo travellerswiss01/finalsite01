@@ -142,7 +142,6 @@
 .bt-choerbli-tile.bt-choerbli-tile--text{grid-template-columns:1fr;place-content:center;text-align:center;padding:12px;min-height:106px}
 
 /* Editorial introduction: one headline, one product fact and two clear paths. */
-body:has(.bt-market) .announcement{display:none}
 #DegustationTitle{max-width:none;text-wrap:normal;font-size:clamp(2rem,5vw,4.95rem)}
 .bt-degu-title-link{color:inherit;text-decoration:underline;text-decoration-color:#a58658;text-decoration-thickness:1px;text-underline-offset:.14em}
 .bt-degu-title-link:hover{text-decoration-color:#244532;text-decoration-thickness:2px}
@@ -259,3 +258,12 @@ body:has(.bt-market) .announcement{display:none}
 .bt-choerbli-contents summary{cursor:pointer;font-weight:650;min-height:44px;padding-block:11px}
 .bt-choerbli-contents[open] summary{margin-bottom:4px}
 .bt-choerbli-contents+.bt-choerbli-actions{margin-top:6px}
+
+.bt-vinegar-near-hero{max-width:1240px;margin-inline:auto;padding-inline:clamp(20px,5vw,68px)}
+.bt-vinegar-near-hero .vinegar-lineup{max-width:none}
+.bt-vinegar-near-hero .vinegar-lineup .vinegar-lineup-item{background:#fbf8f1;border-color:#e5dacc}
+.bt-vinegar-near-hero .vinegar-lineup .vinegar-lineup-item img{height:clamp(96px,19vw,176px)}
+@media(max-width:749px){
+ .bt-vinegar-near-hero{padding-inline:17px}
+ .bt-vinegar-near-hero .vinegar-lineup .vinegar-lineup-item img{height:clamp(90px,28vw,138px)}
+}
