@@ -183,7 +183,7 @@ function thurgauerChoerbli(products){
 }
 const featuredGiftBaskets=[
  {handle:'thurgauer-apfelharass',title:'Thurgauer Apfelharass',photo:'https://cdn.shopify.com/s/files/1/0967/9559/0922/files/thurgauer-apfelharass.jpg?v=1797018038',contents:'Apfelsaft, Öpfelessig und Öpfelbalsamico, dazu gedörrte Zwetschgen.'},
- {handle:'thurgauer-festtags-harass',title:'Thurgauer Festtags-Harass',photo:'https://cdn.shopify.com/s/files/1/0967/9559/0922/files/thurgauer-festtags-harass.jpg?v=1797018038',contents:'Mit Quittenpunsch, Birä Balsamico, Birnel und hausgemachten Brezeli.'}
+ {handle:'thurgauer-festtags-harass',title:'Thurgauer Festtags-Harass',photo:'https://cdn.shopify.com/s/files/1/0967/9559/0922/files/thurgauer-festtags-harass.jpg?v=1797018038',contents:'Quittenpunsch, Birnensaft, Birnel, hausgemachte Brezeli und Apfelbalsamico.'}
 ];
 function hostedBasketOrder(product,label){
  const variant=product?.variants?.find(isPurchasable);
