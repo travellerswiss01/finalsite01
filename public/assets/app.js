@@ -293,7 +293,12 @@ async function removeCartLine(lineId){
   if(!await flushQuantities())return;
   const line=findCartLine(cart?.lines.nodes||[],lineId,variantId);
   if(!line)return;
-  const result=fallbackCart.active?await fallbackCart.change(line.id,0):await api('/api/cart/remove',{lineId:line.id});
+  let result;
+  if(!fallbackCart.active){
+   try{result=await api('/api/cart/remove',{lineId:line.id});}
+   catch(err){if(err.status&&err.status<500)throw err;}
+  }
+  result??=await fallbackCart.changeQuantities([[line.merchandise.id,0]],cart);
   renderCart(result.cart,result.warnings);
   const focusRoot=drawer?.open?drawer:document;
   (focusRoot.querySelector('[data-checkout]')||drawer?.querySelector('[data-cart-close]'))?.focus({preventScroll:true});

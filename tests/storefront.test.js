@@ -89,3 +89,28 @@ test('catalog stock is optionally enriched and inventory scope errors leave the 
   assert.deepEqual(requestNames,['catalog','inventory']);
  }
 });
+
+test('stock verification trusts Shopify quantities and clears only its isolated temporary cart',async()=>{
+ const variantId='gid://shopify/ProductVariant/1';
+ const missingId='gid://shopify/ProductVariant/2';
+ const requests=[];
+ const probe=cartFixture();
+ probe.lines.nodes=[{id:'gid://shopify/CartLine/probe',quantity:3,merchandise:{id:variantId}}];
+ const store=createStorefront({token:'synthetic-catalog-token',fetchImpl:async(_url,options)=>{
+  assert.equal(options.headers['X-Shopify-Storefront-Access-Token'],undefined);
+  assert.equal(options.headers.Cookie,undefined);
+  const {query,variables}=JSON.parse(options.body);
+  requests.push(variables);
+  if(query.includes('mutation CreateCart'))return respond({cartCreate:{cart:probe,userErrors:[],warnings:[]}});
+  assert.match(query,/mutation RemoveLines/);
+  return respond({cartLinesRemove:{cart:{...probe,lines:{nodes:[],pageInfo:{hasNextPage:false}}},userErrors:[],warnings:[]}});
+ }});
+ const lines=[{merchandiseId:variantId,quantity:4},{merchandiseId:missingId,quantity:2}];
+ assert.deepEqual(await store.validateCartQuantities(lines),[{merchandiseId:variantId,quantity:3},{merchandiseId:missingId,quantity:0}]);
+ assert.deepEqual(requests,[{lines},{cartId:probe.id,lineIds:['gid://shopify/CartLine/probe']}]);
+});
+
+test('stock verification reports an unavailable check when Shopify refuses the probe',async()=>{
+ const store=createStorefront({fetchImpl:async()=>Response.json({errors:[{message:'Unavailable'}]},{status:503})});
+ await assert.rejects(store.validateCartQuantities([{merchandiseId:'gid://shopify/ProductVariant/1',quantity:4}]),{status:503});
+});

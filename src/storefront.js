@@ -1,5 +1,4 @@
 import * as queries from './queries.js';
-import {verifyNativeCartQuantities} from './cart-inventory.js';
 
 export class StorefrontError extends Error {
   constructor(message, status = 502, details = []) { super(message); this.status = status; this.details = details; }
@@ -109,21 +108,38 @@ export function createStorefront({domain = process.env.SHOPIFY_STORE_DOMAIN || '
     if (includeInventory && data.cart) await loadInventory(data.cart.lines.nodes.map(line=>line.merchandise));
     return cartWithKnownInventory(data.cart);
   }
-  async function mutateCart(action, id, variables={}) {
+  async function mutateCart(action, id, variables={}, {timeout=15000}={}) {
     const operations={create:[queries.CREATE_CART,'cartCreate'],add:[queries.ADD_LINES,'cartLinesAdd'],update:[queries.UPDATE_LINES,'cartLinesUpdate'],remove:[queries.REMOVE_LINES,'cartLinesRemove'],note:[queries.CART_NOTE_UPDATE,'cartNoteUpdate']};
     const operation=operations[action];if(!operation)throw new StorefrontError('Ungültige Warenkorbaktion.',400);
     // These cart operations use Shopify's public Storefront access and cart keys.
-    const data=await graphql(operation[0],{...(id?{cartId:id}:{}),...variables},{cartOperation:true});const result=data[operation[1]];
+    const data=await graphql(operation[0],{...(id?{cartId:id}:{}),...variables},{cartOperation:true,timeout});const result=data[operation[1]];
     if (result.userErrors?.length) throw new StorefrontError(result.userErrors.map(e=>e.message).join(' '),422,result.userErrors);
     if (!result.cart) throw new StorefrontError('Der Warenkorb konnte nicht aktualisiert werden.');
     if(result.cart.lines.pageInfo.hasNextPage)throw new StorefrontError('Der Warenkorb enthält zu viele Positionen. Bitte fahre zur Kasse fort.',422);
     return {cart:cartWithKnownInventory(result.cart),warnings:result.warnings||[]};
   }
   async function validateCartQuantities(lines) {
+    let probe;
     try {
-      return await verifyNativeCartQuantities(`https://${domain}`,lines,fetchImpl);
+      // A temporary Storefront cart validates stock independently of the shopper's session.
+      probe = (await mutateCart('create',null,{lines},{timeout:2500})).cart;
+      const accepted = new Map();
+      for (const line of probe.lines.nodes) {
+        const id=line.merchandise.id;
+        const quantity=line.quantity;
+        if(!Number.isInteger(quantity)||quantity<1)throw new Error('Invalid Shopify cart quantity');
+        accepted.set(id,(accepted.get(id)||0)+quantity);
+      }
+      return lines.map(line=>{
+        const quantity=accepted.get(line.merchandiseId)||0;
+        if(quantity>line.quantity)throw new Error('Unexpected Shopify cart quantity');
+        return {merchandiseId:line.merchandiseId,quantity};
+      });
     } catch {
       throw new StorefrontError('Der Lagerbestand konnte gerade nicht überprüft werden.',503);
+    } finally {
+      const lineIds=probe?.lines.nodes.map(line=>line.id);
+      if(probe?.id&&lineIds.length)await mutateCart('remove',probe.id,{lineIds},{timeout:1000}).catch(()=>{});
     }
   }
   let cachedShop;
