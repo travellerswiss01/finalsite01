@@ -274,7 +274,8 @@
 .bt-vinegar-near-hero .bt-vinegar-tile .bt-vinegar-stage>img{position:absolute;top:auto;left:50%;bottom:8px;display:block;width:calc(var(--bt-bottle-height) * var(--bt-photo-scale));height:auto;max-width:none;aspect-ratio:1;object-fit:contain;transform:translate(var(--bt-photo-x),var(--bt-photo-y));transform-origin:center;mix-blend-mode:multiply}
 .bt-vinegar-near-hero .bt-vinegar-name{display:block;align-self:start;padding:3px 6px 11px;line-height:1.24;font-size:clamp(.75rem,2.7vw,.98rem);font-weight:690;text-wrap:balance;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:#837353;text-underline-offset:.22em;transition:text-decoration-color .2s}
 .bt-vinegar-near-hero .vinegar-detail-grid{--bt-bottle-height:clamp(108px,28vw,285px);grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,2vw,20px);margin-top:8px}
-.bt-vinegar-near-hero .vinegar-detail-grid .bt-vinegar-tile{height:auto;background:#fff}
+.bt-vinegar-near-hero .vinegar-detail-grid .bt-vinegar-tile{height:auto;min-width:0;container-type:normal;position:static;background:#fff}
+.bt-vinegar-near-hero .vinegar-detail-grid .bt-vinegar-purchase{height:auto}
 .bt-vinegar-near-hero .bt-vinegar-purchase:focus-visible{outline:2px solid #244532;outline-offset:2px}
 @media(hover:hover) and (pointer:fine){
  .bt-vinegar-near-hero .bt-vinegar-purchase:hover .bt-vinegar-stage{transform:translateY(-3px)}
