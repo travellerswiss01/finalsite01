@@ -301,3 +301,22 @@
  .bt-degu-request-row{padding-inline:17px}
  .bt-degu-wrap .bt-degu-photo img{max-height:140px}
 }
+
+/* Phone: pair the title with the full bottle, then give the actions their own row. */
+.bt-degu-intro{display:contents}
+@media(max-width:749px){
+ #degustation>.bt-degu-wrap{grid-template-columns:minmax(0,1fr) minmax(86px,35%);gap:9px 12px;align-items:center;padding-block:12px 10px}
+ .bt-degu-wrap>.bt-degu-copy{display:contents}
+ .bt-degu-wrap .bt-degu-intro{display:block;grid-column:1;grid-row:1;min-width:0}
+ #DegustationTitle{font-size:clamp(1.5rem,6.55vw,2.65rem)}
+ .bt-degu-wrap>.bt-degu-photo{grid-column:2;grid-row:1;align-self:center;justify-self:center;width:100%;max-width:182px}
+ .bt-degu-wrap .bt-degu-photo img{height:clamp(142px,44vw,215px);max-height:none;transform:scale(1.12);transform-origin:center}
+ .bt-degu-wrap .bt-degu-actions{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0}
+ .bt-degu-wrap .bt-degu-actions a{justify-content:center;text-align:center;padding-inline:6px;line-height:1.25}
+ .bt-degu-wrap .bt-degu-links{grid-column:1/-1;grid-row:3;margin:0;font-size:.86rem}
+}
+
+/* Fine champagne edging frames the collection without tinting the original images. */
+.bt-season-gift{border-color:#bca475;background:#fcfaf6}
+.bt-season-gift>div{padding:clamp(14px,2vw,26px)}
+.bt-season-gift h2{color:#25372a;letter-spacing:-.02em}
