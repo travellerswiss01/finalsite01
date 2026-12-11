@@ -325,3 +325,10 @@
 .bt-vinegar-near-hero .bt-vinegar-product-name{display:block;min-block-size:2.48em;overflow-wrap:anywhere;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:#837353;text-underline-offset:.22em;transition:text-decoration-color .2s}
 .bt-vinegar-near-hero .bt-vinegar-volume{display:block;margin-top:3px;color:#5d6358;font-size:.88em;font-weight:500;text-decoration:none}
 @media(prefers-reduced-motion:reduce){.bt-vinegar-near-hero .bt-vinegar-product-name{transition:none}}
+
+.bt-press li img.bt-press-original{object-fit:contain;background:#29261f}
+.bt-press-read{display:block;margin-top:5px;font-size:.76rem;color:#49634f}
+.bt-press-summary{margin-block:12px 0;max-width:65ch}
+.bt-press-summary summary{cursor:pointer;color:#294635;font-weight:650;min-height:44px;padding:10px 0}
+.bt-press-summary p{margin:0 0 8px}
+.bt-press-summary p+p{color:#585c55;font-size:.8rem}
