@@ -21,10 +21,10 @@ Webseite: http://localhost:3000. Für den Produktionsbetrieb `npm start` verwend
 - Startseite mit Original-Logo, Marktstand-Bild und dynamischen Geschenkboxen.
 - Vollständiges Sortiment mit Produkt- und Varianten-Paginierung, Suche und Kategorien.
 - Produktdetailseiten mit vollständiger Beschreibung, Bildern und Variantenwahl.
-- Shopify-Warenkorb-Drawer: hinzufügen, Menge ändern, entfernen; bleibt bei Seitenwechsel und Neuladen erhalten.
+- Der Warenkorb aktualisiert sich beim Hinzufügen auf derselben Seite. Über die Bestätigung oder das Warenkorb-Symbol öffnet sich die Seitenschublade. Dort lassen sich Mengen ändern und Artikel entfernen.
 - Checkout über die von Shopify erzeugte Checkout-Adresse. Versand, Steuern, Zahlung und Bestellung verarbeitet Shopify.
-- Shopify ist die verbindliche Instanz für Verfügbarkeit und Warenkorbpreise. Lagerwarnungen werden angezeigt.
-- Kontaktformular öffnet einen vorausgefüllten E-Mail-Entwurf; Versand erfolgt durch den Kunden. Kein stiller Formularversand.
+- Shopify prüft Verfügbarkeit und Preise. Bei einer Störung der Storefront-Warenkorb-API bleiben Varianten und Mengen im Browser. Die Auswahl wird beim Klick auf «Zur Kasse» per Shopify-Warenkorb-Link übergeben. Eine freiwillige Grusskarte bleibt bis zur Übergabe im Sitzungsspeicher.
+- Kontakt per E-Mail oder Telefon. Die E-Mail-Option öffnet einen Entwurf mit vorausgefülltem Betreff. Für den Kochservice übernimmt das Anfrageformular die eingegebenen Angaben in den Entwurf.
 - Rechtstexte werden aus den im Shopify-Shop hinterlegten Richtlinien geladen.
 - Serverseitig gerenderte Produktseiten, strukturierte Produktdaten, Sitemap und responsive Bilder.
 

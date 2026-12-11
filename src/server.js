@@ -194,7 +194,7 @@ export function createApp({store=createStorefront(),origin=process.env.PUBLIC_OR
    description=descriptions[pathname];
    const noindex=['/sortiment','/saisonales','/geschenkkoerbe'].includes(pathname)&&['q','kategorie'].some(key=>Boolean(url.searchParams.get(key)));
 
-   if(pathname==='/'){content=view.home(await store.catalog());title='Spezialitäten & Geschenkharassen aus dem Thurgau';}
+   if(pathname==='/'){content=view.home(await store.catalog());title='Apfelbalsamico & Genussgeschenke aus dem Thurgau';}
    else if(pathname==='/geschenk-konfigurator'){content=view.giftConfigurator(await store.catalog());title='Geschenk zusammenstellen';description='Wähle Thurgauer Spezialitäten und stelle dein persönliches Geschenk zusammen.';}
    else if(pathname==='/garten'){content=view.gardenService();title='Garten & Obstbäume mit Otto';description='Otto, gelernter Baumschulist mit 40 Jahren Erfahrung: Obstbaumschnitt, Sortenberatung und Veredelung. Direkt anrufen: 079 935 00 64.';}
    else if(pathname==='/kochservice'){content=view.cookingService();title='Kochen mit Lucia im Thurgau';description='Kochservice bei dir zu Hause für private Anlässe, Geburtstage und Familienfeiern bis 20 Personen im Kanton Thurgau.';}
@@ -211,7 +211,10 @@ export function createApp({store=createStorefront(),origin=process.env.PUBLIC_OR
      description=(product.description.trim()||product.title).replace(/\s+/g,' ').slice(0,160);
      if(product.handle==='apfelbalsamico'){
       title='Apfelbalsamico aus dem Thurgau';
-      description='Unser Apfelbalsamico entsteht aus drei Jahre gereiftem Thurgauer Apfelessig und Apfeldicksaft. Für Salate, Käse und als kulinarisches Geschenk.';
+      description='33 Thurgauer Apfelsorten, drei Jahre gereifter Thurgauer Apfelessig und Apfeldicksaft. Entdecke unseren Apfelbalsamico für Salate, Käse und Desserts.';
+     }else if(product.handle==='apfelessig'){
+      title='Apfelessig aus dem Thurgau';
+      description='Apfelessig von Biottos Lädeli aus Guntershausen im Thurgau. Entdecke die verfügbaren Gebinde und Ideen für Salate und Vinaigrettes.';
      }
     }
    }else if(pathname==='/firmengeschenke'){content=view.corporateGifts();title='Firmengeschenke aus dem Thurgau';description='Regionale Geschenkharassen und Spezialitäten für Mitarbeitende und Kunden. Individuelle Firmengeschenke bei Biottos Lädeli in Guntershausen anfragen.';}

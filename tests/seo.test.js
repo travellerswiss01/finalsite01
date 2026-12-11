@@ -20,7 +20,7 @@ test('flagship and gift pages expose accurate search snippets and page-specific 
  const product=await get('/produkte/apfelbalsamico?utm_source=qa');
  assert.equal(product.status,200);
  assert.match(product.html,/<title>Apfelbalsamico aus dem Thurgau \| Biottos Lädeli<\/title>/);
- assert.match(meta(product.html,'description'),/drei Jahre gereiftem Thurgauer Apfelessig/);
+ assert.match(meta(product.html,'description'),/33 Thurgauer Apfelsorten, drei Jahre gereifter Thurgauer Apfelessig/);
  assert.match(product.html,/rel="canonical" href="https:\/\/biottoslaedeli\.ch\/produkte\/apfelbalsamico"/);
  assert.equal(data(product.html).find(item=>item['@type']==='Product').name,'Apfelbalsamico');
  const gift=await get('/geschenkkoerbe');

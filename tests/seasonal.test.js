@@ -18,3 +18,10 @@ test('Saisonales offers the full assortment when no seasonal products are availa
  assert.match(html,/Entdecke bis dahin die Spezialitäten aus unserem Sortiment/);
  assert.doesNotMatch(html,/Testprodukt/);
 });
+
+test('seasonal baskets and flagship vinegar are reachable even if Shopify has no matching tag or type',()=>{
+ const basket={...normalizedProduct,handle:'thurgauer-festtags-harass',title:'Thurgauer Festtags-Harass',tags:[]};
+ const balsamico={...normalizedProduct,handle:'apfelbalsamico',title:'Apfelbalsamico',productType:''};
+ assert.match(listing([basket],{seasonal:true}),/data-card="thurgauer-festtags-harass"/);
+ assert.match(listing([balsamico],{category:'Essig & Balsamico'}),/data-card="apfelbalsamico"/);
+});

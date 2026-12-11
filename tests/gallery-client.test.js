@@ -2,8 +2,9 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import vm from 'node:vm';
+import {cartVariantId,createFallbackCart,shopifyCartUrl} from '../public/assets/cart-fallback.js';
 
-const script=readFileSync(new URL('../public/assets/app.js',import.meta.url),'utf8');
+const script=readFileSync(new URL('../public/assets/app.js',import.meta.url),'utf8').replace(/^import [^\n]+\n/,'');
 
 function setup({largeAvailable=true}={}){
  const callbacks={};
@@ -12,7 +13,7 @@ function setup({largeAvailable=true}={}){
   getElementById:()=>null,querySelector:()=>null,querySelectorAll:()=>[],
   addEventListener(type,listener){(callbacks[type]??=[]).push(listener);}
  };
- vm.runInNewContext(script,{document,URL,CustomEvent,fetch:async()=>({ok:true,json:async()=>({cart:null})})});
+ vm.runInNewContext(script,{document,URL,CustomEvent,cartVariantId,createFallbackCart,shopifyCartUrl,fetch:async()=>({ok:true,json:async()=>({cart:null})})});
  const dispatch=(type,target,detail)=>callbacks[type].forEach(fn=>fn({target,detail,preventDefault(){}}));
  const node=()=>({dataset:{},attrs:{},removeAttribute(name){delete this.attrs[name];},setAttribute(name,value){this.attrs[name]=value;}});
  const price=node(),button=node(),caption=node(),note=node(),image=node(),full=node();

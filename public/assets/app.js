@@ -1,45 +1,83 @@
+import {cartVariantId, createFallbackCart, shopifyCartUrl} from './cart-fallback.js?v=1';
+
 const drawer=document.getElementById('CartDrawer');
 const status=document.getElementById('CartStatus');
+const confirmation=document.querySelector('[data-cart-confirmation]');
+const confirmationText=confirmation?.querySelector('[data-cart-confirmation-text]');
 const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=value=>`CHF ${Number(value.amount).toLocaleString('de-CH',{minimumFractionDigits:2,maximumFractionDigits:2})}`;
-let busy=false,cart=null,opener,oldOverflow='';
+let busy=false,cart=null,opener,oldOverflow='',confirmationTimer,cartVersion=0;
 async function api(path,data){
  const response=await fetch(path,{credentials:'same-origin',cache:'no-store',headers:data?{'Content-Type':'application/json'}:{},method:data?'POST':'GET',...(data?{body:JSON.stringify(data)}:{})});
  let payload;try{payload=await response.json();}catch{throw new Error('Die Verbindung ist unterbrochen. Bitte lade den Warenkorb erneut.');}
  if(!response.ok)throw Object.assign(new Error(payload.error||'Die Änderung konnte nicht gespeichert werden.'),{status:response.status});return payload;
 }
+const fallbackCart=createFallbackCart(async ()=>(await api('/api/catalog')).products);
+
 function offerShopifyCart(target,err,lines,greetingCard=''){
  target.textContent=err.message;
  if(err.status&&err.status<500)return;
- const valid=lines.length&&lines.length<=50&&lines.every(line=>/^gid:\/\/shopify\/ProductVariant\/[0-9]{1,20}$/.test(line.merchandiseId)&&Number.isInteger(line.quantity)&&line.quantity>=1&&line.quantity<=250);
- if(!valid)return;
+ const url=shopifyCartUrl(lines,{cartPage:true});
+ if(!url)return;
  const native=document.createElement('a');
- native.href='https://biottoslaedeli.myshopify.com/cart/'+lines.map(line=>line.merchandiseId.split('/').pop()+':'+line.quantity).join(',')+'?storefront=true';
+ native.href=url;
  native.className='bt-shopify-cart-fallback';
  native.textContent='Auswahl im Warenkorb öffnen';
  target.append(' ',native);
  if(greetingCard)target.append(' Deine Grusskarte wird dabei nicht übertragen.');
 }
-function cartMarkup(value){
- if(!value?.totalQuantity)return '<p>Dein Warenkorb ist leer.</p><a class="button" href="/sortiment">Weiter einkaufen</a>';
- return `<div class="cart-form">${value.lines.nodes.map(line=>{const v=line.merchandise;return `<div class="cart-item" data-line="${escape(line.id)}">${v.image?`<a href="/produkte/${encodeURIComponent(v.product.handle)}"><img src="${escape(v.image.url)}" width="90" height="90" alt="${escape(v.image.altText||v.product.title)}" loading="lazy"></a>`:'<span></span>'}<div><a class="cart-row-title" href="/produkte/${encodeURIComponent(v.product.handle)}">${escape(v.product.title)}</a>${!['Default','Default Title'].includes(v.title)?`<small>${escape(v.title)}</small>`:''}<p>${money(line.cost.totalAmount)}</p><div class="quantity-controls"><button type="button" data-delta="-1" aria-label="Menge für ${escape(v.product.title)} verringern" ${line.quantity===1?'disabled':''}>−</button><input type="number" min="1" max="250" step="1" value="${line.quantity}" data-cart-quantity aria-label="Menge für ${escape(v.product.title)}"><button type="button" data-delta="1" aria-label="Menge für ${escape(v.product.title)} erhöhen" ${line.quantity>=250?'disabled':''}>+</button></div><button type="button" class="cart-remove" data-remove>Entfernen</button></div></div>`;}).join('')}${value.note?`<p class="cart-note"><strong>Grusskarte / Bestellnotiz</strong><br>${escape(value.note).replace(/\n/g,'<br>')}</p>`:''}<p class="cart-total">Zwischensumme <strong>${money(value.cost.subtotalAmount)}</strong></p><p class="checkout-note">Abhol- und Lieferoptionen, Rabatte und allfällige Kosten werden beim Bezahlen angezeigt.</p><div class="cart-buttons"><button class="button cart-checkout" type="button" data-checkout>Zur Kasse</button><a href="/sortiment">Weiter einkaufen</a></div></div>`;
+function acknowledgeAdd(){
+ if(!confirmation||drawer?.open)return;
+ if(confirmationText)confirmationText.textContent='Im Warenkorb';
+ if(status)status.textContent=`Hinzugefügt. ${cart.totalQuantity} Artikel im Warenkorb.`;
+ confirmation.hidden=false;
+ clearTimeout(confirmationTimer);
+ confirmationTimer=setTimeout(()=>{
+  if(!confirmation.contains(document.activeElement))confirmation.hidden=true;
+ },5800);
+}
+
+async function addToCart(lines,greetingCard=''){
+ const previousQuantity=cart?.totalQuantity||0;
+ let result;
+ if(fallbackCart.active){
+  result=await fallbackCart.add(lines,null,greetingCard);
+ }else{
+  try{
+   result=await api('/api/cart/add',{lines,...(greetingCard?{greetingCard}:{})});
+  }catch(err){
+   if(err.status&&err.status<500)throw err;
+   result=await fallbackCart.add(lines,cart,greetingCard);
+  }
+ }
+ renderCart(result.cart,result.warnings);
+ if(cart.totalQuantity<=previousQuantity&&result.warnings?.length){
+  throw Object.assign(new Error(result.warnings.map(warning=>warning.message).join(' ')),{status:422});
+ }
+ acknowledgeAdd();
+}
+function cartMarkup(value,inDrawer){
+ const continueShopping=inDrawer?'<button class="cart-continue" type="button" data-cart-close>Weiter einkaufen</button>':'<a href="/sortiment">Weiter einkaufen</a>';
+ if(!value?.totalQuantity)return '<p>Dein Warenkorb ist leer.</p>'+continueShopping;
+ return `<div class="cart-form">${value.lines.nodes.map(line=>{const v=line.merchandise;return `<div class="cart-item" data-line="${escape(line.id)}">${v.image?`<a href="/produkte/${encodeURIComponent(v.product.handle)}"><img src="${escape(v.image.url)}" width="90" height="90" alt="${escape(v.image.altText||v.product.title)}" loading="lazy"></a>`:'<span></span>'}<div><a class="cart-row-title" href="/produkte/${encodeURIComponent(v.product.handle)}">${escape(v.product.title)}</a>${!['Default','Default Title'].includes(v.title)?`<small>${escape(v.title.replace(/(\d)(ml|l)\b/gi,'$1 $2'))}</small>`:''}<p>${money(line.cost.totalAmount)}</p><div class="quantity-controls"><button type="button" data-delta="-1" aria-label="Menge für ${escape(v.product.title)} verringern" ${line.quantity===1?'disabled':''}>−</button><input type="number" min="1" max="250" step="1" value="${line.quantity}" data-cart-quantity aria-label="Menge für ${escape(v.product.title)}"><button type="button" data-delta="1" aria-label="Menge für ${escape(v.product.title)} erhöhen" ${line.quantity>=250?'disabled':''}>+</button></div><button type="button" class="cart-remove" data-remove>Entfernen</button></div></div>`;}).join('')}${value.note?`<p class="cart-note"><strong>Grusskarte / Bestellnotiz</strong><br>${escape(value.note).replace(/\n/g,'<br>')}</p>`:''}<div class="cart-summary"><p class="cart-total">Zwischensumme <strong>${money(value.cost.subtotalAmount)}</strong></p><p class="checkout-note">Abhol- und Lieferoptionen, Rabatte und allfällige Kosten werden beim Bezahlen angezeigt.</p><div class="cart-buttons"><button class="button cart-checkout" type="button" data-checkout>Zur Kasse</button>${continueShopping}</div></div></div>`;
 }
 function renderCart(value,warnings=[]){
- cart=value;
- document.querySelectorAll('[data-cart-count]').forEach(el=>el.textContent=value?.totalQuantity||0);
- for(const selector of ['[data-cart-content]','[data-cart-page-content]'])document.querySelectorAll(selector).forEach(el=>el.innerHTML=cartMarkup(value));
+ cart=value;cartVersion++;
+ document.querySelectorAll('[data-cart-count]').forEach(el=>{el.textContent=value?.totalQuantity||0;el.hidden=!value?.totalQuantity;});
+ for(const selector of ['[data-cart-content]','[data-cart-page-content]'])document.querySelectorAll(selector).forEach(el=>el.innerHTML=cartMarkup(value,selector==='[data-cart-content]'));
  const message=warnings.map(w=>w.message).join(' ');document.querySelectorAll('[data-cart-message]').forEach(el=>{el.textContent=message;el.classList.toggle('cart-warning',Boolean(message));});
  if(status)status.textContent=`${value?.totalQuantity||0} Artikel im Warenkorb. ${message}`;
 }
-async function syncCart(){const result=await api('/api/cart');renderCart(result.cart,result.warnings);return result.cart;}
+async function syncCart(){const version=cartVersion;const result=fallbackCart.active?await fallbackCart.read():await api('/api/cart');if(version===cartVersion)renderCart(result.cart,result.warnings);return result.cart;}
 function error(message){const active=drawer?.open?document.getElementById('CartError'):document.querySelector('[data-cart-page-error]');if(active)active.textContent=message;else if(status)status.textContent=message;}
 function clearErrors(){document.querySelectorAll('#CartError,[data-cart-page-error]').forEach(el=>el.textContent='');}
 function setBusy(value){busy=value;document.querySelectorAll('[data-cart-content],[data-cart-page-content]').forEach(el=>{el.setAttribute('aria-busy',String(value));el.querySelectorAll('button,input').forEach(control=>{if(value){control.dataset.previousDisabled=String(control.disabled);control.disabled=true;}else if(control.dataset.previousDisabled!==undefined){control.disabled=control.dataset.previousDisabled==='true';delete control.dataset.previousDisabled;}});});}
 function openCart(trigger){
  if(!drawer||typeof drawer.showModal!=='function'){location.href='/warenkorb';return;}
  if(drawer.open)return;opener=trigger;oldOverflow=document.body.style.overflow;drawer.showModal();document.body.style.overflow='hidden';
+ if(confirmation)confirmation.hidden=true;
 }
-drawer?.addEventListener('close',()=>{document.body.style.overflow=oldOverflow;opener?.focus();});
+drawer?.addEventListener('close',()=>{document.body.style.overflow=oldOverflow;const focus=opener?.closest('[data-cart-confirmation]')?document.querySelector('.cart-link'):opener;focus?.focus({preventScroll:true});});
 drawer?.addEventListener('click',e=>{if(e.target===drawer){const r=drawer.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)drawer.close();}});
 const giftForm=document.getElementById('GiftConfigurator');
 if(giftForm){
@@ -96,7 +134,7 @@ if(giftForm){
   const lines=giftItems.filter(item=>item.querySelector('[data-gift-select]').checked).map(item=>({merchandiseId:selectedVariant(item).value,quantity:Number(item.querySelector('[data-gift-quantity]').value)}));
   if(!lines.length)return;
   giftError.textContent='';clearErrors();setBusy(true);giftForm.setAttribute('aria-busy','true');giftSubmit.disabled=true;giftSubmit.textContent='Wird hinzugefügt …';
-  try{const result=await api('/api/cart/add',{lines,greetingCard:giftMessage?.value.trim()||''});renderCart(result.cart,result.warnings);openCart(giftSubmit);}
+  try{await addToCart(lines,giftMessage?.value.trim()||'');}
   catch(err){await syncCart().catch(()=>{});offerShopifyCart(giftError,err,lines,giftMessage?.value.trim()||'');}
   finally{setBusy(false);giftForm.removeAttribute('aria-busy');giftSubmit.textContent='In den Warenkorb';updateGiftBuilder();}
  });
@@ -104,20 +142,21 @@ if(giftForm){
 }
 async function changeLine(lineId,quantity,remove=false){
  if(busy)return;clearErrors();setBusy(true);
- try{const result=await api(remove?'/api/cart/remove':'/api/cart/update',remove?{lineId}:{lineId,quantity});renderCart(result.cart,result.warnings);const focusRoot=drawer?.open?drawer:document;const input=[...focusRoot.querySelectorAll('[data-line]')].find(el=>el.dataset.line===lineId)?.querySelector('[data-cart-quantity]');(input||focusRoot.querySelector('[data-checkout]')||drawer?.querySelector('[data-cart-close]'))?.focus();}
+ try{const result=fallbackCart.active?await fallbackCart.change(lineId,quantity):await api(remove?'/api/cart/remove':'/api/cart/update',remove?{lineId}:{lineId,quantity});renderCart(result.cart,result.warnings);const focusRoot=drawer?.open?drawer:document;const input=[...focusRoot.querySelectorAll('[data-line]')].find(el=>el.dataset.line===lineId)?.querySelector('[data-cart-quantity]');(input||focusRoot.querySelector('[data-checkout]')||drawer?.querySelector('[data-cart-close]'))?.focus({preventScroll:true});}
  catch(err){await syncCart().catch(()=>{});error(err.message);}
  finally{setBusy(false);}
 }
 document.addEventListener('submit',async e=>{
  const form=e.target.closest('.product-form');
- if(form&&!form.hasAttribute('data-shopify-direct')){
+ if(form){
   e.preventDefault();if(busy)return;clearErrors();setBusy(true);
   const button=form.querySelector('button[type=submit]');const formError=form.querySelector('.form-error');
   button.disabled=true;form.setAttribute('aria-busy','true');formError.hidden=true;
-  const data=new FormData(form);const quantity=Number(data.get('quantity')||1);
-  try{const result=await api('/api/cart/add',{variantId:data.get('variantId'),quantity});renderCart(result.cart,result.warnings);openCart(button);}
-  catch(err){await syncCart().catch(()=>{});offerShopifyCart(formError,err,[{merchandiseId:data.get('variantId'),quantity}]);formError.hidden=false;}
-  finally{setBusy(false);button.disabled=false;form.removeAttribute('aria-busy');}
+  const data=new FormData(form);
+  const lines=[{merchandiseId:cartVariantId(data.get('variantId')||data.get('id')),quantity:Number(data.get('quantity')||1)}];
+  try{await addToCart(lines);}
+  catch(err){offerShopifyCart(formError,err,lines);formError.hidden=false;}
+  finally{setBusy(false);button.disabled=form.querySelector('[data-variant-select]')?.selectedOptions[0]?.dataset.available==='false';form.removeAttribute('aria-busy');}
  }
  if(e.target.id==='InquiryForm'){
   e.preventDefault();const data=new FormData(e.target);const labels={date:'Datum',location:'Ort',guests:'Anzahl Gäste',occasion:'Anlass'};const details=[...data.entries()].filter(([key])=>!['name','email','message'].includes(key)).map(([key,value])=>`${labels[key]||key}: ${value}`);const body=[`Name: ${data.get('name')}`,`E-Mail: ${data.get('email')}`,...details,'',String(data.get('message')||'')].join('\n');const subject=e.target.dataset.subject||'Anfrage an Biottos Lädeli';location.href=`mailto:biottoslaedeli@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
@@ -125,13 +164,32 @@ document.addEventListener('submit',async e=>{
 });
 document.addEventListener('click',async e=>{
  if(e.target.closest('[data-cart-close]'))drawer?.close();
+ const regularClick=e.button===0&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey;
+ const basket=e.target.closest('[data-cart-add]');
+ if(basket&&regularClick){
+  e.preventDefault();if(busy)return;
+  let basketError=basket.parentElement.querySelector('[data-basket-error]');
+  if(!basketError){basketError=document.createElement('p');basketError.dataset.basketError='';basketError.className='form-error';basketError.setAttribute('role','alert');basket.after(basketError);}
+  const lines=[{merchandiseId:cartVariantId(basket.dataset.cartAdd),quantity:1}];
+  basketError.textContent='';clearErrors();setBusy(true);basket.setAttribute('aria-busy','true');
+  try{await addToCart(lines);}
+  catch(err){offerShopifyCart(basketError,err,lines);}
+  finally{setBusy(false);basket.removeAttribute('aria-busy');}
+  return;
+ }
  const trigger=e.target.closest('[data-cart-open]');
- if(trigger){e.preventDefault();if(busy)return;clearErrors();setBusy(true);try{await syncCart();openCart(trigger);}catch(err){openCart(trigger);error(err.message);}finally{setBusy(false);}}
+ if(trigger&&regularClick){e.preventDefault();clearErrors();openCart(trigger);if(busy||cart)return;setBusy(true);try{await syncCart();}catch(err){error(err.message);}finally{setBusy(false);}}
  const row=e.target.closest('[data-line]');
  if(row&&e.target.closest('[data-remove]'))await changeLine(row.dataset.line,0,true);
  const delta=e.target.closest('[data-delta]');if(row&&delta&&!busy){const input=row.querySelector('input');const quantity=Number(input.value)+Number(delta.dataset.delta);if(quantity>=1&&quantity<=250)await changeLine(row.dataset.line,quantity);}
  if(e.target.closest('[data-checkout]')){
-  if(busy)return;clearErrors();setBusy(true);try{const result=await api('/api/cart/checkout',{});location.assign(result.checkoutUrl);}catch(err){await syncCart().catch(()=>{});error(err.message);setBusy(false);}
+  if(busy)return;clearErrors();setBusy(true);
+  try{
+   const checkoutUrl=fallbackCart.active?(await fallbackCart.read()).cart.checkoutUrl:(await api('/api/cart/checkout',{})).checkoutUrl;
+   if(!checkoutUrl)throw new Error('Bitte prüfe die verfügbaren Varianten in deinem Warenkorb.');
+   location.assign(checkoutUrl);
+  }catch(err){await syncCart().catch(()=>{});error(err.message);}
+  finally{setBusy(false);}
  }
  if(!e.target.closest('.nav-dropdown'))document.querySelectorAll('.nav-dropdown[open]').forEach(el=>el.open=false);
 });
@@ -243,10 +301,8 @@ if(offerCarousel){
   clearErrors();errorNode.textContent='';setBusy(true);
   event.currentTarget.disabled=true;event.currentTarget.textContent='Wird hinzugefügt …';
   try{
-   const id=mostVariant.id.match(/^gid:\/\/shopify\/ProductVariant\/([0-9]{1,20})$/)?.[1];
-   if(!id)throw new Error('Diese Grösse konnte nicht ausgewählt werden.');
-   const params=new URLSearchParams({id,quantity:String(quantity),return_to:'/cart'});
-   location.assign('https://biottoslaedeli.myshopify.com/cart/add?'+params);
+   await addToCart([{merchandiseId:mostVariant.id,quantity}]);
+   mostDialog.close();
   }catch(error){
    await syncCart().catch(()=>{});
    errorNode.textContent=error.message;

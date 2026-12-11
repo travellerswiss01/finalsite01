@@ -1,0 +1,119 @@
+.cart-count[hidden],
+.cart-confirmation[hidden] {
+  display: none;
+}
+
+.cart-confirmation {
+  position: fixed;
+  z-index: 20;
+  inset-inline-end: max(1rem, env(safe-area-inset-right));
+  inset-block-end: max(1rem, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  max-width: calc(100% - 2rem);
+  padding: .5rem .65rem .5rem .9rem;
+  color: #fff;
+  background: #002d1d;
+  border: 1px solid #416251;
+  border-radius: .85rem;
+  font-size: .95rem;
+  box-shadow: 0 8px 30px #002d1d40;
+}
+
+.cart-confirmation-check {
+  color: #d6eab8;
+}
+
+.cart-confirmation button {
+  min-height: 44px;
+  padding: .4rem .7rem;
+  color: #002d1d;
+  background: #f9faf3;
+  border: 0;
+  border-radius: .45rem;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cart-confirmation button:focus-visible {
+  outline: 2px solid #d6eab8;
+  outline-offset: 3px;
+}
+
+.cart-drawer {
+  padding: 0 clamp(1rem, 4vw, 1.75rem) max(1rem, env(safe-area-inset-bottom));
+  background: #fcfbf7;
+}
+
+.cart-drawer .drawer-header {
+  position: sticky;
+  z-index: 1;
+  inset-block-start: 0;
+  margin-block-end: .5rem;
+  padding-block: .85rem;
+  background: #fcfbf7;
+  border-bottom: 1px solid #dce2d9;
+}
+
+.cart-drawer .drawer-header h2 {
+  margin: 0;
+}
+
+.cart-drawer .drawer-header button {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.cart-drawer .cart-summary {
+  position: sticky;
+  inset-block-end: 0;
+  margin-block-start: .75rem;
+  padding-block: .75rem .4rem;
+  border-top: 1px solid #dce2d9;
+  background: #fcfbf7;
+}
+
+.cart-drawer .cart-summary .cart-total {
+  margin-block-start: 0;
+}
+
+.cart-drawer .cart-buttons {
+  margin-block-start: .7rem;
+  gap: .25rem;
+}
+
+.cart-continue {
+  display: inline-grid;
+  justify-self: start;
+  place-items: center;
+  min-height: 44px;
+  padding-inline: .55rem;
+  border: 0;
+  background: transparent;
+  color: #002d1d;
+  text-decoration: underline;
+  font: inherit;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cart-confirmation:not([hidden]) {
+    animation: cart-confirmation-in .18s ease-out both;
+  }
+
+  .cart-drawer[open] {
+    animation: cart-drawer-in .22s ease-out both;
+  }
+
+  @keyframes cart-confirmation-in {
+    from { opacity: 0; transform: translateY(.35rem); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes cart-drawer-in {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+  }
+}
