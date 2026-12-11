@@ -22,10 +22,10 @@ export function createStorefront({domain = process.env.SHOPIFY_STORE_DOMAIN || '
     let response;
     try {
       response = await fetchImpl(endpoint, {method:'POST', headers:{'Content-Type':'application/json', ...(token && !cartOperation ? {'X-Shopify-Storefront-Access-Token':token} : {})}, body:JSON.stringify({query,variables}), signal:AbortSignal.timeout(15000)});
-    } catch { throw new StorefrontError('Shopify ist momentan nicht erreichbar. Bitte versuche es später erneut.', 503); }
+    } catch { throw new StorefrontError('Der Onlineshop ist momentan nicht erreichbar. Bitte versuche es später erneut.', 503); }
     let payload;
-    try { payload = await response.json(); } catch { throw new StorefrontError('Shopify hat keine gültige Antwort geliefert.'); }
-    if (!response.ok || payload.errors?.length || !payload.data) throw new StorefrontError('Die Verbindung zu Shopify konnte nicht abgeschlossen werden.', response.status === 429 ? 503 : 502);
+    try { payload = await response.json(); } catch { throw new StorefrontError('Der Onlineshop hat keine gültige Antwort geliefert.'); }
+    if (!response.ok || payload.errors?.length || !payload.data) throw new StorefrontError('Die Verbindung zum Onlineshop ist unterbrochen.', response.status === 429 ? 503 : 502);
     return payload.data;
   }
   async function loadCatalog() {
@@ -73,7 +73,7 @@ export function createStorefront({domain = process.env.SHOPIFY_STORE_DOMAIN || '
     const data=await graphql(operation[0],{...(id?{cartId:id}:{}),...variables},{cartOperation:true});const result=data[operation[1]];
     if (result.userErrors?.length) throw new StorefrontError(result.userErrors.map(e=>e.message).join(' '),422,result.userErrors);
     if (!result.cart) throw new StorefrontError('Der Warenkorb konnte nicht aktualisiert werden.');
-    if(result.cart.lines.pageInfo.hasNextPage)throw new StorefrontError('Der Warenkorb enthält zu viele Positionen. Bitte verwende den Shopify-Checkout.',422);
+    if(result.cart.lines.pageInfo.hasNextPage)throw new StorefrontError('Der Warenkorb enthält zu viele Positionen. Bitte fahre zur Kasse fort.',422);
     return {cart:result.cart,warnings:result.warnings||[]};
   }
   let cachedShop;

@@ -32,6 +32,6 @@ test('Chörbli links to exact Shopify sizes and uses the cart only for a configu
  assert.doesNotMatch(card,/mailto:/);
  items.push(p('thurgauer-choerbli',[v('51','Default Title')]));
  const ready=home(items);
- assert.match(ready,/https:\/\/biottoslaedeli\.myshopify\.com\/cart\/51:1\?storefront=true/);
- assert.match(ready,/Chörbli in den Shopify-Warenkorb/);
+ assert.match(ready,/https:\/\/biottoslaedeli\.myshopify\.com\/cart\/add\?id=51&amp;quantity=1&amp;return_to=%2Fcart/);
+ assert.match(ready,/Chörbli in den Warenkorb/);
 });

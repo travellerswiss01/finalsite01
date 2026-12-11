@@ -13,8 +13,8 @@ test('Saisonales list shows Shopify products with a case-insensitive seasonal ta
  assert.match(html,/href="\/saisonales" aria-current="page">Saisonales<\/a>/);
 });
 
-test('Saisonales explains the Shopify tag when no products are tagged yet',()=>{
+test('Saisonales offers the full assortment when no seasonal products are available',()=>{
  const html=listing([normalizedProduct],{seasonal:true});
- assert.match(html,/Schlagwort <strong>Saisonal<\/strong>/);
+ assert.match(html,/Entdecke bis dahin die Spezialitäten aus unserem Sortiment/);
  assert.doesNotMatch(html,/Testprodukt/);
 });
