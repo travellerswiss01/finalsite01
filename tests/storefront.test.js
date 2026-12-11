@@ -47,3 +47,17 @@ test('stocked 250 ml sauce becomes directly purchasable but legacy 450 ml stays 
  source.variants.nodes[2].availableForSale=false;
  [p]=await get();assert.deepEqual(p.variants.map(v=>v.title),['500 ml']);
 });
+test('public cart operations do not depend on a catalog token',async()=>{
+ const seen=[];
+ const store=createStorefront({token:'synthetic-catalog-token',fetchImpl:async(_url,options)=>{
+  const {query}=JSON.parse(options.body);seen.push(options.headers);
+  if(query.includes('mutation CreateCart'))return respond({cartCreate:{cart:cartFixture(),userErrors:[],warnings:[]}});
+  if(query.includes('query Cart'))return respond({cart:cartFixture()});
+  return respond({products:{nodes:[{...catalogProduct,variants:{...catalogProduct.variants,pageInfo:{hasNextPage:false}}}],pageInfo:{hasNextPage:false}}});
+ }});
+ const created=await store.mutateCart('create',null,{lines:[]});
+ await store.cart(created.cart.id);await store.catalog();
+ assert.equal(seen[0]['X-Shopify-Storefront-Access-Token'],undefined);
+ assert.equal(seen[1]['X-Shopify-Storefront-Access-Token'],undefined);
+ assert.equal(seen[2]['X-Shopify-Storefront-Access-Token'],'synthetic-catalog-token');
+});

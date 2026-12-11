@@ -18,10 +18,10 @@ export function createStorefront({domain = process.env.SHOPIFY_STORE_DOMAIN || '
   if (!/^20\d{2}-(01|04|07|10)$/.test(version)) throw new Error('Ungültige API-Version.');
   const endpoint = `https://${domain}/api/${version}/graphql.json`;
   let cachedCatalog, expires = 0, pending;
-  async function graphql(query, variables = {}) {
+  async function graphql(query, variables = {}, {cartOperation=false}={}) {
     let response;
     try {
-      response = await fetchImpl(endpoint, {method:'POST', headers:{'Content-Type':'application/json', ...(token ? {'X-Shopify-Storefront-Access-Token':token} : {})}, body:JSON.stringify({query,variables}), signal:AbortSignal.timeout(15000)});
+      response = await fetchImpl(endpoint, {method:'POST', headers:{'Content-Type':'application/json', ...(token && !cartOperation ? {'X-Shopify-Storefront-Access-Token':token} : {})}, body:JSON.stringify({query,variables}), signal:AbortSignal.timeout(15000)});
     } catch { throw new StorefrontError('Shopify ist momentan nicht erreichbar. Bitte versuche es später erneut.', 503); }
     let payload;
     try { payload = await response.json(); } catch { throw new StorefrontError('Shopify hat keine gültige Antwort geliefert.'); }
@@ -64,12 +64,13 @@ export function createStorefront({domain = process.env.SHOPIFY_STORE_DOMAIN || '
   }
   async function cart(id) {
     if (!id) return null;
-    const data=await graphql(queries.CART,{id});return data.cart;
+    const data=await graphql(queries.CART,{id},{cartOperation:true});return data.cart;
   }
   async function mutateCart(action, id, variables={}) {
     const operations={create:[queries.CREATE_CART,'cartCreate'],add:[queries.ADD_LINES,'cartLinesAdd'],update:[queries.UPDATE_LINES,'cartLinesUpdate'],remove:[queries.REMOVE_LINES,'cartLinesRemove'],note:[queries.CART_NOTE_UPDATE,'cartNoteUpdate']};
     const operation=operations[action];if(!operation)throw new StorefrontError('Ungültige Warenkorbaktion.',400);
-    const data=await graphql(operation[0],{...(id?{cartId:id}:{}),...variables});const result=data[operation[1]];
+    // These cart operations use Shopify's public Storefront access and cart keys.
+    const data=await graphql(operation[0],{...(id?{cartId:id}:{}),...variables},{cartOperation:true});const result=data[operation[1]];
     if (result.userErrors?.length) throw new StorefrontError(result.userErrors.map(e=>e.message).join(' '),422,result.userErrors);
     if (!result.cart) throw new StorefrontError('Der Warenkorb konnte nicht aktualisiert werden.');
     if(result.cart.lines.pageInfo.hasNextPage)throw new StorefrontError('Der Warenkorb enthält zu viele Positionen. Bitte verwende den Shopify-Checkout.',422);
