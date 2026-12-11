@@ -14,7 +14,16 @@ const COOKIE='biottos_cart';
 const emptyCart={totalQuantity:0,lines:{nodes:[],pageInfo:{hasNextPage:false}},cost:{subtotalAmount:{amount:'0',currencyCode:'CHF'},totalAmount:{amount:'0',currencyCode:'CHF'}},checkoutUrl:null};
 export function readCartCookie(header='') { const value=header.split(';').map(s=>s.trim()).find(s=>s.startsWith(COOKIE+'='));if(!value)return null;try{const id=decodeURIComponent(value.slice(COOKIE.length+1));return id.startsWith('gid://shopify/Cart/')&&id.length<1000?id:null;}catch{return null;} }
 function cookie(id,secure){return `${COOKIE}=${id?encodeURIComponent(id):''}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${id?60*60*24*10:0}${secure?'; Secure':''}`;}
-function publicCart(cart){if(!cart)return emptyCart;const {id,...safe}=cart;return safe;}
+function publicCart(cart){
+ if(!cart)return emptyCart;
+ const {id,...safe}=cart;
+ return {...safe,lines:{...safe.lines,nodes:safe.lines.nodes.map(line=>{
+  const variant=line.merchandise;
+  if(!variant?.product)return line;
+  const image=view.cartProductImage({...variant.product,variants:[variant]},variant);
+  return {...line,merchandise:{...variant,image}};
+ })}};
+}
 function sendJson(res,status,body){res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify(body));}
 async function readJson(req){
  let body='';
@@ -98,7 +107,12 @@ export function createApp({store=createStorefront(),origin=process.env.PUBLIC_OR
    }
    if(pathname.startsWith('/api/')){
     let cartId=readCartCookie(req.headers.cookie);
-    if(req.method==='GET'&&pathname==='/api/catalog'){sendJson(res,200,{products:await store.catalog()});return;}
+    if(req.method==='GET'&&pathname==='/api/catalog'){
+      const products=await store.catalog();
+      sendJson(res,200,{products:products.map(product=>({...product,variants:product.variants.map(variant=>
+        ({...variant,cartImage:view.cartProductImage(product,variant)}))}))});
+      return;
+    }
     if(req.method==='GET'&&pathname==='/api/cart'){
       const cart=await store.cart(cartId);if(cartId&&!cart)res.setHeader('Set-Cookie',cookie(null,secure));sendJson(res,200,{cart:publicCart(cart),warnings:[]});return;
     }

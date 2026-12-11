@@ -13,6 +13,10 @@ function validLine({merchandiseId, quantity} = {}) {
   return Boolean(cartVariantId(merchandiseId)) && Number.isInteger(quantity) && quantity >= 1 && quantity <= 250;
 }
 
+function selectionError(message) {
+  return Object.assign(new Error(message), {status: 422});
+}
+
 export function shopifyCartUrl(lines, {cartPage = false, note = ''} = {}) {
   if (!lines.length || lines.length > maximumLines || !lines.every(validLine)) return null;
   const pairs = lines.map(({merchandiseId, quantity}) => cartVariantId(merchandiseId).slice(variantPrefix.length) + ':' + quantity);
@@ -62,7 +66,7 @@ export function createFallbackCart(loadCatalog) {
   async function variants() {
     catalog ??= Promise.resolve().then(loadCatalog).then(products => new Map(products.flatMap(product =>
       product.variants.map(variant => [variant.id, {...variant,
-        image: variant.image || product.featuredImage,
+        image: Object.hasOwn(variant, 'cartImage') ? variant.cartImage : variant.image || product.featuredImage,
         product: {title: product.title, handle: product.handle}
       }])
     ))).catch(error => {
@@ -101,20 +105,20 @@ export function createFallbackCart(loadCatalog) {
     get active() { return selection !== null; },
     read() { return view(selection || new Map(), note); },
     async add(lines, existingCart, greetingCard = '') {
-      if (!lines.length || !lines.every(validLine)) throw new Error('Bitte prüfe Produktauswahl und Mengen.');
-      if (Array.from(greetingCard).length > 500) throw new Error('Der Grusstext darf höchstens 500 Zeichen lang sein.');
+      if (!lines.length || !lines.every(validLine)) throw selectionError('Bitte prüfe Produktauswahl und Mengen.');
+      if (Array.from(greetingCard).length > 500) throw selectionError('Der Grusstext darf höchstens 500 Zeichen lang sein.');
       const current = await variants();
       const next = new Map(selection || existingCart?.lines.nodes.map(line => [line.merchandise.id, line.quantity]) || []);
       for (const line of lines) {
         const id = cartVariantId(line.merchandiseId);
-        if (!purchasable(current.get(id))) throw new Error('Diese Variante ist momentan nicht verfügbar.');
+        if (!purchasable(current.get(id))) throw selectionError('Diese Variante ist momentan nicht verfügbar.');
         const quantity = (next.get(id) || 0) + line.quantity;
-        if (quantity > 250) throw new Error('Bitte wähle höchstens 250 Stück dieser Variante.');
+        if (quantity > 250) throw selectionError('Bitte wähle höchstens 250 Stück dieser Variante.');
         next.set(id, quantity);
       }
-      if (next.size > maximumLines) throw new Error('Der Warenkorb kann höchstens 50 verschiedene Varianten enthalten.');
+      if (next.size > maximumLines) throw selectionError('Der Warenkorb kann höchstens 50 verschiedene Varianten enthalten.');
       const nextNote = [selection ? note : existingCart?.note, greetingCard && `Grusskarte:\n${greetingCard}`].filter(Boolean).join('\n\n');
-      if (new URLSearchParams({note: nextNote}).toString().length > 5000) throw new Error('Die Grusskarten sind zusammen zu lang. Bitte kürze deinen Grusstext.');
+      if (new URLSearchParams({note: nextNote}).toString().length > 5000) throw selectionError('Die Grusskarten sind zusammen zu lang. Bitte kürze deinen Grusstext.');
       const result = await view(next, nextNote);
       save(next, nextNote);
       return result;

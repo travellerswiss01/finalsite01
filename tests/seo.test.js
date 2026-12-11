@@ -2,7 +2,7 @@ import test from 'node:test';
 import {request as httpRequest} from 'node:http';
 import assert from 'node:assert/strict';
 import {createApp} from '../src/server.js';
-import {shell,productUrl,image} from '../src/render.js';
+import {shell,productUrl,image,cartProductImage} from '../src/render.js';
 import {normalizedProduct} from './fixtures.js';
 
 const canonicalOrigin='https://biottoslaedeli.ch';
@@ -15,6 +15,16 @@ async function run(fn,{catalog=async()=>[normalizedProduct]}={}){
 }
 const meta=(html,name)=>html.match(new RegExp(`<meta name="${name}" content="([^"]*)"`))?.[1];
 const data=html=>[...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map(match=>JSON.parse(match[1]));
+
+test('a cart thumbnail identifies a photographed bottle that differs from the selected size',()=>{
+ const original={url:'https://cdn.shopify.com/files/1000007749.png?v=1'};
+ const variant={title:'250ml',image:original};
+ const product={handle:'apfelbalsamico',title:'Apfelbalsamico',images:[original],variants:[variant]};
+ const photo=cartProductImage(product,variant);
+ assert.equal(photo.note,'Abgebildet: 100 ml.');
+ assert.match(photo.altText,/100 ml/);
+ assert.equal(new URL(photo.url).searchParams.get('width'),'220');
+});
 
 test('flagship and gift pages expose accurate search snippets and page-specific previews',()=>run(async get=>{
  const product=await get('/produkte/apfelbalsamico?utm_source=qa');

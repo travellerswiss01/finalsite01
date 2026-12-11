@@ -66,6 +66,17 @@
   min-height: 44px;
 }
 
+.cart-line-photo {
+  margin: 0;
+}
+
+.cart-line-photo figcaption {
+  margin-block-start: .2rem;
+  color: #47564e;
+  font-size: .75rem;
+  line-height: 1.25;
+}
+
 .cart-drawer .cart-summary {
   position: sticky;
   inset-block-end: 0;

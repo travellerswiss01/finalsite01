@@ -1,4 +1,4 @@
-import {cartVariantId, createFallbackCart, shopifyCartUrl} from './cart-fallback.js?v=1';
+import {cartVariantId, createFallbackCart, shopifyCartUrl} from './cart-fallback.js?v=2';
 
 const drawer=document.getElementById('CartDrawer');
 const status=document.getElementById('CartStatus');
@@ -56,10 +56,26 @@ async function addToCart(lines,greetingCard=''){
  }
  acknowledgeAdd();
 }
+function cartLine(line){
+ const variant=line.merchandise;
+ const title=variant.product.title;
+ const size=/^default(?: title)?$/i.test(variant.title)?'':variant.title.replace(/(\d)(ml|l)\b/gi,'$1 $2');
+ const label=escape([title,size].filter(Boolean).join(' · '));
+ const url='/produkte/'+encodeURIComponent(variant.product.handle)+
+  (cartVariantId(variant.id)?'?variant='+cartVariantId(variant.id).split('/').pop():'');
+ const name=variant.product.handle?'<a class="cart-row-title" href="'+url+'">'+escape(title)+'</a>':'<span class="cart-row-title">'+escape(title)+'</span>';
+ const photo=variant.image?'<figure class="cart-line-photo"><a href="'+url+'"><img src="'+escape(variant.image.url)+'" width="90" height="90" alt="'+escape(variant.image.altText||title)+'" loading="lazy"></a>'+
+  (variant.image.note?'<figcaption>'+escape(variant.image.note)+'</figcaption>':'')+'</figure>':'<span aria-hidden="true"></span>';
+ return `<div class="cart-item" data-line="${escape(line.id)}">${photo}<div>${name}${size?'<small>'+escape(size)+'</small>':''}<p>${money(line.cost.totalAmount)}</p>
+ <div class="quantity-controls"><button type="button" data-delta="-1" aria-label="Menge für ${label} verringern" ${line.quantity===1?'disabled':''}>−</button>
+ <input type="number" min="1" max="250" step="1" value="${line.quantity}" data-cart-quantity aria-label="Menge für ${label}">
+ <button type="button" data-delta="1" aria-label="Menge für ${label} erhöhen" ${line.quantity>=250?'disabled':''}>+</button></div>
+ <button type="button" class="cart-remove" data-remove aria-label="Entfernen: ${label}">Entfernen</button></div></div>`;
+}
 function cartMarkup(value,inDrawer){
  const continueShopping=inDrawer?'<button class="cart-continue" type="button" data-cart-close>Weiter einkaufen</button>':'<a href="/sortiment">Weiter einkaufen</a>';
  if(!value?.totalQuantity)return '<p>Dein Warenkorb ist leer.</p>'+continueShopping;
- return `<div class="cart-form">${value.lines.nodes.map(line=>{const v=line.merchandise;return `<div class="cart-item" data-line="${escape(line.id)}">${v.image?`<a href="/produkte/${encodeURIComponent(v.product.handle)}"><img src="${escape(v.image.url)}" width="90" height="90" alt="${escape(v.image.altText||v.product.title)}" loading="lazy"></a>`:'<span></span>'}<div><a class="cart-row-title" href="/produkte/${encodeURIComponent(v.product.handle)}">${escape(v.product.title)}</a>${!['Default','Default Title'].includes(v.title)?`<small>${escape(v.title.replace(/(\d)(ml|l)\b/gi,'$1 $2'))}</small>`:''}<p>${money(line.cost.totalAmount)}</p><div class="quantity-controls"><button type="button" data-delta="-1" aria-label="Menge für ${escape(v.product.title)} verringern" ${line.quantity===1?'disabled':''}>−</button><input type="number" min="1" max="250" step="1" value="${line.quantity}" data-cart-quantity aria-label="Menge für ${escape(v.product.title)}"><button type="button" data-delta="1" aria-label="Menge für ${escape(v.product.title)} erhöhen" ${line.quantity>=250?'disabled':''}>+</button></div><button type="button" class="cart-remove" data-remove>Entfernen</button></div></div>`;}).join('')}${value.note?`<p class="cart-note"><strong>Grusskarte / Bestellnotiz</strong><br>${escape(value.note).replace(/\n/g,'<br>')}</p>`:''}<div class="cart-summary"><p class="cart-total">Zwischensumme <strong>${money(value.cost.subtotalAmount)}</strong></p><p class="checkout-note">Abhol- und Lieferoptionen, Rabatte und allfällige Kosten werden beim Bezahlen angezeigt.</p><div class="cart-buttons"><button class="button cart-checkout" type="button" data-checkout>Zur Kasse</button>${continueShopping}</div></div></div>`;
+ return `<div class="cart-form">${value.lines.nodes.map(cartLine).join('')}${value.note?`<p class="cart-note"><strong>Grusskarte / Bestellnotiz</strong><br>${escape(value.note).replace(/\n/g,'<br>')}</p>`:''}<div class="cart-summary"><p class="cart-total">Zwischensumme <strong>${money(value.cost.subtotalAmount)}</strong></p><p class="checkout-note">Abhol- und Lieferoptionen, Rabatte und allfällige Kosten werden beim Bezahlen angezeigt.</p><div class="cart-buttons"><button class="button cart-checkout" type="button" data-checkout>Zur Kasse</button>${continueShopping}</div></div></div>`;
 }
 function renderCart(value,warnings=[]){
  cart=value;cartVersion++;
