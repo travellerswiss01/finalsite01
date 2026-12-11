@@ -219,3 +219,35 @@ body:has(.bt-market) .announcement{display:none}
 .bt-build-invite a:not(.bt-degu-secondary){text-underline-offset:3px}
 .bt-build-invite .icon{width:16px;margin-left:6px}
 @media(max-width:699px){.bt-season-gifts{grid-template-columns:1fr}}
+
+/* Own photography for press links; articles remain at their publisher. */
+.bt-press{display:block;padding-block:18px}
+.bt-press ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.bt-press li{display:block;margin:0;min-width:0}
+.bt-press li>a{display:grid;grid-template-columns:clamp(94px,13vw,162px) minmax(0,1fr);gap:10px;align-items:center;height:100%;border:1px solid #e3d8c6;border-radius:6px;background:#faf7ef;text-decoration:none;overflow:hidden}
+.bt-press li>a:hover{background:#f2ebdb}
+.bt-press li img{display:block;aspect-ratio:4/3;width:100%;height:100%;object-fit:cover}
+.bt-press li>a>div{padding:7px 8px 7px 0}
+.bt-press-outlet{display:block;font-size:.74rem;font-weight:700;margin-bottom:4px}
+.bt-press-title{text-decoration:underline;text-underline-offset:3px}
+.bt-press-title .icon{vertical-align:middle;width:13px;height:13px}
+.bt-degu-request[open] summary span{transform:none;font-size:0}
+.bt-degu-request[open] summary span::before{content:"×";font-size:1.4rem;font-weight:400}
+#degustation .bt-degu-mail-note{color:#4d5b4f;font-size:.87rem}
+.gift-builder-page .gift-builder-summary [data-gift-error]{grid-column:1/-1;font-size:.85rem;line-height:1.3}
+.gift-builder-page .gift-builder-summary [data-gift-error]:empty{display:none}
+.bt-shopify-cart-fallback{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:#244532;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:749px){
+ .bt-degu-wrap:has(.bt-degu-request[open]){grid-template-columns:minmax(0,1fr)}
+ .bt-degu-wrap:has(.bt-degu-request[open]) .bt-degu-photo{display:none}
+ .bt-degu-panel{max-width:none;margin-top:4px}
+ .bt-degu-panel p{max-width:none}
+ .bt-press ul{grid-template-columns:1fr}
+}
+/* No crop or retouching: fit the full original onto a white product image area. */
+.bt-season-gift figure,.bt-choerbli-main{background:#fff}
+.bt-season-gift figure img,.bt-choerbli-main>img{object-fit:contain;object-position:center}
+.bt-season-gift figure{aspect-ratio:1.24}
+.bt-gift-pending{color:#5e6359;font-size:.9rem}
+.bt-degu-photo a{display:block;border-radius:4px}
+.bt-degu-photo a:hover{background:#eee6d6}

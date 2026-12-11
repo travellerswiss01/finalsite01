@@ -6,7 +6,19 @@ let busy=false,cart=null,opener,oldOverflow='';
 async function api(path,data){
  const response=await fetch(path,{credentials:'same-origin',cache:'no-store',headers:data?{'Content-Type':'application/json'}:{},method:data?'POST':'GET',...(data?{body:JSON.stringify(data)}:{})});
  let payload;try{payload=await response.json();}catch{throw new Error('Die Verbindung ist unterbrochen. Bitte lade den Warenkorb erneut.');}
- if(!response.ok)throw new Error(payload.error||'Die Änderung konnte nicht gespeichert werden.');return payload;
+ if(!response.ok)throw Object.assign(new Error(payload.error||'Die Änderung konnte nicht gespeichert werden.'),{status:response.status});return payload;
+}
+function offerShopifyCart(target,err,lines,greetingCard=''){
+ target.textContent=err.message;
+ if(err.status&&err.status<500)return;
+ const valid=lines.length&&lines.length<=50&&lines.every(line=>/^gid:\/\/shopify\/ProductVariant\/[0-9]{1,20}$/.test(line.merchandiseId)&&Number.isInteger(line.quantity)&&line.quantity>=1&&line.quantity<=250);
+ if(!valid)return;
+ const native=document.createElement('a');
+ native.href='https://biottoslaedeli.myshopify.com/cart/'+lines.map(line=>line.merchandiseId.split('/').pop()+':'+line.quantity).join(',')+'?storefront=true';
+ native.className='bt-shopify-cart-fallback';
+ native.textContent='Auswahl im Shopify-Warenkorb öffnen';
+ target.append(' ',native);
+ if(greetingCard)target.append(' Deine Grusskarte wird dabei nicht übertragen.');
 }
 function cartMarkup(value){
  if(!value?.totalQuantity)return '<p>Dein Warenkorb ist leer.</p><a class="button" href="/sortiment">Weiter einkaufen</a>';
@@ -85,7 +97,7 @@ if(giftForm){
   if(!lines.length)return;
   giftError.textContent='';clearErrors();setBusy(true);giftForm.setAttribute('aria-busy','true');giftSubmit.disabled=true;giftSubmit.textContent='Wird hinzugefügt …';
   try{const result=await api('/api/cart/add',{lines,greetingCard:giftMessage?.value.trim()||''});renderCart(result.cart,result.warnings);openCart(giftSubmit);}
-  catch(err){await syncCart().catch(()=>{});giftError.textContent=err.message;}
+  catch(err){await syncCart().catch(()=>{});offerShopifyCart(giftError,err,lines,giftMessage?.value.trim()||'');}
   finally{setBusy(false);giftForm.removeAttribute('aria-busy');giftSubmit.textContent='In den Warenkorb';updateGiftBuilder();}
  });
  updateGiftBuilder();
@@ -104,7 +116,7 @@ document.addEventListener('submit',async e=>{
   button.disabled=true;form.setAttribute('aria-busy','true');formError.hidden=true;
   const data=new FormData(form);const quantity=Number(data.get('quantity')||1);
   try{const result=await api('/api/cart/add',{variantId:data.get('variantId'),quantity});renderCart(result.cart,result.warnings);openCart(button);}
-  catch(err){await syncCart().catch(()=>{});formError.textContent=err.message;formError.hidden=false;}
+  catch(err){await syncCart().catch(()=>{});offerShopifyCart(formError,err,[{merchandiseId:data.get('variantId'),quantity}]);formError.hidden=false;}
   finally{setBusy(false);button.disabled=false;form.removeAttribute('aria-busy');}
  }
  if(e.target.id==='InquiryForm'){
