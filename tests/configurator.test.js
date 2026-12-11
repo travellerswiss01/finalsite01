@@ -18,7 +18,10 @@ test('configurator renders live catalog product, variant, accessible selection a
  assert.match(html,/id="GiftMessage"[^>]+maxlength="500"/);
  assert.match(html,/Grusstext/);
  assert.match(html,/data-greeting-preset/);
- assert.match(html,/data-gift-message-jump/);
+ assert.match(html,/<details class="gift-message"><summary/);
+ assert.match(html,/data-gift-available="true"/);
+ assert.match(html,/class="gift-builder-selection"/);
+ assert.match(html,/>In den Warenkorb<\/button>/);
  assert.match(html,/aria-live="polite"/);
 });
 

@@ -21,8 +21,11 @@ test('Lucia has a dedicated service page with the agreed offer and a prepared in
 
 test('homepage puts the balsamico and tasting first, without a rotating hero',()=>{
  const page=home([{handle:'apfelbalsamico',featuredImage:{url:'https://cdn.shopify.com/test.png'}}]);
- assert.match(page,/<h1 id="DegustationTitle">Apfelbalsamico aus 33 Apfelsorten<\/h1>/);
- assert.match(page,/href="\/produkte\/apfelbalsamico">Balsamico entdecken/);
+ assert.match(page,/<h1 id="DegustationTitle"><a class="bt-degu-title-link" href="\/produkte\/apfelbalsamico">Apfelbalsamico<\/a><\/h1>/);
+ assert.match(page,/Aus 33 Thurgauer Apfelsorten\./);
+ assert.match(page,/aria-labelledby="BtPressHeading"/);
+ assert.match(page,/tagblatt\.ch[^"]+ld\.4283393/);
+ assert.match(page,/href="\/produkte\/apfelbalsamico">Balsamico bestellen/);
  assert.match(page,/href="#BtDegustationRequest">Degustation anfragen/);
  assert.match(page,/href="\/kochservice">Lucias Kochservice entdecken/);
  assert.match(page,/src="\/assets\/lucia-kocht\.jpg"/);

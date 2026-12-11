@@ -62,6 +62,12 @@ if(giftForm){
   giftTotal.textContent=money({amount:total,currencyCode:'CHF'});
   giftSubmit.disabled=chosen===0||busy;
  };
+ giftForm.addEventListener('click',e=>{
+  if(e.target.closest('input,select,textarea,label,button,a,option'))return;
+  const card=e.target.closest('[data-gift-item]');
+  const checkbox=card?.querySelector('[data-gift-select]');
+  if(checkbox&&!checkbox.disabled)checkbox.click();
+ });
  giftForm.addEventListener('change',e=>{if(e.target.matches('[data-gift-select],[data-gift-variant],[data-gift-quantity]'))updateGiftBuilder();});
  giftForm.addEventListener('input',e=>{if(e.target.matches('[data-gift-quantity]'))updateGiftBuilder();});
  giftSearch?.addEventListener('input',updateGiftBuilder);
@@ -73,7 +79,6 @@ if(giftForm){
   giftMessage.dispatchEvent(new Event('input',{bubbles:true}));
   giftMessage.focus();
  }));
- document.querySelector('[data-gift-message-jump]')?.addEventListener('click',()=>setTimeout(()=>giftMessage?.focus({preventScroll:true}),0));
  giftForm.addEventListener('submit',async e=>{
   e.preventDefault();if(busy)return;
   const lines=giftItems.filter(item=>item.querySelector('[data-gift-select]').checked).map(item=>({merchandiseId:selectedVariant(item).value,quantity:Number(item.querySelector('[data-gift-quantity]').value)}));
@@ -81,7 +86,7 @@ if(giftForm){
   giftError.textContent='';clearErrors();setBusy(true);giftForm.setAttribute('aria-busy','true');giftSubmit.disabled=true;giftSubmit.textContent='Wird hinzugefügt …';
   try{const result=await api('/api/cart/add',{lines,greetingCard:giftMessage?.value.trim()||''});renderCart(result.cart,result.warnings);openCart(giftSubmit);}
   catch(err){await syncCart().catch(()=>{});giftError.textContent=err.message;}
-  finally{setBusy(false);giftForm.removeAttribute('aria-busy');giftSubmit.textContent='Auswahl in den Warenkorb';updateGiftBuilder();}
+  finally{setBusy(false);giftForm.removeAttribute('aria-busy');giftSubmit.textContent='In den Warenkorb';updateGiftBuilder();}
  });
  updateGiftBuilder();
 }
@@ -136,6 +141,10 @@ document.addEventListener('change',async e=>{
   else{const image=root.querySelector('.detail-main-image,.product-image img,.imagefilm-product');if(image&&option.dataset.image){image.removeAttribute('srcset');image.src=option.dataset.image;image.alt=option.dataset.alt||image.alt;} const note=root.querySelector('[data-card-image-note]');if(note){note.textContent=option.dataset.imageNote||'';note.hidden=!note.textContent;}}
   const button=e.target.closest('form').querySelector('button[type="submit"]');
   if(button){button.disabled=option.dataset.available!=='true';button.textContent=option.dataset.pricePending==='true'?'Preis folgt':button.disabled?'Ausverkauft':button.dataset.purchaseLabel||'In den Warenkorb';}
+  const stock=root.querySelector('[data-bt-stock]'),pickup=root.querySelector('[data-bt-pickup]');
+  if(stock)stock.textContent=option.dataset.pricePending==='true'?'Preis folgt':option.dataset.available==='true'?'Verfügbar':'Ausverkauft';
+  if(pickup)pickup.hidden=option.dataset.available!=='true';
+
  }
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.nav-dropdown[open],.mobile-nav[open]').forEach(el=>el.open=false);});
