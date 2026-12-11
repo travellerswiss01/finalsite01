@@ -139,3 +139,4 @@
 .bt-choerbli-order{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .bt-choerbli-order .button{background:#244532;color:#fff;min-height:46px}
 @media(max-width:799px){.bt-choerbli-tile{grid-template-columns:1fr;align-content:start;gap:5px;text-align:center}}
+.bt-choerbli-tile.bt-choerbli-tile--text{grid-template-columns:1fr;place-content:center;text-align:center;padding:12px;min-height:106px}
