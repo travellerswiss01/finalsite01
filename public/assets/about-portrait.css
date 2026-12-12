@@ -1,0 +1,13 @@
+.bt-about{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,5vw,58px);align-items:center;padding-block:clamp(24px,5.5vw,76px)}
+.bt-about-copy{min-width:0}
+.bt-about-kicker{font-size:.76rem;letter-spacing:.13em;font-weight:750;color:#395443;margin:0 0 .75rem}
+.bt-about h1{font-size:clamp(2rem,4.7vw,3.5rem);line-height:1.08;margin:0 0 1rem}
+.bt-about-copy>p:not(.bt-about-kicker){max-width:42ch;margin:.6rem 0;line-height:1.6}
+.bt-about-actions{display:flex;align-items:center;flex-wrap:wrap;gap:4px 17px;margin-top:1.25rem}
+.bt-about-actions>a:not(.button){display:inline-flex;gap:.4rem;align-items:center;min-height:44px;text-underline-offset:4px}
+.bt-about-actions .icon{width:1rem;height:1rem}
+.bt-about-portrait{margin:0;min-width:0}
+.bt-about-portrait img{display:block;width:100%;height:auto;border-radius:5px}
+.bt-about-portrait figcaption{font-size:.86rem;color:#445b4e;margin-top:.65rem}
+@media(min-width:780px){.bt-about{grid-template-columns:minmax(0,.87fr) minmax(0,1.13fr)}}
+@media(max-width:779px){.bt-about-portrait{grid-row:2}}
