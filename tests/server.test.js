@@ -104,3 +104,12 @@ test('uses the request host for cart checks while keeping the configured canonic
   assert.match(await page.text(),/rel="canonical" href="https:\/\/canonical\.example\//);
  }finally{server.closeAllConnections();await new Promise(resolve=>server.close(resolve));}
 });
+
+test('product SEO fields from Shopify update metadata without replacing the product name',()=>run(async({origin})=>{
+ const response=await fetch(origin+'/produkte/test-produkt');
+ const html=await response.text();
+ assert.match(html,/<title>Ein Such-Titel \| Biottos Lädeli<\/title>/);
+ assert.match(html,/<meta name="description" content="Äpfel &amp; Birnen">/);
+ assert.match(html,/<h1[^>]*>Testprodukt<\/h1>/);
+ assert.match(html,/<link rel="canonical" href="[^"]+\/produkte\/test-produkt">/);
+},{catalog:async()=>[{...normalizedProduct,seo:{title:'Ein Such-Titel | Biottos Lädeli',description:'Äpfel & Birnen'}}]}));

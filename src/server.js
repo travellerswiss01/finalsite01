@@ -311,6 +311,8 @@ export function createApp({store=createStorefront(),origin=process.env.PUBLIC_OR
       title='Apfelessig aus dem Thurgau';
       description='Apfelessig von Biottos Lädeli aus Guntershausen im Thurgau. Entdecke die verfügbaren Gebinde und Ideen für Salate und Vinaigrettes.';
      }
+     title=product.seo?.title?.trim()||title;
+     description=product.seo?.description?.trim()||description;
     }
    }else if(pathname==='/firmengeschenke'){content=view.corporateGifts();title='Firmengeschenke aus dem Thurgau';description='Regionale Geschenkharassen und Spezialitäten für Mitarbeitende und Kunden. Individuelle Firmengeschenke bei Biottos Lädeli in Guntershausen anfragen.';}
    else if(pathname==='/kontakt'){content=view.contact();title='Kontakt & individuelle Geschenke';}
