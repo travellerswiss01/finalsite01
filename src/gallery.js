@@ -19,6 +19,8 @@ const photos={
   ['birnel-glas-rueckseite-weiss.png','500 g','Rückseite']
  ],
  tomatensauce:[
+  // The former listing's photo clearly shows the same bottle labelled 500 ml.
+  ['1000007620.png','500 ml','Vorderseite'],
   ['tomatensauce-500ml-vorne-weiss.png','500 ml','Vorderseite'],
   ['tomatensauce-500ml-rueckseite-weiss.png','500 ml','Rückseite']
  ],
@@ -42,8 +44,7 @@ const photos={
 // These older uploads were replaced after the package in the photo was checked.
 const superseded = {
  birnel: ['1000007754.png'],
- 'gedorrte-zwetschgen': ['1000010229.png'],
- tomatensauce: ['1000007620.png']
+ 'gedorrte-zwetschgen': ['1000010229.png']
 };
 
 const quantityPattern = /(?<![a-z0-9])(?:ca\.\s*)?(?:\d+\s*[x×]\s*)?\d+(?:[.,]\d+)?\s*(?:milliliter|kilogramm|gramm|liter|ml|cl|dl|kg|g|l)(?![a-z0-9])/i;
@@ -110,6 +111,9 @@ export function galleryPictures(product) {
  const variants = product.variants || [];
  const assets = assetMap(product);
  const entries = photos[product.handle] || [];
+ if (product.handle === 'tomatensauce' && assets.has('1000007620.png')) {
+  assets.delete('tomatensauce-500ml-vorne-weiss.png');
+ }
  const pictures = [];
  for (const [name, size, view] of entries) {
   if (assets.has(name)) pictures.push(photoDetails(assets.get(name), product, size, view));

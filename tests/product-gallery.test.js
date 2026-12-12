@@ -20,7 +20,15 @@ test('Tomato sauce: never presents a 500 ml label as 450 ml',()=>{
  const back=photo('tomatensauce-500ml-rueckseite-weiss.png');
  const p=make('tomatensauce','Tomatensauce',[old,front,back],[size('450 ml',old,'one'),size('500 ml',front,'two')]);
  assert.match(productGallery(p),/Kein Foto für 450 ml\. Abgebildet: 500 ml\./);
- assert.doesNotMatch(productGallery(p),/1000007620/);
+ assert.match(productGallery(p,p.variants[1]),/class="detail-main-image" alt="Tomatensauce · 500 ml · Vorderseite"/);
+ assert.match(productGallery(p,p.variants[1]),/href="[^"]*1000007620\.png"[^>]*data-gallery-full/);
+ assert.match(productGallery(p,p.variants[1]),/tomatensauce-500ml-rueckseite-weiss\.png/);
+ assert.doesNotMatch(productGallery(p,p.variants[1]),/tomatensauce-500ml-vorne-weiss\.png/);
+ const current=make('tomatensauce','Tomatensauce',[old,front,back],[p.variants[1]]);
+ assert.match(card(current),/<img src="[^"]*1000007620\.png/);
+ assert.match(buyForm(current),/type="hidden" value="two"/);
+ const fallback=make('tomatensauce','Tomatensauce',[front,back],[p.variants[1]]);
+ assert.match(productGallery(fallback),/href="[^"]*tomatensauce-500ml-vorne-weiss\.png"[^>]*data-gallery-full/);
  assert.match(card(p),/Abgebildet: 500 ml\./);
  assert.match(buyForm(p),/value="one"[^>]*selected/);
 });
