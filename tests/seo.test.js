@@ -3,6 +3,8 @@ import {request as httpRequest} from 'node:http';
 import assert from 'node:assert/strict';
 import {createApp} from '../src/server.js';
 import {shell,productUrl,image,cartProductImage} from '../src/render.js';
+import {PRESS_PATH,VINEGAR_GUIDES,pressReports} from '../src/discovery-pages.js';
+import {indexNowKey} from '../src/indexnow.js';
 import {normalizedProduct} from './fixtures.js';
 
 const canonicalOrigin='https://biottoslaedeli.ch';
@@ -115,7 +117,9 @@ test('product structured data preserves source prices and stock, escapes content
 test('homepage local business schema includes verified address, phone and opening hours',()=>{
  const schemas=data(shell('',{origin:canonicalOrigin}));
  assert.deepEqual(schemas.map(s=>s['@type']),['Store','Organization','WebSite']);
- const [store,organization]=schemas;
+ const [store,organization,website]=schemas;
+ assert.equal(store.parentOrganization['@id'],organization['@id']);
+ assert.equal(website.publisher['@id'],organization['@id']);
  assert.equal(store.name,'Biottos Lädeli');assert.equal(store.telephone,'+41523653658');
  assert.equal(store.address.streetAddress,'Hauptstrasse 90');assert.equal(store.address.postalCode,'8357');
  assert.equal(store.address.addressLocality,'Guntershausen');assert.equal(store.address.addressCountry,'CH');
@@ -126,6 +130,40 @@ test('homepage local business schema includes verified address, phone and openin
  assert.equal(organization.telephone,'+41523653658');
  assert.deepEqual(data(shell('',{origin:canonicalOrigin,status:503})),[]);
 });
+
+test('press and both vinegar guides stay discoverable during an upstream outage',()=>run(async get=>{
+ const sitemap=await get('/sitemap.xml');
+ for(const route of [PRESS_PATH,...Object.values(VINEGAR_GUIDES)]){
+  assert.ok(sitemap.html.includes(`<loc>${canonicalOrigin+route}</loc>`));
+  const result=await get(route);
+  assert.equal(result.status,200,route);
+  assert.ok(result.html.includes(`rel="canonical" href="${canonicalOrigin+route}"`));
+  assert.equal(meta(result.html,'robots'),undefined,route);
+  assert.equal((result.html.match(/<h1[ >]/g)||[]).length,1,route);
+  const tail=await get(route+'/',{redirect:'manual'});
+  assert.equal(tail.status,301);
+  assert.equal(tail.headers.get('location'),route);
+ }
+ const press=await get(PRESS_PATH);
+ for(const report of pressReports){
+  assert.ok(press.html.includes(`href="${report.url}"`));
+  assert.ok(press.html.includes(`datetime="${report.date}"`));
+ }
+ for(const [language,route] of Object.entries(VINEGAR_GUIDES)){
+  const guide=await get(route);
+  assert.ok(guide.html.includes(`<html lang="${language}">`));
+  for(const [alternative,location] of Object.entries(VINEGAR_GUIDES)){
+   assert.ok(guide.html.includes(`rel="alternate" hreflang="${alternative}" href="${canonicalOrigin+location}"`));
+  }
+ }
+ const keyPath=`/${indexNowKey}.txt`;
+ const ownership=await get(keyPath);
+ assert.equal(ownership.status,200);
+ assert.equal(ownership.html,indexNowKey);
+ assert.match(ownership.headers.get('content-type'),/^text\/plain/);
+ assert.equal((await get(keyPath,{method:'HEAD'})).html,'');
+ assert.ok(!sitemap.html.includes(keyPath));
+},{catalog:async()=>{throw new Error('fixture failure');}}));
 test('upstream failure remains an error and is never indexable',()=>run(async get=>{
  const result=await get('/sortiment');assert.equal(result.status,500);assert.equal(meta(result.html,'robots'),'noindex');assert.ok(result.html.includes(`rel="canonical" href="${canonicalOrigin}/sortiment"`));
 },{catalog:async()=>{throw new Error('fixture failure');}}));

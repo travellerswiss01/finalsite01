@@ -6,6 +6,8 @@ import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 import {createStorefront,StorefrontError} from './storefront.js';
 import * as view from './render.js';
+import {discoveryPages} from './discovery-pages.js';
+import {indexNowKey} from './indexnow.js';
 import {hasPrice} from './pricing.js';
 
 const types={'.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.ico':'image/x-icon'};
@@ -203,6 +205,10 @@ export function createApp({store=createStorefront(),origin=process.env.PUBLIC_OR
    if(req.method!=='GET'&&req.method!=='HEAD'){sendJson(res,405,{error:'Methode nicht erlaubt.'});return;}
    if(pathname==='/health'){sendJson(res,200,{status:'ok'});return;}
    if(pathname==='/robots.txt'){res.writeHead(200,{'Content-Type':'text/plain; charset=utf-8'});res.end(`User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: ${publicOrigin}/sitemap.xml\n`);return;}
+   if(pathname==='/' + indexNowKey + '.txt'){
+    res.writeHead(200,{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'public, max-age=3600'});
+    res.end(req.method==='HEAD'?undefined:indexNowKey);return;
+   }
    if(pathname==='/sitemap.xml'){
     // Keep information pages discoverable during an upstream outage.
     // Never invent product links: reuse only routes fetched from the real catalog.
@@ -214,10 +220,18 @@ export function createApp({store=createStorefront(),origin=process.env.PUBLIC_OR
     }catch(err){
      console.warn('Sitemap: Shopify catalog unavailable; serving last known products or static routes.',err?.message||'Unknown error');
     }
-    const routes=[...new Set(['/','/sortiment','/saisonales','/geschenkkoerbe','/geschenk-konfigurator','/kochservice','/garten','/ueber-uns','/kontakt','/firmengeschenke',BLOG_PATH,...articles.map(articleUrl),...productRoutes])];
+    const routes=[...new Set(['/','/sortiment','/saisonales','/geschenkkoerbe','/geschenk-konfigurator','/kochservice','/garten','/ueber-uns','/kontakt','/firmengeschenke',BLOG_PATH,...Object.keys(discoveryPages),...articles.map(articleUrl),...productRoutes])];
     const xml=`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${routes.map(route=>`<url><loc>${view.escape(publicOrigin+route)}</loc></url>`).join('')}</urlset>`;
     res.writeHead(200,{'Content-Type':'application/xml; charset=utf-8','Cache-Control':'public, max-age=300'});
     res.end(req.method==='HEAD'?undefined:xml);return;
+   }
+   // Editorial pages remain available even when the Shopify catalog is offline.
+   const editorialPath=pathname.replace(/\/$/,'');
+   if(Object.hasOwn(discoveryPages,editorialPath)){
+    if(pathname!==editorialPath){res.writeHead(301,{Location:editorialPath});res.end();return;}
+    const {content,...metadata}=discoveryPages[editorialPath];
+    res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'});
+    res.end(req.method==='HEAD'?undefined:view.shell(content,{...metadata,path:editorialPath,origin:publicOrigin}));return;
    }
    // Keep the journal readable when Shopify is unavailable.
    if(pathname===BLOG_PATH||pathname===BLOG_PATH+'/'){
