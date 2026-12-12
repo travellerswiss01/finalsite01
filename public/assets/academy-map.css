@@ -1,0 +1,206 @@
+[data-academy-map] [data-map-stage] {
+  position: relative;
+  width: 100%;
+  height: clamp(21rem, 48vw, 36rem);
+  overflow: hidden;
+  background: #e4ebe2;
+  border: 1px solid #c7cec2;
+  border-radius: .25rem;
+  color: #243c34;
+}
+
+[data-academy-map] [data-map-stage][data-map-ready] {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+[data-academy-map] [data-map-stage]:empty {
+  display: none;
+}
+
+[data-academy-map] [data-map-stage][data-map-ready]:active {
+  cursor: grabbing;
+}
+
+[data-academy-map] [data-map-stage]:focus-visible {
+  outline: 2px solid #785137;
+  outline-offset: 4px;
+}
+
+[data-academy-map] [data-map-stage] svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+[data-academy-map] [hidden] {
+  display: none !important;
+}
+
+[data-academy-map] .academy-map-water {
+  fill: #dfe8df;
+  stroke: #aebdaf;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+[data-academy-map] .academy-map-land {
+  fill: #f2eee2;
+  stroke: #9ca89a;
+  stroke-width: .66;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+[data-academy-map] .academy-map-land.academy-map-highlight {
+  fill: #bfceaf;
+  cursor: pointer;
+}
+
+[data-academy-map] .academy-map-land.academy-map-selected {
+  fill: #a45234;
+  stroke: #6e3727;
+  stroke-width: 1;
+}
+
+[data-academy-map] .academy-map-grid {
+  fill: none;
+  stroke: #7c9988;
+  stroke-width: .65;
+  stroke-opacity: .43;
+  stroke-dasharray: 2 4;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+[data-academy-map] .academy-map-oceans {
+  fill: #456458;
+  font-family: Georgia, serif;
+  font-size: 12px;
+  font-style: italic;
+  letter-spacing: .13em;
+  pointer-events: none;
+}
+
+[data-academy-map] .academy-map-marker {
+  cursor: pointer;
+}
+
+[data-academy-map] .academy-map-marker.academy-map-inactive {
+  visibility: hidden;
+}
+
+[data-academy-map] .academy-map-marker-hit {
+  fill: transparent;
+}
+
+[data-academy-map] .academy-map-marker-ring {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 1.5;
+}
+
+[data-academy-map] .academy-map-marker-pin {
+  fill: #335745;
+  stroke: #fcf8ef;
+  stroke-width: 1.4;
+}
+
+[data-academy-map] .academy-map-marker line {
+  stroke: #335745;
+  stroke-width: 1;
+}
+
+[data-academy-map] .academy-map-marker text {
+  fill: #244439;
+  stroke: #f2eee2;
+  stroke-width: 3;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+[data-academy-map] .academy-map-marker:hover .academy-map-marker-ring,
+[data-academy-map] .academy-map-marker:focus-visible .academy-map-marker-ring,
+[data-academy-map] .academy-map-marker.academy-map-selected .academy-map-marker-ring {
+  stroke: #803f2c;
+}
+
+[data-academy-map] .academy-map-marker.academy-map-selected .academy-map-marker-pin {
+  fill: #803f2c;
+}
+
+[data-academy-map] .academy-map-marker.academy-map-selected text {
+  fill: #713620;
+}
+
+[data-academy-map] .academy-map-popup {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .15rem 1.25rem;
+  align-items: center;
+  padding: 1rem clamp(.8rem, 2.5vw, 1.5rem);
+  border-left: 3px solid #a45234;
+  border-bottom: 1px solid #d9dbcf;
+  background: #f7f5ec;
+}
+
+[data-academy-map] .academy-map-popup strong {
+  color: #243c34;
+  font-family: Georgia, serif;
+  font-size: 1.4rem;
+}
+
+[data-academy-map] .academy-map-popup p {
+  grid-column: 1;
+  margin: 0;
+}
+
+[data-academy-map] .academy-map-popup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  gap: .25rem .8rem;
+}
+
+[data-academy-map] .academy-map-popup a,
+[data-academy-map] .academy-map-popup button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .35rem .1rem;
+  border: 0;
+  background: transparent;
+  color: #244439;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  cursor: pointer;
+}
+
+@media (max-width: 620px) {
+  [data-academy-map] [data-map-stage] {
+    height: 20rem;
+  }
+
+  [data-academy-map] .academy-map-oceans {
+    font-size: 10px;
+    letter-spacing: .06em;
+  }
+
+  [data-academy-map] .academy-map-marker text {
+    font-size: 11px;
+  }
+
+  [data-academy-map] .academy-map-popup {
+    grid-template-columns: 1fr;
+  }
+
+  [data-academy-map] .academy-map-popup-actions {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}

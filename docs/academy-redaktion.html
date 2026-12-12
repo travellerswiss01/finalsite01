@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Essigakademie · Redaktion</title>
+<style>
+  :root { color-scheme: light; font-family: system-ui, sans-serif; color: #263126; background: #f7f5ed; }
+  body { margin: 0 auto; max-width: 52rem; padding: 1.5rem clamp(1rem, 5vw, 3rem) 3rem; }
+  h1, h2, legend { font-family: Georgia, serif; }
+  h1 { font-size: clamp(2.1rem, 6vw, 3.2rem); margin: 0 0 1rem; }
+  h2 { margin-top: 0; }
+  p, li { line-height: 1.55; }
+  section { margin-top: 1.25rem; padding: clamp(1rem, 3vw, 1.625rem); border: 1px solid #a1a692; background: #fffcf3; }
+  fieldset { border: 1px solid #a1a692; min-width: 0; margin: 1rem 0; padding: .7rem .9rem 1rem; }
+  legend { font-weight: 700; padding: 0 .25rem; }
+  label { display: grid; gap: .3rem; margin: .75rem 0; font-weight: 600; }
+  small { font-weight: 400; line-height: 1.4; }
+  input, select, textarea, button { box-sizing: border-box; font: inherit; color: inherit; padding: .5rem; border: 1px solid #818976; border-radius: .2rem; background: #fff; min-width: 0; }
+  textarea { resize: vertical; width: 100%; min-height: 4rem; }
+  input[type="file"] { max-width: 100%; }
+  button { cursor: pointer; font-weight: 700; padding-inline: .8rem; }
+  button:hover { background: #e0e6d8; }
+  button.primary { background: #344a35; color: #fff; }
+  button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #8b4b20; outline-offset: 2px; }
+  .actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: .8rem 0; }
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .7rem; }
+  .repeat { padding: .45rem .75rem .8rem; margin: .5rem 0; background: #f1eee2; border: 1px solid #c9c9b8; }
+  .repeat p { margin: 0; }
+  .status { color: #344a35; font-weight: 600; min-height: 1.55rem; }
+  .status[data-error="true"] { color: #9b231b; }
+  code { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Redaktion der Essigakademie</h1>
+  <p>Erfasse Beiträge und Profile auf diesem Gerät. Mit dem erzeugten Inhaltstoken lassen sich die Änderungen im Shopify-Admin veröffentlichen.</p>
+</header>
+
+<section aria-labelledby="choose">
+  <h2 id="choose">Bereich und Einträge</h2>
+  <div class="two">
+    <label>Bereich
+      <select id="mode"></select>
+    </label>
+    <label>Bestehende JSON-Datei laden
+      <small>Eine Sicherung oder eine Inhaltsdatei aus dem Projekt kann als Ausgangspunkt dienen.</small>
+      <input id="import" type="file" accept=".json,application/json">
+    </label>
+  </div>
+  <label>Eintrag
+    <select id="entry"></select>
+  </label>
+  <div class="actions">
+    <button type="button" id="new">Neuer Eintrag</button>
+    <button type="button" id="remove">Aus dieser Datei entfernen</button>
+  </div>
+</section>
+
+<section aria-labelledby="edit">
+  <h2 id="edit">Eintrag bearbeiten</h2>
+  <form id="form">
+    <div id="fields"></div>
+    <button type="submit" class="primary">Eintrag übernehmen</button>
+  </form>
+</section>
+
+<section aria-labelledby="publish">
+  <h2 id="publish">Sichern und in Shopify übertragen</h2>
+  <p>Die erfassten Änderungen bleiben bis zum Schliessen dieser Seite im Browserfenster. Lade zur Sicherung die JSON-Datei herunter.</p>
+  <div class="actions">
+    <button type="button" id="download">JSON herunterladen</button>
+    <button type="button" id="prepare" class="primary">Inhaltstoken erstellen</button>
+  </div>
+  <p>Shopify-Seitenhandle für diesen Bereich <code id="handle"></code></p>
+  <ol>
+    <li><a id="shopify-page" target="_blank" rel="noopener noreferrer">Öffne die Redaktionsseite in Shopify</a>. Beim ersten Aufruf kann Shopify eine Anmeldung verlangen.</li>
+    <li>Füge das gesamte Inhaltstoken als einzigen Text in den Seiteninhalt ein und speichere die Seite mit Sichtbarkeit «Sichtbar».</li>
+    <li>Öffne die zugehörige Akademieseite und prüfe die Änderungen. Bewahre die JSON-Datei für spätere Korrekturen auf.</li>
+  </ol>
+  <label>Inhaltstoken
+    <textarea id="token" rows="3" readonly spellcheck="false"></textarea>
+  </label>
+  <button type="button" id="copy">Inhaltstoken kopieren</button>
+  <p id="status" class="status" role="status" aria-live="polite"></p>
+</section>
+
+<script>
+'use strict'
+
+const sourceFields = [
+  { key: 'title', label: 'Quellentitel', required: true },
+  { key: 'url', label: 'Quellenadresse', link: true, required: true },
+  { key: 'type', label: 'Quellenart', maxLength: 100 }
+]
+
+const slugField = { key: 'slug', label: 'URL-Kennung', slug: true, required: true }
+const nameField = { key: 'name', label: 'Name', required: true }
+const introField = { key: 'intro', label: 'Einführung', long: true, maxLength: 3000, required: true }
+const sectionsField = { key: 'sections', label: 'Abschnitte', action: 'Abschnitt hinzufügen', required: true, repeat: [
+  { key: 'title', label: 'Zwischentitel', required: true },
+  { key: 'text', label: 'Text', long: true, maxLength: 12000, required: true }
+] }
+const sourcesField = { key: 'sources', label: 'Quellen', action: 'Quelle hinzufügen', repeat: sourceFields, required: true }
+const updatedField = { key: 'updated', label: 'Aktualisiert am', date: true, required: true }
+const imageField = { key: 'image', label: 'Fotografie · optional', optionalGroup: true, group: [
+  { key: 'src', label: 'Bildadresse', link: 'image' },
+  { key: 'alt', label: 'Bildbeschreibung für Screenreader' },
+  { key: 'credit', label: 'Urheberangabe' },
+  { key: 'source', label: 'Link zur Aufnahme', link: 'external' },
+  { key: 'license', label: 'Lizenzbezeichnung bei externen Fotos', maxLength: 100 },
+  { key: 'licenseUrl', label: 'Link zur Lizenz bei externen Fotos', link: 'external' }
+] }
+
+const articleFields = [
+  slugField,
+  { key: 'title', label: 'Titel', required: true },
+  introField, sectionsField, sourcesField, updatedField,
+  { key: 'related', label: 'Weitere Lexikonartikel', list: true, slugItems: true },
+  { key: 'products', label: 'Shopify-Produktkennungen', list: true, slugItems: true }
+]
+
+const dimensions = [
+  { key: 'sweetness', label: 'Süsse' }, { key: 'acidity', label: 'Säure' },
+  { key: 'fruitiness', label: 'Fruchtigkeit' }, { key: 'intensity', label: 'Intensität' },
+  { key: 'complexity', label: 'Komplexität' }, { key: 'wood', label: 'Holzaromen' },
+  { key: 'maturation', label: 'Reifearomen' }, { key: 'mouthfeel', label: 'Mundgefühl' },
+  { key: 'finish', label: 'Nachhall' }
+]
+
+const modes = {
+  lexikon: { label: 'Lexikon', key: 'lexicon', page: '168220000522', fields: articleFields },
+  magazin: { label: 'Magazin', key: 'magazine', page: '168220033290', fields: articleFields },
+  regionen: { label: 'Regionen', key: 'regions', page: '168220066058', fields: [
+    slugField, nameField,
+    { key: 'iso', label: 'ISO-Ländercode', pattern: '[A-Z]{2}', required: true },
+    { key: 'lat', label: 'Breitengrad', number: true, min: -85, max: 85, required: true },
+    { key: 'lon', label: 'Längengrad', number: true, min: -180, max: 180, required: true },
+    introField,
+    { key: 'types', label: 'Essigarten', list: true, maxItems: 20, required: true },
+    sectionsField,
+    { key: 'manufacturers', label: 'URL-Kennungen der Manufakturen', list: true, slugItems: true },
+    sourcesField, updatedField, imageField
+  ] },
+  manufakturen: { label: 'Manufakturen', key: 'manufacturers', page: '168220098826', fields: [
+    slugField, nameField,
+    { key: 'region', label: 'URL-Kennung der Region', slug: true, required: true },
+    { key: 'location', label: 'Standort', required: true },
+    introField, sectionsField,
+    { key: 'website', label: 'Offizielle Website', link: 'external', required: true },
+    sourcesField, updatedField, imageField
+  ] },
+  profile: { label: 'Geschmacksprofile', key: 'profiles', page: '168219967754', fields: [
+    slugField, nameField,
+    { key: 'kind', label: 'Datengrundlage', maxLength: 120, required: true, options: [
+      'Herstellerangabe', 'Typisches Kategorieprofil', 'Sensorische Bewertung', 'Wissenschaftliche Messdaten', 'Persönliche Bewertung'
+    ] },
+    { key: 'handle', label: 'Shopify-Produktkennung', slug: true },
+    { key: 'source', label: 'Quelle', group: sourceFields.slice(0, 2) },
+    { key: 'note', label: 'Einordnung', long: true, maxLength: 3000, required: true },
+    { key: 'dimensions', label: 'Dokumentierte Merkmale', group: dimensions.map(field => ({ ...field, maxLength: 400 })) },
+    updatedField
+  ] }
+}
+
+const element = id => document.getElementById(id)
+const entriesByMode = new Map()
+let selected = -1
+let dirty = false
+
+function currentMode() {
+  return modes[element('mode').value]
+}
+
+function entries() {
+  const mode = element('mode').value
+  if (!entriesByMode.has(mode)) entriesByMode.set(mode, [])
+  return entriesByMode.get(mode)
+}
+
+function status(message, error = false) {
+  element('status').textContent = message
+  element('status').dataset.error = String(error)
+}
+
+function option(value, label) {
+  const node = document.createElement('option')
+  node.value = value
+  node.textContent = label
+  return node
+}
+
+function fieldset(label) {
+  const group = document.createElement('fieldset')
+  const legend = document.createElement('legend')
+  legend.textContent = label
+  group.append(legend)
+  return group
+}
+
+function button(label, onClick) {
+  const node = document.createElement('button')
+  node.type = 'button'
+  node.textContent = label
+  node.addEventListener('click', onClick)
+  return node
+}
+
+const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
+const localPath = /^\/[a-zA-Z0-9][a-zA-Z0-9_\-/%.]*(?:\?[a-zA-Z0-9_=&%+-]+)?$/
+
+function checkLink(value, linkKind) {
+  if (localPath.test(value)) {
+    return linkKind !== 'external' && (linkKind !== 'image' || value.startsWith('/assets/'))
+  }
+  try {
+    const url = new URL(value)
+    return url.protocol === 'https:' && !url.username && !url.password &&
+      (linkKind !== 'image' || url.hostname === 'cdn.shopify.com')
+  } catch {
+    return false
+  }
+}
+
+function validateField(field, value) {
+  const fail = message => { throw new Error(field.label + ' · ' + message) }
+  if (field.repeat) {
+    if (!Array.isArray(value) || value.length > 30 || (field.required && value.length === 0)) fail('Bitte 1 bis 30 Einträge angeben.')
+    for (const row of value) validateRecord(row, field.repeat)
+    return
+  }
+  if (field.group) {
+    if (!value && field.optionalGroup) return
+    if (field.optionalGroup && (!value.src || !value.alt || !value.credit)) fail('Bildadresse, Bildbeschreibung und Urheber ergänzen.')
+    if (field.optionalGroup && Boolean(value.license) !== Boolean(value.licenseUrl)) fail('Lizenzbezeichnung und Lizenzlink gemeinsam angeben.')
+    validateRecord(value, field.group)
+    return
+  }
+  if (field.list) {
+    if (!Array.isArray(value) || value.length > (field.maxItems || 30) || (field.required && !value.length)) fail('Bitte die Anzahl der Listeneinträge prüfen.')
+    if (value.some(item => typeof item !== 'string' || !item.trim() || item.length > (field.slugItems ? 90 : 80) ||
+      (field.slugItems ? !slugPattern.test(item) : item.includes('|')))) fail('Mindestens ein Listeneintrag hat ein ungültiges Format.')
+    return
+  }
+  if (value === undefined || value === '') {
+    if (field.required) fail('Bitte ausfüllen.')
+    return
+  }
+  if (field.number) {
+    if (!Number.isFinite(value) || value < field.min || value > field.max) fail('Bitte eine Zahl im zulässigen Bereich angeben.')
+    return
+  }
+  if (typeof value !== 'string' || !value.trim() || value.length > limit(field)) fail('Bitte die Länge überprüfen.')
+  if (field.slug && !slugPattern.test(value)) fail('Bitte nur Kleinbuchstaben, Ziffern und Bindestriche verwenden.')
+  if (field.pattern && !new RegExp('^(?:' + field.pattern + ')$').test(value)) fail('Bitte zwei Grossbuchstaben angeben.')
+  if (field.date && (!/^\d{4}-\d{2}-\d{2}$/.test(value) || !Number.isFinite(Date.parse(value)) ||
+      new Date(value).toISOString().slice(0,10) !== value)) fail('Bitte ein gültiges Datum angeben.')
+  if (field.link && !checkLink(value, field.link)) fail('Bitte eine Adresse im angegebenen Format eingeben.')
+}
+
+function limit(field) {
+  if (field.slug) return 90
+  if (field.link) return field.link === 'image' ? 1000 : 1800
+  return field.maxLength || 250
+}
+
+function validateRecord(data, schema) {
+  if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('Dieser Eintrag ist unvollständig.')
+  for (const field of schema) validateField(field, data[field.key])
+}
+
+function drawField(field, value, parent) {
+  if (field.repeat) {
+    const group = fieldset(field.label)
+    const rows = document.createElement('div')
+    function appendRow(data) {
+      const row = document.createElement('div')
+      row.className = 'repeat'
+      const read = drawFields(field.repeat, data, row)
+      const item = { node: row, read }
+      members.push(item)
+      row.append(button('Entfernen', () => {
+        members.splice(members.indexOf(item), 1)
+        row.remove()
+        markDirty()
+      }))
+      rows.append(row)
+      return row
+    }
+    const members = []
+    const initial = Array.isArray(value) ? value : []
+    initial.forEach(appendRow)
+    if (field.required && !members.length) appendRow({})
+    group.append(rows, button(field.action, () => {
+      appendRow({}).querySelector('input, textarea')?.focus()
+      markDirty()
+    }))
+    parent.append(group)
+    return () => members.map(member => member.read())
+  }
+
+  if (field.group) {
+    const group = fieldset(field.label)
+    parent.append(group)
+    const read = drawFields(field.group, value || {}, group)
+    return () => {
+      const data = read()
+      if (!field.optionalGroup) return data
+      if (!Object.keys(data).length) return undefined
+      return data
+    }
+  }
+
+  const label = document.createElement('label')
+  label.append(field.label)
+  if (field.slug || field.list || field.link) {
+    const help = document.createElement('small')
+    help.textContent = field.slug ? 'Kleinbuchstaben, Ziffern und Bindestriche. Zum Aktualisieren die bestehende Kennung beibehalten.' :
+      field.list ? 'Eine Kennung oder ein Wert pro Zeile.' :
+      field.link === 'image' ? 'Lade neue Bilder unter Shopify-Inhalte → Dateien hoch und verwende die CDN-Adresse.' :
+      field.link === 'external' ? 'Eine vollständige HTTPS-Adresse.' : 'Eine HTTPS-Adresse oder ein Pfad ab der Shop-Startseite.'
+    label.append(help)
+  }
+  let input
+  if (field.options) {
+    input = document.createElement('select')
+    input.append(option('', 'Bitte wählen'))
+    const options = new Set(field.options)
+    if (typeof value === 'string' && value) options.add(value)
+    for (const choice of options) input.append(option(choice, choice))
+  } else {
+    input = document.createElement(field.long || field.list ? 'textarea' : 'input')
+    if (field.date) input.type = 'date'
+    if (field.number) {
+      input.type = 'number'
+      input.step = 'any'
+      input.min = field.min
+      input.max = field.max
+    }
+    if (field.slug) input.pattern = '[a-z0-9]+(?:-[a-z0-9]+)*'
+    if (field.pattern) input.pattern = field.pattern
+    if (!field.number && !field.date && !field.list) input.maxLength = limit(field)
+  }
+  input.required = Boolean(field.required)
+  input.value = field.list ? (Array.isArray(value) ? value.join('\n') : '') : value ?? ''
+  input.addEventListener('input', () => input.setCustomValidity(''))
+  label.append(input)
+  parent.append(label)
+
+  return () => {
+    const text = input.value.trim()
+    if (field.required && !text) {
+      input.setCustomValidity('Bitte dieses Feld ausfüllen.')
+      input.reportValidity()
+      throw new Error('Bitte die Pflichtfelder ausfüllen.')
+    }
+    if (field.list) return text.split(/\r?\n/).map(item => item.trim()).filter(Boolean)
+    if (field.number) return text === '' ? undefined : input.valueAsNumber
+    return text || undefined
+  }
+}
+
+function drawFields(schema, original, parent) {
+  const readers = schema.map(field => [field, drawField(field, field.key in original ? original[field.key] : undefined, parent)])
+  return () => {
+    const result = { ...original }
+    for (const [field, read] of readers) {
+      const value = read()
+      if (field.required && Array.isArray(value) && value.length === 0) throw new Error(field.label + ' ergänzen.')
+      if (value === undefined) delete result[field.key]
+      else result[field.key] = value
+    }
+    return result
+  }
+}
+
+let readForm
+
+function refreshOptions() {
+  const picker = element('entry')
+  picker.replaceChildren(option('-1', 'Neuer Eintrag'))
+  entries().forEach((item, index) => picker.append(option(String(index), item.title || item.name || item.slug)))
+  picker.value = String(selected)
+  element('remove').disabled = selected < 0
+}
+
+function drawEntry(index) {
+  selected = index
+  refreshOptions()
+  const fields = element('fields')
+  fields.replaceChildren()
+  const data = entries()[index] || {}
+  if (index < 0 && currentMode().fields.includes(updatedField)) {
+    data.updated = new Date().toISOString().slice(0, 10)
+  }
+  readForm = drawFields(currentMode().fields, data, fields)
+  dirty = false
+}
+
+function handle() {
+  return 'akademie-redaktion-' + element('mode').value
+}
+
+function showShopifyPage() {
+  element('handle').textContent = handle()
+  element('shopify-page').href = 'https://biottoslaedeli.myshopify.com/admin/pages/' + currentMode().page
+}
+
+function invalidateToken() {
+  element('token').value = ''
+}
+
+function markDirty() {
+  dirty = true
+  invalidateToken()
+}
+
+function canLeave() {
+  return !dirty || window.confirm('Die Felder enthalten Änderungen. Ohne Übernehmen gehen diese Eingaben verloren. Fortfahren?')
+}
+
+function ensureExportable() {
+  if (dirty) throw new Error('Übernimm zuerst die Änderungen im Formular.')
+  if (entries().length > 100) throw new Error('Eine Shopify-Seite kann höchstens 100 Einträge aufnehmen.')
+  for (const entry of entries()) {
+    try {
+      validateRecord(entry, currentMode().fields)
+    } catch (error) {
+      throw new Error((entry.title || entry.name || entry.slug) + ' · ' + error.message)
+    }
+  }
+  return JSON.stringify(entries())
+}
+
+function showError(error) {
+  status(error instanceof Error ? error.message : 'Die Aktion konnte nicht abgeschlossen werden.', true)
+}
+
+const modePicker = element('mode')
+for (const [key, mode] of Object.entries(modes)) modePicker.append(option(key, mode.label))
+let activeMode = modePicker.value
+showShopifyPage()
+drawEntry(-1)
+
+modePicker.addEventListener('change', () => {
+  if (!canLeave()) {
+    modePicker.value = activeMode
+    return
+  }
+  activeMode = modePicker.value
+  showShopifyPage()
+  element('import').value = ''
+  invalidateToken()
+  drawEntry(entries().length ? 0 : -1)
+  status('')
+})
+
+element('entry').addEventListener('change', event => {
+  if (canLeave()) drawEntry(Number(event.target.value))
+  else event.target.value = String(selected)
+})
+
+element('new').addEventListener('click', () => {
+  if (canLeave()) {
+    drawEntry(-1)
+    element('fields').querySelector('input, textarea')?.focus()
+  }
+})
+
+element('remove').addEventListener('click', () => {
+  if (selected < 0 || !window.confirm('Diesen Eintrag aus der geöffneten Liste entfernen? Die mitgelieferten Akademieeinträge bleiben in der veröffentlichten Grundversion verfügbar.')) return
+  entries().splice(selected, 1)
+  invalidateToken()
+  drawEntry(entries().length ? 0 : -1)
+  status('Der Eintrag wurde aus dieser Liste entfernt.')
+})
+
+element('form').addEventListener('input', markDirty)
+element('form').addEventListener('submit', event => {
+  event.preventDefault()
+  try {
+    const record = readForm()
+    validateRecord(record, currentMode().fields)
+    const duplicate = entries().findIndex(item => item.slug === record.slug)
+    if (duplicate !== -1 && duplicate !== selected) throw new Error('Diese URL-Kennung wird in der Liste bereits verwendet.')
+    if (selected < 0) {
+      selected = entries().length
+      entries().push(record)
+    } else entries()[selected] = record
+    invalidateToken()
+    drawEntry(selected)
+    status('Eintrag übernommen.')
+  } catch (error) {
+    showError(error)
+  }
+})
+
+element('import').addEventListener('change', async event => {
+  const file = event.target.files[0]
+  event.target.value = ''
+  if (!file) return
+  const mode = modePicker.value
+  const key = currentMode().key
+  try {
+    const parsed = JSON.parse((await file.text()).replace(/^\uFEFF/, ''))
+    if (mode !== modePicker.value || !canLeave()) return
+    const list = Array.isArray(parsed) ? parsed : parsed?.[key]
+    if (!Array.isArray(list)) throw new Error('Diese Datei enthält keine Liste für den gewählten Bereich.')
+    const ids = new Set()
+    for (const item of list) {
+      if (!item || typeof item.slug !== 'string' || !slugPattern.test(item.slug) || ids.has(item.slug)) {
+        throw new Error('Jeder Eintrag braucht eine eigene gültige URL-Kennung.')
+      }
+      ids.add(item.slug)
+    }
+    if (entries().length && !window.confirm('Die geladene Datei ersetzt die aktuelle Liste für diesen Bereich. Fortfahren?')) return
+    entriesByMode.set(mode, list)
+    invalidateToken()
+    drawEntry(list.length ? 0 : -1)
+    status(list.length + ' Einträge geladen.')
+  } catch (error) {
+    showError(error)
+  }
+})
+
+element('download').addEventListener('click', () => {
+  try {
+    const json = JSON.stringify(JSON.parse(ensureExportable()), null, 2)
+    const url = URL.createObjectURL(new Blob([json + '\n'], { type: 'application/json' }))
+    const link = document.createElement('a')
+    link.href = url
+    link.download = handle() + '.json'
+    link.click()
+    setTimeout(() => URL.revokeObjectURL(url), 1000)
+    status('JSON-Sicherung erstellt.')
+  } catch (error) {
+    showError(error)
+  }
+})
+
+element('prepare').addEventListener('click', () => {
+  try {
+    const bytes = new TextEncoder().encode(ensureExportable())
+    if (bytes.length > 225000) throw new Error('Der Inhalt ist für eine Shopify-Seite zu gross. Erfasse in der Liste nur neue und geänderte Einträge.')
+    let binary = ''
+    for (const byte of bytes) binary += String.fromCharCode(byte)
+    element('token').value = 'BIOTTOS-ACADEMY-V1:' + btoa(binary).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '')
+    status('Inhaltstoken erstellt.')
+  } catch (error) {
+    invalidateToken()
+    showError(error)
+  }
+})
+
+element('copy').addEventListener('click', async () => {
+  const token = element('token')
+  if (!token.value || dirty) {
+    status('Bitte erst einen aktuellen Inhaltstoken erstellen.', true)
+    return
+  }
+  try {
+    if (!navigator.clipboard) throw new Error('Zwischenablage nicht verfügbar')
+    await navigator.clipboard.writeText(token.value)
+    status('Inhaltstoken kopiert.')
+  } catch {
+    token.focus()
+    token.select()
+    status('Der Inhaltstoken ist markiert. Kopiere ihn mit Strg+C oder ⌘C.')
+  }
+})
+</script>
+</body>
+</html>

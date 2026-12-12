@@ -9,6 +9,8 @@ import * as view from './render.js';
 import {discoveryPages} from './discovery-pages.js';
 import {indexNowKey} from './indexnow.js';
 import {hasPrice} from './pricing.js';
+import {academyDiaryPath,academyPage,academyPath,academyRoutes,academySeeds,matchAcademy} from './academy/view.js';
+import {mergeAcademyContent} from './academy/content.js';
 
 const types={'.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.ico':'image/x-icon'};
 const pageRoutes=new Set(['/','/sortiment','/saisonales','/geschenkkoerbe','/suche','/geschenk-konfigurator','/garten','/kochservice','/kontakt','/firmengeschenke','/ueber-uns','/warenkorb']);
@@ -74,6 +76,7 @@ function normalizeStockCheckLines(input){
 }
 export function createApp({store=createStorefront(),origin=process.env.PUBLIC_ORIGIN}={}) {
  let lastKnownSitemapProducts=[];
+ const loadAcademyContent=async()=>mergeAcademyContent(academySeeds,await store.academyContent?.());
  return httpServer(async(req,res)=>{
   res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','strict-origin-when-cross-origin');res.setHeader('X-Frame-Options','DENY');
   res.setHeader('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://cdn.shopify.com; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://biottoslaedeli.myshopify.com mailto:");
@@ -220,13 +223,33 @@ export function createApp({store=createStorefront(),origin=process.env.PUBLIC_OR
     }catch(err){
      console.warn('Sitemap: Shopify catalog unavailable; serving last known products or static routes.',err?.message||'Unknown error');
     }
-    const routes=[...new Set(['/','/sortiment','/saisonales','/geschenkkoerbe','/geschenk-konfigurator','/kochservice','/garten','/ueber-uns','/kontakt','/firmengeschenke',BLOG_PATH,...Object.keys(discoveryPages),...articles.map(articleUrl),...productRoutes])];
+    const routes=[...new Set(['/','/sortiment','/saisonales','/geschenkkoerbe','/geschenk-konfigurator','/kochservice','/garten','/ueber-uns','/kontakt','/firmengeschenke',BLOG_PATH,...Object.keys(discoveryPages),...articles.map(articleUrl),...academyRoutes(await loadAcademyContent()),...productRoutes])];
     const xml=`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${routes.map(route=>`<url><loc>${view.escape(publicOrigin+route)}</loc></url>`).join('')}</urlset>`;
     res.writeHead(200,{'Content-Type':'application/xml; charset=utf-8','Cache-Control':'public, max-age=300'});
     res.end(req.method==='HEAD'?undefined:xml);return;
    }
    // Editorial pages remain available even when the Shopify catalog is offline.
    const editorialPath=pathname.replace(/\/$/,'');
+   if(pathname==='/pages/essigakademie'||pathname==='/pages/essigakademie/'){
+    res.writeHead(301,{Location:academyPath});res.end();return;
+   }
+   if(editorialPath===academyPath||editorialPath.startsWith(academyPath+'/')){
+    const data=await loadAcademyContent();
+    const matched=matchAcademy(editorialPath,data);
+    if(matched){
+     if(pathname!==editorialPath){res.writeHead(301,{Location:editorialPath});res.end();return;}
+     const {section,entry}=matched;
+     const needsProducts=['','manufaktur','essigfinder','geschmacksatlas'].includes(section)||Boolean(entry?.products?.length);
+     const [products,shop]=await Promise.all([
+      needsProducts&&req.method==='GET'?store.catalog().catch(()=>[]):[],
+      store.shop().catch(()=>null),
+     ]);
+     const {content,...metadata}=academyPage(matched,url.searchParams,data,products);
+     if(pathname===academyDiaryPath)res.setHeader('Content-Security-Policy',String(res.getHeader('Content-Security-Policy')).replace("img-src 'self'","img-src 'self' blob:"));
+     res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'});
+     res.end(req.method==='HEAD'?undefined:view.shell(content,{...metadata,origin:publicOrigin,shop}));return;
+    }
+   }
    if(Object.hasOwn(discoveryPages,editorialPath)){
     if(pathname!==editorialPath){res.writeHead(301,{Location:editorialPath});res.end();return;}
     const {content,...metadata}=discoveryPages[editorialPath];

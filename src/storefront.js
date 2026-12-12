@@ -1,4 +1,5 @@
 import * as queries from './queries.js';
+import {academyContentQuery,academyOverrides} from './academy/content.js';
 
 export class StorefrontError extends Error {
   constructor(message, status = 502, details = []) { super(message); this.status = status; this.details = details; }
@@ -144,5 +145,15 @@ export function createStorefront({domain = process.env.SHOPIFY_STORE_DOMAIN || '
   }
   let cachedShop;
   async function shop() { if(!cachedShop)cachedShop=graphql(queries.SHOP).then(d=>d.shop).catch(()=>{cachedShop=null;return null;});return cachedShop; }
-  return {domain,version,catalog,cart,mutateCart,validateCartQuantities,shop};
+  let editorial = {}, editorialExpires = 0, editorialRequest;
+  async function academyContent() {
+    if (Date.now()<editorialExpires) return editorial;
+    if (!editorialRequest) editorialRequest = graphql(academyContentQuery,{},{timeout:2200})
+      .then(data=>{ editorial=academyOverrides(data); editorialExpires=Date.now()+300000; })
+      .catch(()=>{ editorialExpires=Date.now()+30000; })
+      .finally(()=>{ editorialRequest=null; });
+    await editorialRequest;
+    return editorial;
+  }
+  return {domain,version,catalog,cart,mutateCart,validateCartQuantities,shop,academyContent};
 }

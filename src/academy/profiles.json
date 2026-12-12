@@ -1,0 +1,50 @@
+[
+  {
+    "slug": "biottos-apfelbalsamico",
+    "updated": "2026-12-12",
+    "name": "Apfelbalsamico",
+    "kind": "Herstellerangabe",
+    "handle": "apfelbalsamico",
+    "source": {"title":"Herstellung bei Biottos Lädeli", "url":"/blogs/aus-dem-laedeli/was-in-unserem-apfelbalsamico-steckt"},
+    "note": "Biottos Lädeli beschreibt die Rezeptur als Verbindung aus rund drei Jahre gereiftem Thurgauer Apfelessig und Apfeldicksaft.",
+    "dimensions": {"sweetness":"Fruchtige Süsse durch Apfeldicksaft", "acidity":"Apfelessig als Basis", "fruitiness":"Apfel", "maturation":"Apfelessig rund drei Jahre gereift"}
+  },
+  {
+    "slug": "biottos-birnen-balsamico",
+    "updated": "2026-12-12",
+    "name": "Birnen-Balsamico",
+    "kind": "Herstellerangabe",
+    "handle": "birnen-balsamico",
+    "source": {"title":"Shopify-Produktbeschreibung", "url":"/produkte/birnen-balsamico"},
+    "note": "Biottos Lädeli führt vergorenen Birnensaft und Birnendicksaft als Zutaten auf.",
+    "dimensions": {"sweetness":"Birnendicksaft als Zutat", "acidity":"Gärungsessig aus Birnensaft", "fruitiness":"Birne als Rohstoff", "maturation":"Zwei Jahre Reifezeit"}
+  },
+  {
+    "slug": "biottos-apfelessig",
+    "updated": "2026-12-12",
+    "name": "Apfelessig",
+    "kind": "Herstellerangabe",
+    "handle": "apfelessig",
+    "source": {"title":"Biottos Lädeli zur Verwendung von Apfelessig", "url":"/apfelessig-apfelbalsamico"},
+    "note": "Apfelessig aus der eigenen Thurgauer Ernte.",
+    "dimensions": {"acidity":"Frische Säure, etwa für Vinaigrettes", "fruitiness":"Apfel als Rohstoff", "maturation":"Drei Jahre gereift"}
+  },
+  {
+    "slug": "sherryessig",
+    "updated": "2026-12-12",
+    "name": "Vinagre de Jerez DOP",
+    "kind": "Typisches Kategorieprofil",
+    "source": {"title":"EUR-Lex · Produktspezifikation Vinagre de Jerez DOP", "url":"https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A52020XC0720%2801%29"},
+    "note": "Die Bezeichnung umfasst mehrere Reifekategorien. Dieses Profil fasst Merkmale der Produktspezifikation zusammen.",
+    "dimensions": {"acidity":"Ausgeprägte Säure", "wood":"Reifung in Holz", "maturation":"Reifekategorien mit verschiedenen Mindestzeiten"}
+  },
+  {
+    "slug": "traditioneller-balsamico",
+    "updated": "2026-12-12",
+    "name": "Traditioneller Aceto Balsamico di Modena DOP",
+    "kind": "Typisches Kategorieprofil",
+    "source": {"title":"Consorzio · Produktspezifikation Aceto Balsamico Tradizionale di Modena DOP, Art. 5–6", "url":"https://www.balsamicotradizionale.it/en/the-product-specifications/"},
+    "note": "Art. 6 beschreibt die sensorischen Merkmale der geschützten Kategorie. Einzelne Abfüllungen können sich sensorisch unterscheiden.",
+    "dimensions": {"sweetness":"Süss-säuerlicher Gesamteindruck", "acidity":"Deutlich wahrnehmbare, harmonische Säure", "intensity":"Voller, kräftiger Geschmack", "complexity":"Vielschichtiges, harmonisch verbundenes Duftprofil", "wood":"Leichte aromatische Prägung durch die Holzgefässe", "mouthfeel":"Fliessende, sirupartige Konsistenz und samtiger Eindruck", "maturation":"Mindestens zwölf Jahre", "finish":"Lang anhaltendes Aroma und anhaltender Geschmack"}
+  }
+]

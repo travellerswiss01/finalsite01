@@ -1,0 +1,366 @@
+{
+  "lexicon": [
+    {
+      "slug": "was-ist-essig",
+      "title": "Was ist Essig?",
+      "intro": "Gärungsessig entsteht, wenn Essigsäurebakterien Alkohol in Essigsäure umwandeln. Für Obstessig vergären Hefen zuerst den Zucker der Frucht zu Alkohol. Die zweite Umwandlung gibt dem Essig seine charakteristische Säure.",
+      "sections": [
+        {"title": "Was in der Flasche steckt", "text": "Neben Wasser und Essigsäure enthält Gärungsessig je nach Rohstoff und Verarbeitung weitere organische Säuren und Aromastoffe. Deshalb können zwei Essige mit gleichem deklariertem Säuregehalt unterschiedlich riechen und schmecken."},
+        {"title": "Die Schweizer Einordnung", "text": "Die Schweizer Verordnung VLpH nennt unter anderem Weinessig, Obstessig und Alkoholessig als Gärungsessigarten. Für Gärungsessig verlangt sie grundsätzlich mindestens 45 g Gesamtsäure pro Liter, berechnet als Essigsäure. Sie regelt bestimmte Spezialitäten gesondert. Die Sachbezeichnung und die Zutaten helfen bei der Einordnung der konkreten Flasche."}
+      ],
+      "sources": [
+        {"title": "Fedlex · VLpH, Art. 104–106", "url": "https://www.fedlex.admin.ch/eli/cc/2017/181/de", "type": "Schweizer Verordnung"},
+        {"title": "Coelho et al. (2017) · Aromastoffe in vier Fruchtessigen", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5643795/", "type": "Originalstudie"}
+      ],
+      "updated": "2026-12-12",
+      "related": ["alkoholische-gaerung", "essigsaeuregaerung", "saeure-und-ph"],
+      "products": ["apfelessig", "birnenessig"]
+    },
+    {
+      "slug": "alkoholische-gaerung",
+      "title": "Alkoholische Gärung",
+      "intro": "Hefen wandeln vergärbare Zucker unter anderem in Ethanol und Kohlendioxid um. Bei Fruchtessigen liefert der so gewonnene Alkohol den Ausgangsstoff für die anschliessende Essigsäuregärung.",
+      "sections": [
+        {"title": "Was die Hefe umsetzt", "text": "Beim Abbau von Glucose entsteht zunächst Pyruvat. Die Hefezelle setzt daraus Kohlendioxid frei und reduziert das gebildete Acetaldehyd zu Ethanol. Damit kann sie NAD⁺ für den weiteren Zuckerabbau regenerieren. Im Fruchtsaft stehen vergärbare Zucker bereits zur Verfügung. Bei stärkehaltigen Rohstoffen wie Reis werden Zucker zuerst aus Stärke verfügbar gemacht."},
+        {"title": "Vom Fruchtsaft zum Essig", "text": "Die alkoholische Gärung und die Bildung von Essigsäure erfüllen verschiedene Aufgaben. Ein vergorener Apfelsaft liefert den Alkohol. Die charakteristische Essigsäure entsteht anschliessend durch eine bakterielle Oxidation."}
+      ],
+      "sources": [
+        {"title": "OpenStax · Biology 2e, Abschnitt 7.5", "url": "https://openstax.org/books/biology-2e/pages/7-5-metabolism-without-oxygen", "type": "Hochschullehrbuch"},
+        {"title": "MAFF · An Introduction to Japanese Fermented Foods, Kapitel 3", "url": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/files/user/pdf/an_Introduction_to_Japanese_fermented_foods.pdf#page=18", "type": "Behördenpublikation"}
+      ],
+      "updated": "2026-12-12",
+      "related": ["essigsaeuregaerung", "apfelessig", "reisessig"],
+      "products": []
+    },
+    {
+      "slug": "essigsaeuregaerung",
+      "title": "Essigsäuregärung",
+      "intro": "Bei der Essigsäuregärung, auch Acetifizierung genannt, oxidieren Essigsäurebakterien Ethanol. Die Bezeichnung «Gärung» ist im Lebensmittelhandwerk gebräuchlich. Biochemisch handelt es sich um einen sauerstoffabhängigen Vorgang.",
+      "sections": [
+        {"title": "Vom Ethanol zur Säure", "text": "Ethanol wird zunächst zu Acetaldehyd und dann zu Essigsäure oxidiert. Die beteiligten Bakterien nutzen Sauerstoff im Atmungsstoffwechsel. Messbarer Restalkohol kann im fertigen Essig verbleiben. Die Schweizer Anforderungen an Gärungsessige sehen hierfür Grenzwerte vor."},
+        {"title": "Wo die Oxidation stattfindet", "text": "Im Oberflächenverfahren arbeiten viele Bakterien in der Nähe der Kontaktfläche zur Luft. Im Submersverfahren wird Sauerstoff in die Flüssigkeit eingetragen. Beide Verfahren nutzen dasselbe chemische Grundprinzip."}
+      ],
+      "sources": [
+        {"title": "Mas et al. (2014) · Essigsäurebakterien und Weinessig", "url": "https://doi.org/10.1155/2014/394671", "type": "Fachübersicht"},
+        {"title": "Fedlex · VLpH, Art. 104–106", "url": "https://www.fedlex.admin.ch/eli/cc/2017/181/de", "type": "Schweizer Verordnung"}
+      ],
+      "updated": "2026-12-12",
+      "related": ["essigsaeurebakterien", "sauerstoffbedarf", "oberflaechenverfahren", "submersverfahren"],
+      "products": []
+    },
+    {
+      "slug": "essigsaeurebakterien",
+      "title": "Essigsäurebakterien",
+      "intro": "Essigsäurebakterien sind eine Gruppe von Bakterien, die für die Essigherstellung unter anderem Ethanol zu Essigsäure oxidieren können. Zu den in Essigen beschriebenen Gattungen gehören Acetobacter und Komagataeibacter.",
+      "sections": [
+        {"title": "Die Zusammensetzung kann sich verändern", "text": "Rohstoff, Alkohol und zunehmende Säure prägen, welche Arten oder Stämme sich in einer Essigkultur durchsetzen. Eine Untersuchung an traditionellem Balsamico dokumentierte im Verlauf der Acetifizierung eine Abfolge verschiedener Essigsäurebakterien. Der Befund beschreibt die untersuchte Produktion."},
+        {"title": "Von der Kultur zur Deklaration", "text": "Für eine Aussage über lebende Bakterien in einer konkreten Flasche braucht es produktbezogene Informationen. Aus der Nennung einer Essigkultur im Herstellungsprozess lässt sich ihr Zustand bei der Abfüllung allein nicht ableiten."}
+      ],
+      "sources": [
+        {"title": "Gullo, De Vero & Giudici (2009) · Bakterienabfolge bei traditionellem Balsamico", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2675234/", "type": "Originalstudie"},
+        {"title": "Mas et al. (2014) · Essigsäurebakterien und Weinessig", "url": "https://doi.org/10.1155/2014/394671", "type": "Fachübersicht"}
+      ],
+      "updated": "2026-12-12",
+      "related": ["essigmutter", "essigsaeuregaerung", "sauerstoffbedarf"],
+      "products": []
+    },
+    {
+      "slug": "sauerstoffbedarf",
+      "title": "Sauerstoffbedarf",
+      "intro": "Essigsäurebakterien benötigen Sauerstoff für die Oxidation von Alkohol zu Essigsäure. Wie der Sauerstoff die Bakterien erreicht, unterscheidet die wichtigsten Herstellungsverfahren.",
+      "sections": [
+        {"title": "Die Grenzfläche zur Luft", "text": "Bei einem ruhenden Ansatz findet der Sauerstoffaustausch an der Flüssigkeitsoberfläche statt. Dort kann eine Bakterienschicht entstehen. In einer belüfteten Flüssigkeit steht Sauerstoff auch unter der Oberfläche zur Verfügung."},
+        {"title": "Reifung und Acetifizierung", "text": "Während der Acetifizierung dient Sauerstoff der bakteriellen Umwandlung des Alkohols. Bei der anschliessenden Lagerung oder Fassreifung können ebenfalls oxidative Veränderungen stattfinden. Um die beiden Vorgänge zu unterscheiden, lohnt sich ein Blick auf die Beschreibung des jeweiligen Herstellers."}
+      ],
+      "sources": [
+        {"title": "Gullo, Verzelloni & Canonico (2014) · Aerobe Submersfermentation", "url": "https://doi.org/10.1016/j.procbio.2014.07.003", "type": "Fachübersicht"},
+        {"title": "Yun, Kim & Lee (2019) · Oberflächenfilm bei Reisessig", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6691759/", "type": "Originalstudie"},
+        {"title": "Palacios et al. (2002) · Industrielle Reifung von Sherryessig", "url": "https://doi.org/10.1021/jf020093z", "type": "Originalstudie"}
+      ],
+      "updated": "2026-12-12",
+      "related": ["essigsaeuregaerung", "oberflaechenverfahren", "submersverfahren", "holzfassreifung"],
+      "products": []
+    },
+    {
+      "slug": "essigmutter",
+      "title": "Essigmutter",
+      "intro": "Als Essigmutter wird häufig die gallertartige Schicht auf einem acetifizierenden Ansatz bezeichnet. In der traditionellen Balsamico-Herstellung bezeichnet der Begriff auch einen aktiven Ansatzessig, mit dem eine neue Charge beimpft wird.",
+      "sections": [
+        {"title": "Wie die Schicht entsteht", "text": "Einige Essigsäurebakterien können Cellulose bilden. Diese kann an der Grenzfläche von Essig und Luft ein zusammenhängendes Häutchen stützen. Forschende untersuchten solche Filme in drei ruhend vergorenen Reisessigen und fanden darin Acetobacter pasteurianus."},
+        {"title": "Was der Begriff beschreibt", "text": "Ein Hersteller kann damit einen sichtbaren Biofilm oder die verwendete Startkultur meinen. Für die sensorische Qualität eines Essigs sind zusätzliche Angaben zu seinem Aroma und zur Verarbeitung aussagekräftiger als das sichtbare Häutchen allein."}
+      ],
+      "sources": [
+        {"title": "Yun, Kim & Lee (2019) · Oberflächenfilm bei Reisessig", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6691759/", "type": "Originalstudie"},
+        {"title": "Gullo, De Vero & Giudici (2009) · Ansatzessig bei traditionellem Balsamico", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2675234/", "type": "Originalstudie"}
+      ],
+      "updated": "2026-12-12",
+      "related": ["essigsaeurebakterien", "oberflaechenverfahren", "lagerung-und-haltbarkeit"],
+      "products": ["apfelessig"]
+    },
+    {
+      "slug": "oberflaechenverfahren",
+      "title": "Oberflächenverfahren",
+      "intro": "Beim Oberflächenverfahren findet die Acetifizierung vor allem dort statt, wo die ruhende Flüssigkeit mit Luft in Kontakt kommt. Historisch ist das Verfahren unter anderem mit dem Weinessig aus Orléans verbunden.",
+      "sections": [
+        {"title": "Das traditionelle Prinzip", "text": "Ein Luftraum oberhalb der Flüssigkeit ermöglicht den Austausch mit der Umgebung. Essigsäurebakterien können an der Oberfläche einen Film bilden. Beim historischen Orléans-Verfahren konnten Betriebe Essig entnehmen und Wein ergänzen, ohne die Oberflächenschicht beim Nachfüllen unnötig zu stören."},
+        {"title": "Aromaeindruck und Verfahren", "text": "Beim Vergleich zweier Essige lohnt es sich, Reifezeit, Ausgangswein und die mögliche Lagerung in Holz mitzulesen. Diese Faktoren beeinflussen das Aroma ebenfalls und können zusammen mit dem Acetifizierungsverfahren variieren."}
+      ],
+      "sources": [
+        {"title": "Bourgeois & Barja (2009) · Geschichte der Essigherstellung", "url": "https://unige.ch/sphn/Publications/ArchivesSciences/AdS%202004-2015/AdS%202009%20Vol%2062%20Fasc%202/147-160_05_Bourgeois_62_2.pdf", "type": "Historische Fachübersicht"},
+        {"title": "Mas et al. (2014) · Essigsäurebakterien und Weinessig", "url": "https://doi.org/10.1155/2014/394671", "type": "Fachübersicht"}
+      ],
+      "updated": "2026-12-12",
+      "related": ["essigmutter", "sauerstoffbedarf", "submersverfahren", "weinessig"],
+      "products": []
+    },
+    {
+      "slug": "submersverfahren",
+      "title": "Submersverfahren",
+      "intro": "Beim Submersverfahren befinden sich Essigsäurebakterien in der Flüssigkeit. Durch technische Belüftung wird ihnen dort Sauerstoff verfügbar gemacht. Das Verfahren ist in der industriellen Essigherstellung verbreitet.",
+      "sections": [
+        {"title": "Weshalb die Acetifizierung rascher ablaufen kann", "text": "Der Sauerstoff wird in der Flüssigkeit verteilt. Dadurch kann ein grösserer Teil der Kultur gleichzeitig Ethanol oxidieren als bei einem Verfahren, das auf die ruhende Oberfläche angewiesen ist. Der Unterschied betrifft zunächst die Bildung der Essigsäure."},
+        {"title": "Die spätere Reifung", "text": "Nach der Acetifizierung kann ein Essig weiter reifen und je nach vorgesehenem Stil auch in Holz gelagert werden. Für einen Vergleich sind deshalb sowohl Angaben zur Acetifizierung als auch zur Reifung hilfreich."}
+      ],
+      "sources": [
+        {"title": "Gullo, Verzelloni & Canonico (2014) · Aerobe Submersfermentation", "url": "https://doi.org/10.1016/j.procbio.2014.07.003", "type": "Fachübersicht"},
+        {"title": "Mas et al. (2014) · Essigsäurebakterien und Weinessig", "url": "https://doi.org/10.1155/2014/394671", "type": "Fachübersicht"}
+      ],
+      "updated": "2026-12-12",
+      "related": ["oberflaechenverfahren", "sauerstoffbedarf", "holzfassreifung"],
+      "products": []
+    },
+    {
+      "slug": "fruchtessig",
+      "title": "Fruchtessig",
+      "intro": "Fruchtessig ist ein kulinarischer Sammelbegriff. Das Schweizer Lebensmittelrecht definiert unter der Bezeichnung Obstessig einen Gärungsessig, der ausschliesslich aus Obstwein oder vergorenem Obstsaftkonzentrat entsteht.",
+      "sections": [
+        {"title": "Frucht als Rohstoff", "text": "Beim Vergären von Obstsaft entsteht zunächst ein alkoholischer Ansatz, der anschliessend acetifiziert wird. In einer Studie zu Orangen-, Mango-, Kirsch- und Bananenessig veränderte die Acetifizierung das flüchtige Aromaprofil. Gleichzeitig fanden die Forschenden in den untersuchten Essigen noch Verbindungen, die zu den Früchten passten."},
+        {"title": "Frucht als Zutat", "text": "Auch ein fertiger Gärungsessig kann mit Fruchtbestandteilen verfeinert werden. Wer einen bestimmten Rohstoff als Gärungsbasis sucht, prüft die Sachbezeichnung und die Zutatenliste. In der Küche sind zwei Probierfragen hilfreich. Welche Säure bringt die Flasche mit, und wie deutlich bleibt die Frucht im Gericht wahrnehmbar?"}
+      ],
+      "sources": [
+        {"title": "Fedlex · VLpH, Art. 104–106", "url": "https://www.fedlex.admin.ch/eli/cc/2017/181/de", "type": "Schweizer Verordnung"},
+        {"title": "Coelho et al. (2017) · Aromastoffe in vier Fruchtessigen", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5643795/", "type": "Originalstudie"}
+      ],
+      "updated": "2026-12-12",
+      "related": ["apfelessig", "birnenessig", "alkoholische-gaerung"],
+      "products": ["apfelessig", "birnenessig"]
+    },
+    {
+      "slug": "apfelessig",
+      "title": "Apfelessig",
+      "intro": "Apfelessig entsteht aus vergorenem Apfelsaft, dessen Alkohol durch Essigsäurebakterien oxidiert wird. Apfelsorten und Verarbeitung können den Charakter des fertigen Essigs prägen.",
+      "sections": [
+        {"title": "Welche Rolle die Äpfel spielen", "text": "Agroscope erfasst bei Schweizer Mostäpfeln unter anderem Eigenschaften wie Zucker und Säure. Im fertigen Essig kommt die durch die Acetifizierung entstandene Essigsäure hinzu. Aussagen über eine Sorte oder den Saft lassen sich deshalb nur mit zusätzlichen Produktdaten auf die Essigflasche übertragen."},
+        {"title": "Wie er in der Küche wirkt", "text": "Als redaktioneller Vorschlag eignet sich Apfelessig für eine Sauce zu Blattsalat, Randen oder Linsen. Rühre zuerst eine kleine Probe an und ergänze Öl, Salz und allfällige Süsse nach dem Probieren. Bei einem daneben verkosteten Apfelbalsamico zeigt sich, wie anders dieselbe Fruchtrichtung in einem süss-sauren Produkt wirken kann."}
+      ],
+      "sources": [
+        {"title": "Agroscope · Aktualisierte Sortenblätter für Schweizer Mostapfelsorten", "url": "https://www.agroscope.admin.ch/de/aktualisierte-sortenblaetter-fuer-schweizer-mostapfelsorten", "type": "Forschungsinstitution"},
+        {"title": "FDA · CPG 525.825, Definition von Cider Vinegar", "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/cpg-sec-525825-vinegar-definitions-adulteration-vinegar-eels", "type": "US-Behördenleitlinie"}
+      ],
+      "updated": "2026-12-12",
+      "related": ["fruchtessig", "birnenessig", "saeure-und-ph", "balsamico"],
+      "products": ["apfelessig", "apfelbalsamico"]
+    },
+    {
+      "slug": "birnenessig",
+      "title": "Birnenessig",
+      "intro": "Bei Birnenessig liefert die Birne die Grundlage für die alkoholische Gärung. Anschliessend bilden Essigsäurebakterien die Säure. Wie deutlich der Birnencharakter bleibt, hängt von der konkreten Herstellung ab.",
+      "sections": [
+        {"title": "Rohstoff und Verfahren", "text": "Eine Untersuchung an Birnenessig fand je nach Herstellung Unterschiede bei organischen und flüchtigen Verbindungen. Die Daten gehören zu den untersuchten Proben. Für Aussagen über ein bestimmtes Produkt sind seine Zutatenliste und eine eigene Degustation die passenden Bezugspunkte."},
+        {"title": "Ein Vergleich am Tisch", "text": "Als redaktioneller Vorschlag lässt sich Birnenessig neben Apfelessig an zwei Löffeln desselben Kartoffel- oder Linsensalats probieren. Gib gleich viel Essig zu beiden Portionen. Achte darauf, ob sich zuerst die Säure oder ein Fruchteindruck bemerkbar macht und was nach dem Schlucken bleibt."}
+      ],
+      "sources": [
+        {"title": "Jo et al. (2014) · Eigenschaften von Birnenessigen", "url": "https://koreascience.kr/article/JAKO201428342096787.pdf", "type": "Originalstudie"},
+        {"title": "Fedlex · VLpH, Art. 104–106", "url": "https://www.fedlex.admin.ch/eli/cc/2017/181/de", "type": "Schweizer Verordnung"}
+      ],
+      "updated": "2026-12-12",
+      "related": ["fruchtessig", "apfelessig", "sensorische-beurteilung"],
+      "products": ["birnenessig", "birnen-balsamico"]
+    },
+    {
+      "slug": "weinessig",
+      "title": "Weinessig",
+      "intro": "Weinessig ist Gärungsessig, der ausschliesslich aus Wein hergestellt wird. Der Ausgangswein gibt der Essigherstellung bereits Alkohol und Bestandteile seines Aromaprofils mit.",
+      "sections": [
+        {"title": "Vom Wein zur fertigen Flasche", "text": "Rot- und Weissweinessige können sich durch den Ausgangswein, das Acetifizierungsverfahren und die spätere Reifung unterscheiden. Der Anteil flüchtiger Verbindungen verändert sich während der Verarbeitung. Holzfassreifung eröffnet eine weitere Quelle für aromatische Unterschiede."},
+        {"title": "Definitionen im Kontext lesen", "text": "Die schweizerische VLpH und der Kodex der Internationalen Organisation für Rebe und Wein beschreiben Weinessig in ihrem jeweiligen Geltungsrahmen. Technische Grenzwerte aus einer OIV-Definition sollten deshalb mit den für den jeweiligen Markt geltenden Vorschriften abgeglichen werden."}
+      ],
+      "sources": [
+        {"title": "Fedlex · VLpH, Art. 104–106", "url": "https://www.fedlex.admin.ch/eli/cc/2017/181/de", "type": "Schweizer Verordnung"},
+        {"title": "OIV · International Code of Oenological Practices, Wine Vinegar", "url": "https://www.oiv.int/standards/international-code-of-oenological-practices/part-i-definitions/products-derived-from-grapes%2C-grape-must-or-wine/wine-vinegar", "type": "Internationale Fachnorm"},
+        {"title": "Mas et al. (2014) · Essigsäurebakterien und Weinessig", "url": "https://doi.org/10.1155/2014/394671", "type": "Fachübersicht"}
+      ],
+      "updated": "2026-12-12",
+      "related": ["oberflaechenverfahren", "sherryessig", "holzfassreifung"],
+      "products": []
+    },
+    {
+      "slug": "reisessig",
+      "title": "Reisessig",
+      "intro": "Reisessig entsteht auf der Grundlage von Reis. Dessen Stärke wird für die alkoholische Gärung zunächst in vergärbare Zucker überführt. Ein Beispiel aus Japan ist der Einsatz von Reis-Kōji für diesen Schritt.",
+      "sections": [
+        {"title": "Helle und dunkle Stile", "text": "Die japanische Norm JAS 0801 unterscheidet Reisessig und schwarzen Reisessig mit eigenen Rohstoffanforderungen. Bei Kurozu kann sich die braune bis schwarzbraune Farbe durch Fermentation und Reifung entwickeln. Hinter dunklen Essigen anderer Regionen stehen teils andere Getreide und Verfahren."},
+        {"title": "Reisessig beim Würzen", "text": "In der japanischen Küche dient Reisessig unter anderem zum Würzen von Reis und Gemüse. Eine fertige Sushi-Würzung kann bereits Zucker oder Salz enthalten. Wer die Säure in einer Sauce selbst einstellen möchte, findet die Zusammensetzung auf der Zutatenliste."}
+      ],
+      "sources": [
+        {"title": "MAFF · JAS 0801:2024, Brewed Vinegar", "url": "https://www.maff.go.jp/j/jas/jas_standard/attach/pdf/index-354.pdf", "type": "Japanische Agrarnorm"},
+        {"title": "MAFF · An Introduction to Japanese Fermented Foods, Kapitel 3", "url": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/files/user/pdf/an_Introduction_to_Japanese_fermented_foods.pdf#page=18", "type": "Behördenpublikation"}
+      ],
+      "updated": "2026-12-12",
+      "related": ["alkoholische-gaerung", "oberflaechenverfahren", "fruchtessig"],
+      "products": []
+    },
+    {
+      "slug": "sherryessig",
+      "title": "Sherryessig",
+      "intro": "Vinagre de Jerez ist eine geschützte Ursprungsbezeichnung aus dem Weingebiet um Jerez in Andalusien. Die Spezifikation verbindet zugelassene Ausgangsweine mit regionaler Herstellung und festgelegten Reifeanforderungen.",
+      "sections": [
+        {"title": "Solera und Jahrgangsausbau", "text": "Die Spezifikation erlaubt die Reifung im System Criaderas y Solera sowie den Jahrgangsausbau Añadas. In der Solera wird ein Teil aus der älteren Stufe entnommen. Jüngere Stufen füllen die entnommene Menge schrittweise auf. Das vorgeschriebene Mindestdurchschnittsalter beträgt sechs Monate, für Reserva zwei Jahre und für Gran Reserva zehn Jahre."},
+        {"title": "In der Küche", "text": "Als redaktioneller Vorschlag gibt Sherryessig einem Linsensalat oder einer Sauce zu grilliertem Gemüse eine Wein- und Reifekomponente. Bei einer Degustation im direkten Vergleich mit einem jungen Weinessig sind Ausgangswein und Alter als zwei verschiedene Einflussgrössen zu beachten."}
+      ],
+      "sources": [
+        {"title": "EUR-Lex · Produktspezifikation Vinagre de Jerez", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A52020XC0720%2801%29", "type": "EU-Produktspezifikation"},
+        {"title": "Morales et al. (2002) · Aromaentwicklung in Sherryessig", "url": "https://doi.org/10.1021/jf011313w", "type": "Originalstudie"}
+      ],
+      "updated": "2026-12-12",
+      "related": ["weinessig", "holzfassreifung", "traditioneller-aceto-balsamico"],
+      "products": []
+    },
+    {
+      "slug": "balsamico",
+      "title": "Balsamico",
+      "intro": "Balsamico begegnet einem im Handel bei Wein- und Fruchtspezialitäten mit süss-saurem Profil. Die genaue Sachbezeichnung und die Zutatenliste verraten, aus welchem Rohstoff die Flasche stammt und welche Herstellungsregeln gelten.",
+      "sections": [
+        {"title": "Die Herkunftsbezeichnungen aus Modena", "text": "Für Aceto Balsamico di Modena IGP legt die EU-Spezifikation eine Grundlage aus Traubenmost und Weinessig fest. Aceto Balsamico Tradizionale di Modena DOP hat eine eigene Spezifikation mit gekochtem Traubenmost und einer mindestens zwölfjährigen Reifung. IGP bezeichnet eine geschützte geografische Angabe, DOP eine geschützte Ursprungsbezeichnung."},
+        {"title": "Fruchtbalsamico aus dem Lädeli", "text": "Biottos Lädeli beschreibt seinen Apfelbalsamico als Verbindung aus Apfelessig und Apfeldicksaft. Diese Herstellerangabe erklärt die Rolle des eingekochten Fruchtsafts in dieser Flasche. Für die Zusammensetzung anderer Balsamicos ist die jeweilige Produktdeklaration massgeblich."}
+      ],
+      "sources": [
+        {"title": "EUR-Lex · Aceto Balsamico di Modena IGP, Spezifikation und Änderung von 2025", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ%3AC_202504115", "type": "EU-Produktspezifikation"},
+        {"title": "Consorzio · Produktspezifikation Aceto Balsamico Tradizionale di Modena DOP", "url": "https://www.balsamicotradizionale.it/en/the-product-specifications/", "type": "Produktspezifikation"},
+        {"title": "Biottos Lädeli · Was in unserem Balsamico steckt", "url": "https://biottoslaedeli.ch/blogs/aus-dem-laedeli/was-in-unserem-apfelbalsamico-steckt", "type": "Herstellerangabe"}
+      ],
+      "updated": "2026-12-12",
+      "related": ["traditioneller-aceto-balsamico", "fruchtessig", "holzfassreifung"],
+      "products": ["apfelbalsamico", "birnen-balsamico"]
+    },
+    {
+      "slug": "traditioneller-aceto-balsamico",
+      "title": "Traditioneller Aceto Balsamico",
+      "intro": "Aceto Balsamico Tradizionale di Modena DOP und Aceto Balsamico Tradizionale di Reggio Emilia DOP sind zwei getrennte geschützte italienische Ursprungsbezeichnungen. Beide beruhen auf gekochtem Traubenmost und einer Reifung von mindestens zwölf Jahren.",
+      "sections": [
+        {"title": "Die Rolle der Fassbatterie", "text": "In der Emilia wird der Essig traditionell in einer Folge hölzerner Gefässe unterschiedlicher Grösse ausgebaut. Diese Fassreihe heisst Batterie. Bei den beschriebenen Umfüllungen wird aus dem kleineren Fass entnommen und aus grösseren Gefässen ergänzt. Das vorgeschriebene Mindestalter gehört zum jeweils geregelten Reifungsverfahren."},
+        {"title": "Die vollständige Bezeichnung lesen", "text": "Modena und Reggio Emilia verwenden unterschiedliche Produktspezifikationen. Für Begriffe wie Extravecchio sowie für Abfüllung und Kennzeichnung sind die Vorgaben der betreffenden Ursprungsbezeichnung massgeblich. In Modena und Reggio Emilia setzt die entsprechende Altersbezeichnung eine Reifung von mindestens 25 Jahren voraus."}
+      ],
+      "sources": [
+        {"title": "Consorzio · Produktspezifikation Aceto Balsamico Tradizionale di Modena DOP", "url": "https://www.balsamicotradizionale.it/en/the-product-specifications/", "type": "Produktspezifikation"},
+        {"title": "EUR-Lex · Aceto Balsamico Tradizionale di Reggio Emilia DOP", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=oj%3AJOC_2013_172_R_0008_01", "type": "EU-Produktspezifikation"}
+      ],
+      "updated": "2026-12-12",
+      "related": ["balsamico", "holzfassreifung", "sherryessig"],
+      "products": []
+    },
+    {
+      "slug": "holzfassreifung",
+      "title": "Holzfassreifung",
+      "intro": "Bei der Reifung im Holzfass kann Essig Verbindungen aus dem Holz aufnehmen. Gleichzeitig können Prozesse wie langsame Oxidation und Verdunstung die Zusammensetzung verändern.",
+      "sections": [
+        {"title": "Was am Fass eine Rolle spielt", "text": "Untersuchungen an Weinessig zeigen, dass die Holzart das chemische und sensorische Profil beeinflussen kann. In Versuchen mit Sherryessig wurde auch die Wirkung der Vorbelegung eines Fasses untersucht. Ein neues Fass und eines, in dem bereits Wein lagerte, sind daher zwei unterschiedliche Ausgangslagen."},
+        {"title": "Aromabegriffe und Nachweis", "text": "Vanille, Röstnoten und Holz sind mögliche Begriffe in einer Degustation. Ihr Auftreten hängt vom Produkt ab. Ob ein Essig tatsächlich im Fass reifte, lässt sich durch die Angaben zur Herstellung oder durch eine einschlägige Produktspezifikation prüfen."}
+      ],
+      "sources": [
+        {"title": "Cerezo et al. (2010) · Holz, Phenole und Sensorik bei Weinessig", "url": "https://www.sciencedirect.com/science/article/pii/S0889157509002464", "type": "Originalstudie"},
+        {"title": "Comparative study on seasoned and unseasoned casks (2023)", "url": "https://doi.org/10.1002/jsfa.13009", "type": "Originalstudie"},
+        {"title": "Palacios et al. (2002) · Industrielle Reifung von Sherryessig", "url": "https://doi.org/10.1021/jf020093z", "type": "Originalstudie"}
+      ],
+      "updated": "2026-12-12",
+      "related": ["sherryessig", "traditioneller-aceto-balsamico", "sensorische-beurteilung"],
+      "products": []
+    },
+    {
+      "slug": "saeure-und-ph",
+      "title": "Säuregehalt und pH-Wert",
+      "intro": "Der pH-Wert beschreibt die Aktivität der Wasserstoffionen in einer Lösung. Der titrierbare Gesamtsäuregehalt beschreibt, wie viel Base zur Neutralisation der Säuren bis zu einem festgelegten Endpunkt benötigt wird.",
+      "sections": [
+        {"title": "Was die Zahl auf dem Etikett bedeutet", "text": "Bei Gärungsessig verlangt die Schweizer VLpH die Angabe des als Essigsäure berechneten Säuregehalts in Massenprozent oder Gramm pro Liter. Bei einer Titration können auch andere vorhandene Säuren zum Ergebnis beitragen. Berechnet als Essigsäure bezeichnet hier die Bezugsgrösse der Angabe."},
+        {"title": "Drei Fragen an dieselbe Flasche", "text": "Zwei Essige können einen ähnlichen pH-Wert und eine unterschiedliche titrierbare Säure haben, weil Säurearten und Pufferung mitbestimmen, wie sich eine Lösung verhält. Für die Verkostung kommt eine dritte Frage hinzu. Wie sauer wirkt der Essig im Mund, zusammen mit seiner Süsse, seinem Aroma und dem Gericht?"}
+      ],
+      "sources": [
+        {"title": "IUPAC Gold Book · pH", "url": "https://goldbook.iupac.org/terms/view/P04524", "type": "Chemische Fachdefinition"},
+        {"title": "OIV-MA-VI-01 · Bestimmung der Gesamtsäure in Essig", "url": "https://www.oiv.int/de/node/3882", "type": "Analytische Referenzmethode"},
+        {"title": "Fedlex · VLpH, Art. 105–106", "url": "https://www.fedlex.admin.ch/eli/cc/2017/181/de", "type": "Schweizer Verordnung"}
+      ],
+      "updated": "2026-12-12",
+      "related": ["was-ist-essig", "sensorische-beurteilung", "lagerung-und-haltbarkeit"],
+      "products": []
+    },
+    {
+      "slug": "sensorische-beurteilung",
+      "title": "Sensorische Beurteilung",
+      "intro": "Eine sensorische Beschreibung hält fest, was Augen, Nase und Mund an einer Probe wahrnehmen. Beim Essig lohnt es sich, den ersten Geruch, die Säure im Mund, das Mundgefühl und den Nachhall einzeln zu beobachten.",
+      "sections": [
+        {"title": "Beschreibung und Gefallen", "text": "«Erinnert an frischen Apfel» beschreibt einen Eindruck. «Würde ich wieder kaufen» dokumentiert eine Vorliebe. Für vergleichbare professionelle Profile werden Merkmale, Bedingungen und Vorgehen vorab definiert. ISO 13299 gibt dafür einen methodischen Rahmen."},
+        {"title": "Ein einfaches persönliches Protokoll", "text": "Probiere kleine Mengen bei gleicher Temperatur aus ähnlichen neutralen Gläsern. Notiere zu jeder Probe zuerst deine Beobachtungen und danach dein Gefallen. Schliesse mit einer möglichen Küchenverwendung ab. Datum und allfällige Verdünnung machen die eigene Notiz später leichter einzuordnen."}
+      ],
+      "sources": [
+        {"title": "ISO 13299:2016 · Methodik für sensorische Profile", "url": "https://www.iso.org/standard/58042.html", "type": "Internationale Fachnorm"},
+        {"title": "Taste–aroma interactions in a ternary system (2006)", "url": "https://pubmed.ncbi.nlm.nih.gov/16773895/", "type": "Originalstudie"}
+      ],
+      "updated": "2026-12-12",
+      "related": ["saeure-und-ph", "holzfassreifung", "fruchtessig"],
+      "products": []
+    },
+    {
+      "slug": "lagerung-und-haltbarkeit",
+      "title": "Lagerung und Haltbarkeit",
+      "intro": "Für die Lagerung einer Flasche sind ihre Kennzeichnung und die Hinweise des Herstellers der beste Ausgangspunkt. Das Bundesamt für Lebensmittelsicherheit und Veterinärwesen zählt Essig in der Schweiz zu den Lebensmitteln, für die grundsätzlich keine Datierung erforderlich ist.",
+      "sections": [
+        {"title": "Geschmack und Aufbewahrung", "text": "Für gewöhnlichen Speiseessig eignet sich ein dunkler Schrank, sofern die Flasche keine andere Vorgabe trägt. Verschliesse sie nach dem Gebrauch und vermeide es, bereits benutzte Löffel oder Zutaten hineinzutauchen. Für zubereitete Dressings, Essiggetränke oder Produkte mit frischen Zutaten gelten die jeweiligen Lagerungshinweise."},
+        {"title": "Das konkrete Produkt im Blick", "text": "Ein freiwillig angegebenes Mindesthaltbarkeitsdatum beschreibt die erwartete Qualität bei sachgerechter Lagerung. Falls sich an einer Flasche Geruch, Aussehen oder Verschluss unerwartet verändern, kann der Hersteller anhand der Charge und seiner Produktinformationen weiterhelfen."}
+      ],
+      "sources": [
+        {"title": "BLV · Informationen auf der Lebensmitteletikette, Abschnitt Datierung", "url": "https://www.blv.admin.ch/de/lebensmitteletikette", "type": "Schweizer Behörde"},
+        {"title": "USDA FSIS und Cornell · FoodKeeper zur Aufbewahrungsqualität", "url": "https://www.foodsafety.gov/keep-food-safe/foodkeeper-app", "type": "Behörden- und Hochschulprojekt"}
+      ],
+      "updated": "2026-12-12",
+      "related": ["essigmutter", "saeure-und-ph", "was-ist-essig"],
+      "products": []
+    }
+  ],
+  "magazine": [
+    {
+      "slug": "zwei-essige-ein-teller",
+      "title": "Zwei Essige, ein Teller",
+      "intro": "Wie verändern zwei Flaschen dasselbe Gericht? Eine kleine Probe am Küchentisch schärft den Blick für Säure, Frucht und Nachhall. Du brauchst zwei Essige, einen Teller mit einer neutralen Zutat und ein paar Minuten.",
+      "sections": [
+        {"title": "Die Kostprobe vorbereiten", "text": "Schneide eine gegarte Kartoffel in drei gleich grosse Stücke. Lass das erste Stück als Vergleich pur. Gib auf die beiden anderen Stücke dieselbe kleine Menge zweier Essige. Apfelessig und Birnenessig machen einen Vergleich innerhalb der Obstessige möglich. Wenn du Apfelessig und Apfelbalsamico wählst, untersuchst du zugleich, wie die süsse Komponente das Ergebnis verändert."},
+        {"title": "Den Eindruck vor der Vorliebe festhalten", "text": "Rieche kurz an beiden Proben. Probiere danach das pure Stück und die gewürzten Stücke. Notiere, welcher Eindruck zuerst auffällt. Ist die Säure direkt spürbar, erinnert etwas an Frucht und bleibt ein Geschmack länger präsent? Halte anschliessend fest, welche Variante dir zu dieser Zutat gefällt. Das ist eine persönliche Degustation, die sich zu Hause gut wiederholen lässt."},
+        {"title": "Mit einer Zutat weiterprobieren", "text": "Wiederhole die Probe beispielsweise mit einem Tropfen Öl auf jeder Portion. Halte die Essigmenge gleich und beobachte, was sich verändert. Beim nächsten Kochen kannst du denselben Versuch mit einer anderen Zutat machen. Zwei datierte Notizen zeigen dir später, zu welchen Gerichten du gern einen bestimmten Essig verwendest."}
+      ],
+      "sources": [
+        {"title": "ISO 13299:2016 · Methodik für sensorische Profile", "url": "https://www.iso.org/standard/58042.html", "type": "Methodischer Bezug"},
+        {"title": "Taste–aroma interactions in a ternary system (2006)", "url": "https://pubmed.ncbi.nlm.nih.gov/16773895/", "type": "Originalstudie"}
+      ],
+      "updated": "2026-12-12",
+      "related": ["sensorische-beurteilung", "apfelessig", "birnenessig", "saeure-und-ph"],
+      "products": ["apfelessig", "birnenessig", "apfelbalsamico"]
+    },
+    {
+      "slug": "fasszeit-jerez-und-modena",
+      "title": "Wie Fasszeit in Jerez und Modena gezählt wird",
+      "intro": "In Andalusien und der Emilia prägen hölzerne Fassreihen regionale Essigtraditionen. Die Ähnlichkeit im Keller ist der Ausgangspunkt für einen Vergleich von Rohstoff, Umfüllung und regulierten Altersangaben.",
+      "sections": [
+        {"title": "Andalusien und seine Solera", "text": "Beim Vinagre de Jerez stehen Weine der zugelassenen Herkünfte am Anfang. Bei der klassischen Solera wird aus der ältesten Stufe ein Teil entnommen. Die darauffolgenden jüngeren Stufen gleichen diese Menge schrittweise aus. Für die geschützte Ursprungsbezeichnung zählt das vorgeschriebene durchschnittliche Mindestalter. Auch ein Ausbau nach Jahrgang ist in der Spezifikation vorgesehen."},
+        {"title": "Die Fassbatterie der Acetaia", "text": "Beim Aceto Balsamico Tradizionale di Modena nimmt die Herstellung ihren Ausgang bei gekochtem Traubenmost. Die Reifung erfolgt in einer Batterie aus Holzgefässen unterschiedlicher Grösse. Die Spezifikation schreibt mindestens zwölf Jahre Reifung vor. Für Reggio Emilia existiert eine eigene Ursprungsbezeichnung mit einem eigenen Regelwerk."},
+        {"title": "Was auf der Flasche weiterhilft", "text": "Für einen Kaufvergleich ist die vollständige Herkunftsbezeichnung am hilfreichsten. Sie führt zur passenden Definition von Rohstoff und Ausbau. Für einen Vergleich am Tisch lohnt es sich zusätzlich, die eigene Wahrnehmung von Säure, Süsse und Reifearoma zu notieren. Diese drei Beobachtungen sagen, welcher Essig zum eigenen Gericht passt."}
+      ],
+      "sources": [
+        {"title": "EUR-Lex · Produktspezifikation Vinagre de Jerez", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A52020XC0720%2801%29", "type": "EU-Produktspezifikation"},
+        {"title": "Consorzio · Produktspezifikation Aceto Balsamico Tradizionale di Modena DOP", "url": "https://www.balsamicotradizionale.it/en/the-product-specifications/", "type": "Produktspezifikation"},
+        {"title": "EUR-Lex · Aceto Balsamico Tradizionale di Reggio Emilia DOP", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=oj%3AJOC_2013_172_R_0008_01", "type": "EU-Produktspezifikation"}
+      ],
+      "updated": "2026-12-12",
+      "related": ["sherryessig", "traditioneller-aceto-balsamico", "holzfassreifung"],
+      "products": []
+    }
+  ]
+}

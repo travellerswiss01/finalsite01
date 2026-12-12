@@ -1,0 +1,247 @@
+{
+  "regions": [
+    {
+      "slug": "schweiz",
+      "name": "Schweiz",
+      "iso": "CH",
+      "lat": 47.47163,
+      "lon": 8.92473,
+      "intro": "Von Maischhausen im Thurgau aus beginnt die Reise mit Äpfeln und Birnen. Die Ostschweizer Mostkultur liefert den regionalen Kontext für Essig aus Kernobst.",
+      "types": ["Fruchtessig", "Balsamessig"],
+      "sections": [
+        {"title":"Thurgau und Mostkultur","text":"Der Thurgau liegt zwischen Bodensee und Zürcher Oberland. Das Bundesinventar der lebendigen Traditionen beschreibt Obstbau und Mostverarbeitung als prägend für die Region. In der Geschichte des Thurgauer Obstbaus spielte die Birne zeitweise sogar eine grössere Rolle als der Apfel."},
+        {"title":"Vom Obst zum Essig","text":"Apfel- und Birnenessig gehen von vergorenem Fruchtsaft aus. Mit dem Übergang von Fruchtwein zu Essig verändert sich das Aroma. Wie viel Fruchtcharakter im fertigen Essig bleibt, hängt unter anderem von der Frucht und der Verarbeitung ab."},
+        {"title":"Reifung und Verwendung","text":"Bei Fruchtessigen hängen Ausbau und Reifedauer vom einzelnen Produkt ab. Für die Küche passt Apfelessig etwa zu Kraut, Kartoffeln und Vinaigrettes. Birnenessig und fruchtbetonte Balsamessige lassen sich zu Nüsslisalat, gerösteten Nüssen oder Käse probieren."}
+      ],
+      "manufacturers": ["biottos-laedeli"],
+      "sources": [
+        {"title":"Lebendige Traditionen der Schweiz – Obstbau und -verarbeitung","url":"https://www.lebendige-traditionen.ch/de/obstbau-und-verarbeitung","type":"Bundesinventar"},
+        {"title":"Gemeinde Aadorf – Guntershausen-Maischhausen","url":"https://www.aadorf.ch/portraet/geschichte/guntershausen-maischhausen.html/73?domainID=1&language=de&treeID=810","type":"Gemeinde"},
+        {"title":"swisstopo – Amtliches Gebäudeadressverzeichnis, Hauptstrasse 90","url":"https://api3.geo.admin.ch/rest/services/ech/MapServer/ch.swisstopo.amtliches-gebaeudeadressverzeichnis/100357396","type":"Behördenregister"},
+        {"title":"Biottos Lädeli – Über uns","url":"https://biottoslaedeli.ch/ueber-uns","type":"Herstellerangabe"}
+      ],
+      "image": {"src":"/assets/biottos-josef-apfel-720.webp","alt":"Josef Ignaz Zehnder hält einen Apfel und eine Flasche Apfelbalsamico.","credit":"Biottos Lädeli","source":"https://biottoslaedeli.ch/ueber-uns"},
+      "updated": "2026-12-12"
+    },
+    {
+      "slug": "italien",
+      "name": "Italien",
+      "iso": "IT",
+      "lat": 44.6471,
+      "lon": 10.9252,
+      "intro": "In der Emilia-Romagna reift traditioneller Balsamico in Fassreihen. Schon ein Blick auf die vollständige Herkunftsbezeichnung verrät, welche Produktspezifikation gilt.",
+      "types": ["Balsamessig", "Weinessig"],
+      "sections": [
+        {"title":"Modena und Reggio Emilia","text":"Die beiden Provinzen der Emilia-Romagna stehen für verwandte handwerkliche Traditionen und eigenständige geschützte Herkunftsbezeichnungen. In Modena gehörten die Essigfassreihen traditionell zum Haus und wurden oft unter dem Dach aufgestellt."},
+        {"title":"Traubenmost und Fassreihe","text":"Für Aceto Balsamico Tradizionale di Modena DOP wird Most aus zugelassenen Trauben eingekocht, vergoren und lange in Holzgefässen ausgebaut. Die traditionelle Batterie besteht aus Fässern unterschiedlicher Grösse. Die DOP verlangt mindestens zwölf Jahre. Die Bezeichnung «extravecchio» setzt bei der Modena-DOP mindestens 25 Jahre voraus."},
+        {"title":"Herkunftsbezeichnung und Küche","text":"Aceto Balsamico di Modena IGP folgt einer eigenen Spezifikation, die unter anderem Weinessig und Traubenmost vorsieht. Tradizionale lohnt sich tropfenweise auf einem Stück Parmigiano Reggiano oder einer reifen Erdbeere. Ein Weinessig passt für eine Vinaigrette, wenn eine klare Säure gefragt ist."}
+      ],
+      "manufacturers": ["giuseppe-giusti","acetaia-san-giacomo"],
+      "sources": [
+        {"title":"Consorzio Aceto Balsamico Tradizionale di Modena – DOP-Produktspezifikation","url":"https://www.balsamicotradizionale.it/en/the-product-specifications/","type":"Produktspezifikation"},
+        {"title":"EUR-Lex – Aceto Balsamico di Modena IGP, konsolidiertes Einzeldokument 2025","url":"https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ%3AC_202504115","type":"Amtliche Veröffentlichung"},
+        {"title":"Emilia-Romagna Turismo – Traditioneller Balsamico aus Modena und Reggio Emilia","url":"https://emiliaromagnaturismo.it/en/food-valley/pdo-pgi-products/pdo-aceto-balsamico-tradizionale-modena","type":"Regionalinformation"}
+      ],
+      "image": {"src":"/assets/academy-region-italien.jpg","alt":"Historisches Eichenfass im Essigmuseum der Acetaia Malpighi in Modena.","credit":"Giottotaste / Wikimedia Commons","source":"https://commons.wikimedia.org/wiki/File:Malpighi_Vinegar_Museum.jpg","license":"CC0 1.0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/"},
+      "updated": "2026-12-12"
+    },
+    {
+      "slug": "oesterreich",
+      "name": "Österreich",
+      "iso": "AT",
+      "lat": 47.0047,
+      "lon": 15.9281,
+      "intro": "Rund um Riegersburg verbindet die südöstliche Steiermark Obstbau und Essighandwerk. Am Apfel-Balsamessig lässt sich nachvollziehen, wie stark der Rohstoff eine lokale Spezialität prägt.",
+      "types": ["Fruchtessig", "Balsamessig"],
+      "sections": [
+        {"title":"Obstgärten der Steiermark","text":"Riegersburg liegt im steirischen Vulkanland. Die Familie Gölles bewirtschaftet dort seit mehreren Generationen Obstgärten. Ihre Betriebsgeschichte datiert den ersten eigenen Apfel-Balsamessig auf 1984."},
+        {"title":"Rohstoff und Ausbau","text":"Apfel ist das prägende Beispiel. Das Sortiment der Manufaktur zeigt, dass sich auch andere Früchte als Rohstoff einsetzen lassen. Gölles beschreibt den Ausbau seiner Balsamessige in Holzfässern und nennt je nach Produkt unterschiedliche Reifezeiten."},
+        {"title":"Ein Vergleich für die Küche","text":"Ein Apfelessig bringt klare Säure in Kartoffelsalat und Linsen. Bei einem Apfel-Balsamessig lohnt sich ein Probiertropfen auf gebratenem Gemüse oder reifem Käse. Beide auf derselben Zutat zu probieren macht den Unterschied im Mundgefühl greifbar."}
+      ],
+      "manufacturers": ["goelles"],
+      "sources": [
+        {"title":"Steiermark Tourismus – Essigmanufaktur in Riegersburg","url":"https://www.steiermark.com/de/Thermen-Vulkanland/Urlaub-planen/Ausflugsziele/Goelles-Manufaktur-fuer-edlen-Brand-feinen-Essig_isd_2043470","type":"Regionalinformation"},
+        {"title":"Gölles – Essigkeller und Herstellung","url":"https://www.goelles.at/manufaktur/feine-essige/","type":"Herstellerangabe"},
+        {"title":"Gölles – Biografie und Manufakturgeschichte","url":"https://www.goelles.at/alois-goelles/","type":"Herstellerangabe"}
+      ],
+      "image": {"src":"/assets/academy-region-oesterreich.jpg","alt":"Weinberge an der Riegersburg mit der steirischen Hügellandschaft im Hintergrund.","credit":"Andi oisn / Wikimedia Commons","source":"https://commons.wikimedia.org/wiki/File:Weinberge_Riegersburg.jpg","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/"},
+      "updated": "2026-12-12"
+    },
+    {
+      "slug": "frankreich",
+      "name": "Frankreich",
+      "iso": "FR",
+      "lat": 47.9029,
+      "lon": 1.9093,
+      "intro": "Orléans an der Loire steht für einen historischen Weinessigstil. Das Fass gehört hier bereits zur Essigbildung und kann auch für die weitere Reifung eine Rolle spielen.",
+      "types": ["Weinessig"],
+      "sections": [
+        {"title":"Handel an der Loire","text":"Stadtgeschichte und Essighandwerk sind in Orléans eng verbunden. Die städtischen Museen dokumentieren die Bedeutung der einst zahlreichen Essigbetriebe. Die Vinaigrerie Martin-Pouret führt ihre Geschichte auf 1797 zurück."},
+        {"title":"Die Orléans-Methode","text":"Dieser Weinessigstil ist mit einer langsamen Oberflächenessigbildung in Fässern verbunden. Die Ausgangsweine können rot oder weiss sein. Holz und Wein wirken je nach Produkt unterschiedlich auf das Profil."},
+        {"title":"Reifen lassen und abschmecken","text":"Martin-Pouret dokumentiert Fassreifung für Teile seines Sortiments. Für einen Küchenvergleich eignen sich ein Weissweinessig zu Estragon und Senf sowie ein Rotweinessig zu Linsen oder in einem reduzierten Bratensatz."}
+      ],
+      "manufacturers": ["martin-pouret"],
+      "sources": [
+        {"title":"Museen der Stadt Orléans – Orléans et la Loire, Kapitel Le vinaigre","url":"https://www.orleans.fr/fileadmin/orleans/MEDIA/document/culture/musees/offre_pedagogique/2022/cabu/dossier/Dossier-PEDA_Orleans_et_la_Loire.pdf#page=10","type":"Museum"},
+        {"title":"Martin-Pouret – Geschichte der Vinaigrerie","url":"https://martin-pouret.com/notre-maison/","type":"Herstellerangabe"},
+        {"title":"Martin-Pouret – Besuch und Herstellung","url":"https://martin-pouret.com/visiter-notre-vinaigrerie/","type":"Herstellerangabe"}
+      ],
+      "image": {"src":"/assets/academy-region-frankreich.jpg","alt":"Die steinerne Brücke Pont George V über der Loire in Orléans.","credit":"Remi Jouan / Wikimedia Commons","source":"https://commons.wikimedia.org/wiki/File:Orleans_-_Pont_George_V.JPG","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/"},
+      "updated": "2026-12-12"
+    },
+    {
+      "slug": "spanien",
+      "name": "Spanien",
+      "iso": "ES",
+      "lat": 36.685,
+      "lon": -6.126,
+      "intro": "Im Marco de Jerez in Andalusien entsteht aus regionalem Wein der geschützte Vinagre de Jerez. Die Reifung im Holz ist ein gemeinsamer Nenner seiner unterschiedlichen Stile.",
+      "types": ["Weinessig", "Sherryessig"],
+      "sections": [
+        {"title":"Ein Essig aus der Sherryregion","text":"Das traditionelle Gebiet liegt um Jerez de la Frontera in der Provinz Cádiz. Der Consejo Regulador datiert die Anerkennung als Herkunftsbezeichnung auf 1994. Ausgangspunkt des Essigs sind Weine aus dem zugelassenen Gebiet."},
+        {"title":"Holzreifung und Solera","text":"Das Pflichtenheft sieht statische Reifung oder die dynamische «Criaderas y Solera» vor. Im dynamischen System wird ein Teil des Bestands entnommen und aus einer jüngeren Stufe ergänzt. Die Mindestdurchschnittsreife beträgt sechs Monate, bei Reserva zwei und bei Gran Reserva zehn Jahre."},
+        {"title":"Säure in der andalusischen Küche","text":"Sherryessig passt zu Gazpacho, Salmorejo, Linsen oder gerösteten Peperoni. Die Produktspezifikation beschreibt ein ausgeprägt wein- und holzbetontes Profil. Bei konzentriert wirkenden Essigen lohnt es sich, beim Abschmecken mit wenig zu beginnen."}
+      ],
+      "manufacturers": ["paez-morilla"],
+      "sources": [
+        {"title":"Consejo Regulador – Pflichtenheft Vinagre de Jerez","url":"https://www.sherry.wine/documents/538/Pliego_Vinagre_Jerez.pdf","type":"Produktspezifikation"},
+        {"title":"Consejo Regulador – Region und Herkunftsbezeichnungen","url":"https://www.sherry.wine/es/marco-de-jerez/el-consejo-regulador","type":"Kontrollrat"},
+        {"title":"Bodegas de Jerez – Páez Morilla und Río G","url":"https://bodegasdejerez.com/en/bodegas/bodegas-paez-morilla/vinagre-de-jerez-rio-g","type":"Regionalinformation"}
+      ],
+      "image": {"src":"/assets/academy-region-spanien.jpg","alt":"Übereinander gelagerte Sherryfässer in einer Bodega in Jerez de la Frontera.","credit":"Falkue / Wikimedia Commons","source":"https://commons.wikimedia.org/wiki/File:Sherry_cellar,_Solera_system_2,_2003.jpg","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/"},
+      "updated": "2026-12-12"
+    },
+    {
+      "slug": "japan",
+      "name": "Japan",
+      "iso": "JP",
+      "lat": 31.679,
+      "lon": 130.82,
+      "intro": "In Kagoshima reift ein bernsteinfarbener Reisessig in Keramikkrügen unter freiem Himmel. Fukuyama und Hayato in Kirishima bilden das Herkunftsgebiet des geschützten Topfessigs.",
+      "types": ["Reisessig", "Schwarzessig"],
+      "sections": [
+        {"title":"Kurozu in Kagoshima","text":"Kagoshima liegt im Süden der Insel Kyūshū. Die japanische Landwirtschaftsbehörde dokumentiert die Herstellung von Topfessig in der Region seit dem frühen 19. Jahrhundert. Lokale Keramik und das milde Klima begünstigten den Ausbau dieses Handwerks."},
+        {"title":"Reis, Keramik und Zeit","text":"Reis bildet die Grundlage für «Kagoshima no Tsubozukuri Kurozu». Die Behördenspezifikation ordnet den Essig einem Verfahren zu, bei dem Gärung und anschliessende Reifung jeweils über Monate in im Freien aufgestellten Keramikkrügen verlaufen. Mit der Reifung nimmt der Essig seinen bernsteinfarbenen Ton an."},
+        {"title":"Am Tisch","text":"Für einen ersten Vergleich lässt sich Kurozu in einer Sauce zu gedämpftem Gemüse oder zu gebratenem Fisch einsetzen. Ohne weitere Zutaten im Probierlöffel fallen die Unterschiede zwischen einem hellen Reisessig und dem aromatischeren Kurozu leichter auf."}
+      ],
+      "manufacturers": ["sakamoto-jozo"],
+      "sources": [
+        {"title":"MAFF – Geografische Angabe Kagoshima no Tsubozukuri Kurozu","url":"https://www.maff.go.jp/e/policies/intel/gi_act/register/s7.html","type":"Behördenregister"},
+        {"title":"Japan Geographical Indication Center – Kirishima und die Keramikkrüge","url":"https://pd.jgic.jp/en/register/entry/7.html","type":"Geografische Angabe"},
+        {"title":"Sakamoto Jōzō – Herstellung im Krug","url":"https://www.kurozu.co.jp/pages/craftsmanship","type":"Herstellerangabe"}
+      ],
+      "image": {"src":"/assets/academy-region-japan.jpg","alt":"Reihen dunkler Keramikkrüge zur Essigherstellung in Fukuyama, Kagoshima.","credit":"Ray_go / Wikimedia Commons","source":"https://commons.wikimedia.org/wiki/File:Vinegar_Pots_in_Fukuyama.jpg","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/"},
+      "updated": "2026-12-12"
+    },
+    {
+      "slug": "china",
+      "name": "China",
+      "iso": "CN",
+      "lat": 32.188,
+      "lon": 119.425,
+      "intro": "Zhenjiang in Jiangsu ist für einen dunklen, aromatischen Klebreisessig bekannt. Der Ort steht für einen von mehreren chinesischen Schwarzessigstilen.",
+      "types": ["Reisessig", "Schwarzessig"],
+      "sections": [
+        {"title":"Eine Essigstadt am Yangtse","text":"Zhenjiang liegt am Unterlauf des Yangtse in der Provinz Jiangsu. Das digitale Museum des chinesischen Handelsministeriums dokumentiert die Geschichte von Hengshun bis zu einer 1840 gegründeten Werkstatt. «Zhenjiang Xiang Cu» ist auch als geografische Angabe im Vereinigten Königreich registriert."},
+        {"title":"Klebreis und Feststoffgärung","text":"Die Spezifikation nennt Klebreis als Hauptrohstoff. Charakteristisch ist die Essigbildung in einer festen Getreidemasse. Dunkle Farbe und Aroma stehen mit Herstellung und anschliessendem Ausbau in Verbindung. Gereifter Zhenjiang-Essig wird als eigene Ausprägung geführt."},
+        {"title":"Dips und Nudeln","text":"Eine vertraute Anwendung ist ein Dip für gefüllte Teigtaschen. Ein kleiner Schuss kann auch Brühe, Nudeln oder einen Gurkensalat abrunden. Für eine Degustation lohnt sich der direkte Vergleich mit einem hellen Reisessig."}
+      ],
+      "manufacturers": ["hengshun"],
+      "sources": [
+        {"title":"UK Geographical Indication Register – Produktspezifikation Zhenjiang Xiang Cu","url":"https://assets.publishing.service.gov.uk/media/66585c5216cf36f4d63ebc12/Zhenjiang_Xiang_Cu.pdf","type":"Produktspezifikation"},
+        {"title":"China National Intellectual Property Administration – Zhenjiang Vinegar","url":"https://english.cnipa.gov.cn/attach/0/8d58d6b60eae471bbf85880b662843e3.pdf","type":"Behördeninformation"},
+        {"title":"Handelsministerium Chinas – Hengshun im digitalen Museum","url":"https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/63ca59f94a0e44629c30f3234f2019df","type":"Behördenmuseum"}
+      ],
+      "image": {"src":"/assets/academy-region-china.jpg","alt":"Autofähre zwischen Zhenjiang und Yangzhou auf dem Yangtse.","credit":"HCCB3947 / Wikimedia Commons","source":"https://commons.wikimedia.org/wiki/File:%E8%A1%8C%E9%A9%B6%E5%9C%A8%E9%95%BF%E6%B1%9F%E4%B8%8A%E7%9A%84%E9%95%87%E6%89%AC%E6%B1%BD%E6%B8%A1%E6%B8%A1%E8%88%B9.jpg","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
+      "updated": "2026-12-12"
+    },
+    {
+      "slug": "suedkorea",
+      "name": "Südkorea",
+      "iso": "KR",
+      "lat": 37.61,
+      "lon": 126.44,
+      "intro": "Koreanischer Sikcho umfasst eine grosse Vielfalt. Historische Schriften führen Essige aus Reis, Gerste und weiteren Getreiden auf. Heutige Betriebe interpretieren diese Traditionen unterschiedlich.",
+      "types": ["Reisessig", "Getreideessig", "Schwarzessig"],
+      "sections": [
+        {"title":"Ganghwa und Yeongcheon","text":"Ganghwa gehört zur Grossstadt Incheon an der Westküste. Dort ist der Hersteller Hanega ansässig. Ein anderes Beispiel liegt weiter südöstlich in Yeongcheon, wo das Landwirtschaftsministerium Gyeong-man Lim für sein Gerstenessighandwerk ausgezeichnet hat."},
+        {"title":"Getreide in historischen Schriften","text":"Eine Studie untersuchte historische Quellen der Joseon-Zeit und rekonstruierte sieben daraus bekannte Getreideessige. Zu den beschriebenen Ausgangsstoffen gehörten Reis, Klebreis, Gerste und weitere Getreide. Die Autoren dokumentieren unterschiedliche historische Verfahren."},
+        {"title":"Reifung und Küche","text":"Bei Hanega sind länger gereifte dunkle Getreideessige dokumentiert. Solche Angaben gelten jeweils für das einzelne Produkt. Als kulinarischen Einstieg kann man milden Reisessig zu Gurken oder in einer Sauce mit Sojasauce und Chili probieren und danach einen gereiften Getreideessig damit vergleichen."}
+      ],
+      "manufacturers": ["hanega"],
+      "sources": [
+        {"title":"National Folk Museum of Korea – Sikcho","url":"https://folkency.nfm.go.kr/en/topic/detail/7823","type":"Museum"},
+        {"title":"Korean Journal of Food Preservation – Rekonstruktion historischer Getreideessige (2020)","url":"https://doi.org/10.11002/kjfp.2020.27.7.859","type":"Originalpublikation"},
+        {"title":"Koreanisches Landwirtschaftsministerium – Korea Grand Masters","url":"https://www.mafra.go.kr/bbs/english/25/323333/artclView.do","type":"Behördeninformation"},
+        {"title":"Landkreis Ganghwa – Betriebsverzeichnis Hanega","url":"https://www.ganghwa.go.kr/open_content/main/part/local/service_industry.jsp?act=detail&loc_seq=1350","type":"Regionalregister"}
+      ],
+      "image": {"src":"/assets/academy-region-suedkorea.jpg","alt":"Reisfelder auf der Insel Ganghwa im Westen Südkoreas.","credit":"Nt / Wikimedia Commons","source":"https://commons.wikimedia.org/wiki/File:Rice_Paddy_in_Ganghwa_Island_1.jpg","license":"CC0 1.0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/"},
+      "updated": "2026-12-12"
+    }
+  ],
+  "manufacturers": [
+    {
+      "slug":"biottos-laedeli","name":"Biottos Lädeli","region":"schweiz","location":"Maischhausen, Gemeinde Aadorf, Schweiz",
+      "intro":"Die eigene Thurgauer Manufaktur ist der Ausgangspunkt der Essigakademie.",
+      "sections":[{"title":"Manufaktur","text":"Biottos Lädeli stellt seinen Öpfelbalsamico in der ehemaligen Stickerei in Maischhausen her. Der Betrieb zeigt in seinem Hoffilm den Weg vom Apfel zum Most. Der Laden an der Hauptstrasse 90 dient als Verkaufs- und Abholort."}],
+      "website":"https://biottoslaedeli.ch/ueber-uns",
+      "sources":[{"title":"Biottos Lädeli – Manufaktur und Hoffilm","url":"https://biottoslaedeli.ch/","type":"Herstellerangabe"}],"updated":"2026-12-12"
+    },
+    {
+      "slug":"giuseppe-giusti","name":"Acetaia Giusti","region":"italien","location":"Modena, Italien",
+      "intro":"Die Familie Giusti führt ihre Balsamicotradition in Modena auf 1605 zurück. Zur heutigen Acetaia gehört ein Museum.",
+      "sections":[{"title":"Geschichte und Fasskultur","text":"Giusti beschreibt den Ausbau seiner Balsamessige in historisch gewachsenen Fassbeständen und zeigt diese in seinem Museum. Die Betriebsangaben geben Einblick in die Familiengeschichte."},{"title":"Im Sortiment","text":"Der Betrieb führt unter anderem Aceto Balsamico di Modena IGP sowie Aceto Balsamico Tradizionale di Modena DOP in den Kategorien Affinato und Extravecchio. Die jeweilige Bezeichnung auf der Flasche führt zur zugehörigen Spezifikation."}],
+      "website":"https://giusti.com/",
+      "sources":[{"title":"Giusti – Our tradition","url":"https://giusti.com/pages/our-tradition","type":"Herstellerangabe"},{"title":"Giusti – Sortiment","url":"https://giusti.com/pages/products","type":"Herstellerangabe"},{"title":"Consorzio – Produktspezifikation der Modena-DOP","url":"https://www.balsamicotradizionale.it/en/the-product-specifications/","type":"Produktspezifikation"}],"updated":"2026-12-12"
+    },
+    {
+      "slug":"acetaia-san-giacomo","name":"Acetaia San Giacomo","region":"italien","location":"Novellara, Reggio Emilia, Italien",
+      "intro":"Andrea Bezzecchi führt die Acetaia in der Ebene von Reggio Emilia. Die Familie verlagerte die Herstellung von Campagnola Emilia nach Novellara.",
+      "sections":[{"title":"Reggio Emilia im Fass","text":"Die Acetaia erläutert die Herstellung ihres traditionellen Balsamico anhand von gekochtem Most, Vergärung und Ausbau in Fassreihen. Sie führt Aceto Balsamico Tradizionale di Reggio Emilia DOP und dokumentiert zusätzliche Essiglinien."},{"title":"Ein zweites Zentrum der Tradition","text":"Reggio Emilia besitzt eine eigene DOP. Die Produkte lassen sich deshalb besonders sinnvoll nach vollständiger Bezeichnung und Herkunft vergleichen."}],
+      "website":"https://acetaiasangiacomo.com/",
+      "sources":[{"title":"Acetaia San Giacomo – Familie und Standort","url":"https://acetaiasangiacomo.com/en/blogs/dicono-di-noi-1/touring-italy-from-via-verdi-to-acetaia-san-giacomo-en","type":"Herstellerangabe"},{"title":"Acetaia San Giacomo – How Balsamic DOP is born","url":"https://acetaiasangiacomo.com/en/pages/how-balsamic-dop-is-born","type":"Herstellerangabe"}],"updated":"2026-12-12"
+    },
+    {
+      "slug":"goelles","name":"Gölles Manufaktur","region":"oesterreich","location":"Riegersburg, Steiermark, Österreich",
+      "intro":"Aus dem Obstbau der Familie Gölles entwickelte sich eine Manufaktur für Essig und Obstbrand. Gölles datiert seinen Apfel-Balsamessig auf 1984.",
+      "sections":[{"title":"Obst und Holzfass","text":"Der Hersteller dokumentiert einen Keller mit alten Eichenfässern und unterschiedliche Reifezeiten für Balsamessige. Verschiedene Früchte im Sortiment zeigen, wie breit sich Obstessig stilistisch auffächern lässt."},{"title":"Spezialität","text":"Der Apfel-Balsamessig ist der geeignete Ausgangspunkt, um die Verbindung zwischen steirischem Obstbau und dem Essigsortiment des Betriebs kennenzulernen."}],
+      "website":"https://www.goelles.at/",
+      "sources":[{"title":"Gölles – Essigkeller und Herstellung","url":"https://www.goelles.at/manufaktur/feine-essige/","type":"Herstellerangabe"},{"title":"Gölles – Biografie und Chronik","url":"https://www.goelles.at/alois-goelles/","type":"Herstellerangabe"}],"updated":"2026-12-12"
+    },
+    {
+      "slug":"martin-pouret","name":"Maison Martin-Pouret","region":"frankreich","location":"Orléans, Loiret, Frankreich",
+      "intro":"Martin-Pouret führt seine Geschichte in Orléans auf 1797 zurück. Der Betrieb verbindet Weinessig mit weiteren Würzmitteln wie Senf.",
+      "sections":[{"title":"Vom Loirehandel zum Essig","text":"Die städtische Museumspublikation verortet den Betrieb im historischen Essighandwerk der Stadt. Die Manufaktur erläutert die Essigherstellung und zeigt Besuchenden die Fasskultur."},{"title":"Im Sortiment","text":"Die Maison bietet unter anderem rote und weisse Weinessige sowie Varianten für die Küche an. Wer den Einfluss unterschiedlicher Ausgangsweine verstehen möchte, kann mit zwei unaromatisierten Essigen beginnen."}],
+      "website":"https://martin-pouret.com/",
+      "sources":[{"title":"Martin-Pouret – Notre Maison","url":"https://martin-pouret.com/notre-maison/","type":"Herstellerangabe"},{"title":"Museen der Stadt Orléans – Le vinaigre","url":"https://www.orleans.fr/fileadmin/orleans/MEDIA/document/culture/musees/offre_pedagogique/2022/cabu/dossier/Dossier-PEDA_Orleans_et_la_Loire.pdf#page=10","type":"Museum"}],"updated":"2026-12-12"
+    },
+    {
+      "slug":"paez-morilla","name":"Bodegas Páez Morilla","region":"spanien","location":"Jerez de la Frontera, Andalusien, Spanien",
+      "intro":"Die Bodega geht laut Familienchronik auf eine ab 1910 aufgebaute kleine Essig-Solera zurück. Antonio Páez Lobato begann laut Hersteller ab 1945 mit der Vermarktung.",
+      "sections":[{"title":"Reifung aus dem Marco de Jerez","text":"Der Betrieb dokumentiert die eigene Solera-Geschichte. Für geschützte Vinagre-de-Jerez-Produkte gelten die Anforderungen des Pflichtenhefts an Herkunft und Ausbau."},{"title":"Spezialitäten","text":"Neben Río G listet das regionale Verzeichnis einen Vinagre de Jerez Reserva al Pedro Ximénez. Das Verzeichnis nennt den jeweiligen Stil und die Herkunftsbezeichnung."}],
+      "website":"https://bodegaspaezmorilla.net/",
+      "sources":[{"title":"Páez Morilla – Geschichte der Bodega","url":"https://bodegaspaezmorilla.net/en/home","type":"Herstellerangabe"},{"title":"Bodegas de Jerez – Reserva al Pedro Ximénez","url":"https://bodegasdejerez.com/en/bodegas/bodegas-paez-morilla/vinagre-de-jerez-reserva-al-pedro-ximenez-paez-morilla","type":"Regionalinformation"}],"updated":"2026-12-12"
+    },
+    {
+      "slug":"sakamoto-jozo","name":"Sakamoto Jōzō","region":"japan","location":"Fukuyama, Kirishima, Japan",
+      "intro":"Sakamoto Jōzō ist auf dunklen Reisessig aus im Freien aufgestellten Keramikkrügen spezialisiert.",
+      "sections":[{"title":"Von Fukuyama ins heutige Sortiment","text":"Die Firmenchronik führt den lokalen Beginn des Handwerks auf die späte Edo-Zeit zurück. Der Betrieb nennt 1975 als Beginn des landesweiten Vertriebs seines Kurozu."},{"title":"Krüge und Reifung","text":"Für seine Reisessige beschreibt Sakamoto einen langen Ausbau in Keramikkrügen. Der Hersteller nennt für einzelne Varianten unterschiedliche Zeiten. Im Sortiment stehen der klassische Sakamoto no Kurozu und länger ausgebaute Varianten."}],
+      "website":"https://www.kurozu.co.jp/",
+      "sources":[{"title":"Sakamoto Jōzō – Unternehmensgeschichte","url":"https://www.kurozu.co.jp/pages/company","type":"Herstellerangabe"},{"title":"Sakamoto Jōzō – Herstellung","url":"https://www.kurozu.co.jp/pages/craftsmanship","type":"Herstellerangabe"},{"title":"MAFF – Herkunftsangabe für Kagoshima Kurozu","url":"https://www.maff.go.jp/e/policies/intel/gi_act/register/s7.html","type":"Behördenregister"}],"updated":"2026-12-12"
+    },
+    {
+      "slug":"hengshun","name":"Jiangsu Hengshun Vinegar Industry","region":"china","location":"Zhenjiang, Jiangsu, China",
+      "intro":"Hengshun ist ein Hersteller aus Zhenjiang mit einem dokumentierten Ursprung im Jahr 1840. Das chinesische Handelsministerium führt den Betrieb in seinem Verzeichnis historischer Marken.",
+      "sections":[{"title":"Klebreisessig als Spezialität","text":"Die historische Spezialisierung gilt dem aromatischen Zhenjiang-Essig. Die traditionelle Herstellung dieser Kategorie beginnt mit Klebreis und nutzt Feststoffgärung. Die geschützte regionale Spezifikation beschreibt zudem eine gereifte Ausprägung."},{"title":"Die Herkunft am Etikett","text":"Zhenjiang Xiang Cu ist die Umschrift der geografischen Angabe. Hengshun führt entsprechenden Essig und weitere Würzmittel."}],
+      "website":"https://www.zjhengshun.com/",
+      "sources":[{"title":"Handelsministerium Chinas – Hengshun, Geschichte und Herstellung","url":"https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/63ca59f94a0e44629c30f3234f2019df","type":"Behördenmuseum"},{"title":"Hengshun – Nachhaltigkeitsbericht 2025 mit Firmensitz und Webadresse","url":"https://static.cninfo.com.cn/finalpage/2026-04-30/1225256728.PDF","type":"Unternehmenspublikation"}],"updated":"2026-12-12"
+    },
+    {
+      "slug":"hanega","name":"Hanega","region":"suedkorea","location":"Hwado-myeon, Ganghwa, Südkorea",
+      "intro":"Hanega ist ein in Ganghwa registrierter Hersteller von Gärungsessigen und weiteren koreanischen Würzmitteln.",
+      "sections":[{"title":"Eine zeitgenössische Interpretation","text":"Die südkoreanische Rural Development Administration nennt Hanega als Beispiel für die Weiterentwicklung traditioneller Essigtechniken mit neuen Zutaten. Der Landkreis führt den Betrieb im regionalen Herstellerverzeichnis."},{"title":"Gereifte dunkle Essige","text":"Für «Gamun-ui Cho» dokumentiert Hanega Getreide als Rohstoff sowie einen mehrjährigen Gär- und Reifeverlauf. Das Sortiment führt weitere schwarze Essige mit eigenen Reifeangaben."}],
+      "website":"https://www.hanega.com/",
+      "sources":[{"title":"Landkreis Ganghwa – Hanega","url":"https://www.ganghwa.go.kr/open_content/main/part/local/service_industry.jsp?act=detail&loc_seq=1350","type":"Regionalregister"},{"title":"Rural Development Administration – Essig in Korea","url":"https://www.nongsaro.go.kr/portal/ps/psv/psvr/psvrc/rdaInterDtl.ps?cntntsNo=34315&menuId=PS00063","type":"Fachbehörde"},{"title":"Hanega – Gamun-ui Cho","url":"https://hanega.com/product/detail.html?product_no=11","type":"Herstellerangabe"}],"updated":"2026-12-12"
+    }
+  ]
+}
