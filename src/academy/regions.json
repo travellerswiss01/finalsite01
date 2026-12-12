@@ -173,7 +173,7 @@
         {"title":"National Folk Museum of Korea – Sikcho","url":"https://folkency.nfm.go.kr/en/topic/detail/7823","type":"Museum"},
         {"title":"Korean Journal of Food Preservation – Rekonstruktion historischer Getreideessige (2020)","url":"https://doi.org/10.11002/kjfp.2020.27.7.859","type":"Originalpublikation"},
         {"title":"Koreanisches Landwirtschaftsministerium – Korea Grand Masters","url":"https://www.mafra.go.kr/bbs/english/25/323333/artclView.do","type":"Behördeninformation"},
-        {"title":"Landkreis Ganghwa – Betriebsverzeichnis Hanega","url":"https://www.ganghwa.go.kr/open_content/main/part/local/service_industry.jsp?act=detail&loc_seq=1350","type":"Regionalregister"}
+        {"title":"Landkreis Ganghwa – Hanega und Gärungsessig","url":"https://www.ganghwa.go.kr/open_content/main/bbs/bbsMsgDetail.do?bcd=bizgoods&msg_seq=9&pgno=2","type":"Regionalregister"}
       ],
       "image": {"src":"/assets/academy-region-suedkorea.jpg","alt":"Reisfelder auf der Insel Ganghwa im Westen Südkoreas.","credit":"Nt / Wikimedia Commons","source":"https://commons.wikimedia.org/wiki/File:Rice_Paddy_in_Ganghwa_Island_1.jpg","license":"CC0 1.0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/"},
       "updated": "2026-12-12"
@@ -219,8 +219,8 @@
       "slug":"paez-morilla","name":"Bodegas Páez Morilla","region":"spanien","location":"Jerez de la Frontera, Andalusien, Spanien",
       "intro":"Die Bodega geht laut Familienchronik auf eine ab 1910 aufgebaute kleine Essig-Solera zurück. Antonio Páez Lobato begann laut Hersteller ab 1945 mit der Vermarktung.",
       "sections":[{"title":"Reifung aus dem Marco de Jerez","text":"Der Betrieb dokumentiert die eigene Solera-Geschichte. Für geschützte Vinagre-de-Jerez-Produkte gelten die Anforderungen des Pflichtenhefts an Herkunft und Ausbau."},{"title":"Spezialitäten","text":"Neben Río G listet das regionale Verzeichnis einen Vinagre de Jerez Reserva al Pedro Ximénez. Das Verzeichnis nennt den jeweiligen Stil und die Herkunftsbezeichnung."}],
-      "website":"https://bodegaspaezmorilla.net/",
-      "sources":[{"title":"Páez Morilla – Geschichte der Bodega","url":"https://bodegaspaezmorilla.net/en/home","type":"Herstellerangabe"},{"title":"Bodegas de Jerez – Reserva al Pedro Ximénez","url":"https://bodegasdejerez.com/en/bodegas/bodegas-paez-morilla/vinagre-de-jerez-reserva-al-pedro-ximenez-paez-morilla","type":"Regionalinformation"}],"updated":"2026-12-12"
+      "website":"https://www.paezmorilla.es/",
+      "sources":[{"title":"Bodegas de Jerez – Geschichte von Páez Morilla","url":"https://bodegasdejerez.com/en/bodegas/bodegas-paez-morilla","type":"Regionalinformation"},{"title":"Bodegas de Jerez – Reserva al Pedro Ximénez","url":"https://bodegasdejerez.com/en/bodegas/bodegas-paez-morilla/vinagre-de-jerez-reserva-al-pedro-ximenez-paez-morilla","type":"Regionalinformation"}],"updated":"2026-12-12"
     },
     {
       "slug":"sakamoto-jozo","name":"Sakamoto Jōzō","region":"japan","location":"Fukuyama, Kirishima, Japan",
@@ -241,7 +241,7 @@
       "intro":"Hanega ist ein in Ganghwa registrierter Hersteller von Gärungsessigen und weiteren koreanischen Würzmitteln.",
       "sections":[{"title":"Eine zeitgenössische Interpretation","text":"Die südkoreanische Rural Development Administration nennt Hanega als Beispiel für die Weiterentwicklung traditioneller Essigtechniken mit neuen Zutaten. Der Landkreis führt den Betrieb im regionalen Herstellerverzeichnis."},{"title":"Gereifte dunkle Essige","text":"Für «Gamun-ui Cho» dokumentiert Hanega Getreide als Rohstoff sowie einen mehrjährigen Gär- und Reifeverlauf. Das Sortiment führt weitere schwarze Essige mit eigenen Reifeangaben."}],
       "website":"https://www.hanega.com/",
-      "sources":[{"title":"Landkreis Ganghwa – Hanega","url":"https://www.ganghwa.go.kr/open_content/main/part/local/service_industry.jsp?act=detail&loc_seq=1350","type":"Regionalregister"},{"title":"Rural Development Administration – Essig in Korea","url":"https://www.nongsaro.go.kr/portal/ps/psv/psvr/psvrc/rdaInterDtl.ps?cntntsNo=34315&menuId=PS00063","type":"Fachbehörde"},{"title":"Hanega – Gamun-ui Cho","url":"https://hanega.com/product/detail.html?product_no=11","type":"Herstellerangabe"}],"updated":"2026-12-12"
+      "sources":[{"title":"Landkreis Ganghwa – Hanega","url":"https://www.ganghwa.go.kr/open_content/main/bbs/bbsMsgDetail.do?bcd=bizgoods&msg_seq=9&pgno=2","type":"Regionalregister"},{"title":"Rural Development Administration – Essig in Korea","url":"https://www.nongsaro.go.kr/portal/ps/psv/psvr/psvrc/rdaInterDtl.ps?cntntsNo=34315&menuId=PS00063","type":"Fachbehörde"},{"title":"Hanega – Gamun-ui Cho","url":"https://hanega.com/product/detail.html?product_no=11","type":"Herstellerangabe"}],"updated":"2026-12-12"
     }
   ]
 }

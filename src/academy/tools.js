@@ -56,7 +56,7 @@ export function tasteAtlas(params, profiles, products, offers) {
 export function diary() {
   const small = (name,label,required=false)=>`<label>${label}<input name="${name}" maxlength="160" ${required?'required':''}></label>`;
   const score = (name,label)=>`<label>${label}<select name="${name}"><option value="">Offen</option>${[1,2,3,4,5].map(v=>`<option value="${v}">${v}</option>`).join('')}</select></label>`;
-  return `<div data-academy-diary class="ac-diary"><p class="ac-local-note">Deine Einträge und Fotos bleiben in diesem Browser auf diesem Gerät. Exportiere regelmässig eine Sicherung. Private Browserfenster und das Löschen von Websitedaten können gespeicherte Einträge entfernen.</p>
+  return `<div data-academy-diary class="ac-diary"><p class="ac-local-note">Deine Einträge und Fotos bleiben in diesem Browser auf diesem Gerät. Exportiere regelmässig eine Sicherung. Private Browserfenster und das Löschen von Websitedaten können gespeicherte Einträge entfernen. <a class="ac-textlink" href="/rechtliches/datenschutz">Datenschutz bei Biottos Lädeli</a></p>
     <p data-diary-status role="status"></p><noscript><p>Aktiviere JavaScript, um deine Einträge in diesem Browser zu verwalten.</p></noscript>
     <div data-diary-ui hidden><form class="ac-form" data-diary-form><h2 data-diary-edit-title>Neue Degustation</h2>
     <div class="ac-form-grid">${small('title','Produktname',true)}${small('producer','Hersteller')}${small('origin','Herkunft')}${small('type','Essigart')}
