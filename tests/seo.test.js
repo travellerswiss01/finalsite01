@@ -114,6 +114,48 @@ test('product structured data preserves source prices and stock, escapes content
  assert.ok(schema.offers.every(offer=>!('sku' in offer)));assert.ok(!('aggregateRating' in schema));assert.ok(!html.includes('<script>alert(1)</script>'));
  assert.equal(breadcrumb['@type'],'BreadcrumbList');assert.equal(breadcrumb.itemListElement[0].item,canonicalOrigin+'/sortiment');
 });
+const sizeVariants=[
+ {...normalizedProduct.variants[0],title:'100 ml',image:{url:'https://cdn.shopify.com/files/1000007749.png?v=1'}},
+ {...normalizedProduct.variants[0],id:'gid://shopify/ProductVariant/2',title:'500 ml',availableForSale:false,
+  price:{amount:'36.90',currencyCode:'CHF'},image:{url:'https://cdn.shopify.com/files/apfelbalsamico-500ml-vorderseite-weiss.png?v=1'}},
+];
+const sizedBalsamico={...normalizedProduct,handle:'apfelbalsamico',title:'Apfelbalsamico',variants:sizeVariants};
+
+test('size variants with matching photos have one ProductGroup and exact linked offers',()=>run(async get=>{
+ const {status,html}=await get('/produkte/apfelbalsamico?variant=2');
+ assert.equal(status,200);
+ const base=canonicalOrigin+'/produkte/apfelbalsamico';
+ assert.ok(html.includes(`<link rel="canonical" href="${base}">`));
+ assert.match(html,/<option value="2"[^>]+ selected /);
+ const [group,breadcrumb]=data(html);
+ assert.deepEqual(data(html).map(item=>item['@type']),['ProductGroup','BreadcrumbList']);
+ assert.equal(group.url,base);
+ assert.equal(group.productGroupID,'1');
+ assert.deepEqual(group.variesBy,['https://schema.org/size']);
+ assert.equal(group.hasVariant.length,2);
+ for(const [index,variant] of group.hasVariant.entries()){
+  const source=sizeVariants[index];
+  const url=base+'?variant='+source.id.split('/').at(-1);
+  assert.equal(variant['@type'],'Product');
+  assert.equal(variant['@id'],url+'#product');
+  assert.equal(variant.size,source.title);
+  assert.equal(variant.name,'Apfelbalsamico · '+source.title);
+  assert.equal(variant.image,source.image.url);
+  assert.equal(variant.url,url);
+  assert.deepEqual(variant.offers,{'@type':'Offer',price:source.price.amount,priceCurrency:'CHF',
+   availability:'https://schema.org/'+(source.availableForSale?'InStock':'OutOfStock'),url});
+  assert.ok(!('sku' in variant)&&!('gtin' in variant)&&!('mpn' in variant));
+ }
+ assert.equal(breadcrumb.itemListElement[1].item,base);
+},{catalog:async()=>[sizedBalsamico]}));
+
+test('an inaccurately sized fallback photo keeps the existing product offers',()=>{
+ const product={...sizedBalsamico,variants:[...sizeVariants,{...sizeVariants[0],id:'gid://shopify/ProductVariant/3',title:'250 ml'}]};
+ const [schema]=data(shell('',{product,origin:canonicalOrigin,path:productUrl(product)}));
+ assert.equal(schema['@type'],'Product');
+ assert.equal(schema.offers.length,3);
+});
+
 test('homepage local business schema includes verified address, phone and opening hours',()=>{
  const schemas=data(shell('',{origin:canonicalOrigin}));
  assert.deepEqual(schemas.map(s=>s['@type']),['Store','Organization','WebSite']);

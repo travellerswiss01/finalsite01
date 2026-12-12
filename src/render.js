@@ -104,6 +104,61 @@ const pickupFaq=[
  {question:'Sind individuelle Geschenke für Firmen möglich?',answer:'Ja. Für Firmengeschenke und persönliche Geschenkharasse kannst du uns über die Kontaktseite eine Anfrage senden.'}
 ];
 const policyNames={privacyPolicy:['datenschutz','Datenschutz'],refundPolicy:['rueckgabe','Rückgabe'],termsOfService:['agb','AGB'],shippingPolicy:['versand','Versand und Abholung']};
+function productStructuredData(product,canonical,origin){
+ const details={
+  '@context':'https://schema.org',
+  name:product.title,
+  description:product.description,
+  url:canonical,
+ };
+ if(['apfelessig','apfelbalsamico'].includes(product.handle)){
+  details.manufacturer={'@type':'Organization','@id':origin+'/#organization',name:BRAND};
+ }
+ const priced=product.variants.filter(hasPrice);
+ const offers=priced.map(variant=>({
+  '@type':'Offer',
+  price:variant.price.amount,
+  priceCurrency:variant.price.currencyCode,
+  availability:'https://schema.org/'+(variant.availableForSale?'InStock':'OutOfStock'),
+  url:canonical+'?variant='+encodeURIComponent(variant.id.split('/').pop()),
+ }));
+ const groupId=product.id?.match(/^gid:\/\/shopify\/Product\/(\d+)$/)?.[1];
+ if(groupId&&priced.length>1){
+  const pictures=galleryPictures(product);
+  const variants=priced.map((variant,index)=>{
+   const size=photoSize(product,variant);
+   const picture=variantPhoto(product,variant,pictures);
+   if(!size||size!==variantTitle(product,variant)||picture?.size!==size)return null;
+   const offer=offers[index];
+   return {
+    '@type':'Product',
+    '@id':offer.url+'#product',
+    name:product.title+' · '+size,
+    size,
+    image:picture.url,
+    url:offer.url,
+    offers:offer,
+   };
+  });
+  if(variants.every(Boolean)&&new Set(variants.map(variant=>variant.size)).size===variants.length&&
+   new Set(variants.map(variant=>variant['@id'])).size===variants.length){
+   return {
+    ...details,
+    '@type':'ProductGroup',
+    '@id':canonical+'#product-group',
+    productGroupID:groupId,
+    variesBy:['https://schema.org/size'],
+    hasVariant:variants,
+   };
+  }
+ }
+ return {
+  ...details,
+  '@type':'Product',
+  image:[...new Set([product.featuredImage?.url,...product.images.map(image=>image.url)].filter(Boolean))],
+  offers,
+ };
+}
 export function shell(content,{path='/',title='Geschenke aus dem Thurgau',description='Regionale Spezialitäten und Geschenkharassen aus dem Thurgau bei Biottos Lädeli entdecken. Abholung in Guntershausen.',origin='http://localhost:3000',product,article,shop,status=200,noindex=false,language='de-CH',alternates}={}) {
  origin=new URL(origin).origin;
  const canonical=origin+(product?productUrl(product):path);
@@ -115,10 +170,7 @@ export function shell(content,{path='/',title='Geschenke aus dem Thurgau',descri
  ].join(''):'';
 
  const pageTitle=title.includes(BRAND)?title:`${title} | ${BRAND}`;
- const productData=product?{'@context':'https://schema.org','@type':'Product',name:product.title,description:product.description,url:canonical,image:[...new Set([product.featuredImage?.url,...product.images.map(i=>i.url)].filter(Boolean))],offers:product.variants.filter(hasPrice).map(v=>({'@type':'Offer',price:v.price.amount,priceCurrency:v.price.currencyCode,availability:'https://schema.org/'+(v.availableForSale?'InStock':'OutOfStock'),url:origin+productUrl(product)+'?variant='+encodeURIComponent(v.id.split('/').pop())}))}:null;
- if(productData&&['apfelessig','apfelbalsamico'].includes(product.handle)){
-  productData.manufacturer={'@type':'Organization','@id':origin+'/#organization',name:BRAND};
- }
+ const productData=product?productStructuredData(product,canonical,origin):null;
  const fallbackImage=status===200&&path==='/geschenkkoerbe'?'/assets/thurgauer-choerbli-920.webp':'/assets/hero.jpg';
  const imageUrl=article?.image?.url||product?.featuredImage?.url||origin+fallbackImage;
  const alternateLinks=Object.entries(alternates||{}).map(([code,route])=>'<link rel="alternate" hreflang="'+escape(code)+'" href="'+escape(origin+route)+'">').join('');
