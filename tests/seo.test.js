@@ -131,7 +131,7 @@ const sizeVariants=[
  {...normalizedProduct.variants[0],id:'gid://shopify/ProductVariant/2',title:'500 ml',availableForSale:false,
   price:{amount:'36.90',currencyCode:'CHF'},image:{url:'https://cdn.shopify.com/files/apfelbalsamico-500ml-vorderseite-weiss.png?v=1'}},
 ];
-const sizedBalsamico={...normalizedProduct,handle:'apfelbalsamico',title:'Apfelbalsamico',variants:sizeVariants};
+const sizedBalsamico={...normalizedProduct,handle:'apfelbalsamico',title:'Apfelbalsamico',vendor:'Biottos Lädeli',variants:sizeVariants};
 
 test('size variants with matching photos have one ProductGroup and exact linked offers',()=>run(async get=>{
  const {status,html}=await get('/produkte/apfelbalsamico?variant=2');
@@ -143,6 +143,8 @@ test('size variants with matching photos have one ProductGroup and exact linked 
  assert.deepEqual(data(html).map(item=>item['@type']),['ProductGroup','BreadcrumbList']);
  assert.equal(group.url,base);
  assert.equal(group.productGroupID,'1');
+ assert.deepEqual(group.brand,{'@type':'Brand',name:'Biottos Lädeli'});
+ assert.equal(group.description,sizedBalsamico.description);
  assert.deepEqual(group.variesBy,['https://schema.org/size']);
  assert.equal(group.hasVariant.length,2);
  for(const [index,variant] of group.hasVariant.entries()){
@@ -152,6 +154,7 @@ test('size variants with matching photos have one ProductGroup and exact linked 
   assert.equal(variant['@id'],url+'#product');
   assert.equal(variant.size,source.title);
   assert.equal(variant.name,'Apfelbalsamico · '+source.title);
+  assert.equal(variant.description,`Gebinde: ${source.title}. ${sizedBalsamico.description}`);
   assert.equal(variant.image,source.image.url);
   assert.equal(variant.url,url);
   assert.deepEqual(variant.offers,{'@type':'Offer',price:source.price.amount,priceCurrency:'CHF',
@@ -161,10 +164,19 @@ test('size variants with matching photos have one ProductGroup and exact linked 
  assert.equal(breadcrumb.itemListElement[1].item,base);
 },{catalog:async()=>[sizedBalsamico]}));
 
+test('product variant metadata does not infer a brand or invent product copy',()=>{
+ const product={...sizedBalsamico,vendor:'Ein anderer Anbieter',description:' '};
+ const [group]=data(shell('',{product,origin:canonicalOrigin,path:productUrl(product)}));
+ assert.equal(group['@type'],'ProductGroup');
+ assert.ok(!('brand' in group));
+ assert.ok(group.hasVariant.every(variant=>!('description' in variant)));
+});
+
 test('an inaccurately sized fallback photo keeps the existing product offers',()=>{
  const product={...sizedBalsamico,variants:[...sizeVariants,{...sizeVariants[0],id:'gid://shopify/ProductVariant/3',title:'250 ml'}]};
  const [schema]=data(shell('',{product,origin:canonicalOrigin,path:productUrl(product)}));
  assert.equal(schema['@type'],'Product');
+ assert.ok(!('brand' in schema));
  assert.equal(schema.offers.length,3);
 });
 

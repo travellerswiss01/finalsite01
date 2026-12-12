@@ -124,6 +124,7 @@ function productStructuredData(product,canonical,origin){
  }));
  const groupId=product.id?.match(/^gid:\/\/shopify\/Product\/(\d+)$/)?.[1];
  if(groupId&&priced.length>1){
+  const description=product.description?.trim();
   const pictures=galleryPictures(product);
   const variants=priced.map((variant,index)=>{
    const size=photoSize(product,variant);
@@ -134,6 +135,7 @@ function productStructuredData(product,canonical,origin){
     '@type':'Product',
     '@id':offer.url+'#product',
     name:product.title+' · '+size,
+    description:description?`Gebinde: ${size}. ${description}`:undefined,
     size,
     image:picture.url,
     url:offer.url,
@@ -146,6 +148,7 @@ function productStructuredData(product,canonical,origin){
     ...details,
     '@type':'ProductGroup',
     '@id':canonical+'#product-group',
+    brand:product.vendor?.trim()===BRAND?{'@type':'Brand',name:BRAND}:undefined,
     productGroupID:groupId,
     variesBy:['https://schema.org/size'],
     hasVariant:variants,
