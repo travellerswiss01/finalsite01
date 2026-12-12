@@ -65,6 +65,18 @@ test('search, cart, filtered listings and errors are noindex while tracking URLs
  const robots=(await get('/robots.txt')).html;assert.ok(!robots.includes('Disallow: /suche'));assert.ok(!robots.includes('Disallow: /warenkorb'));assert.ok(robots.includes('Disallow: /api/'));assert.ok(robots.includes(`Sitemap: ${canonicalOrigin}/sitemap.xml`));
 }));
 
+test('existing product URLs drop a trailing slash and preserve variant and attribution parameters',()=>run(async get=>{
+ const route=productUrl(normalizedProduct);
+ const query='?variant=1&utm_source=weihnachtsmarkt_aadorf&utm_medium=qr&utm_campaign=dezember_2026';
+ const redirect=await get(route+'/'+query,{redirect:'manual'});
+ assert.equal(redirect.status,301);
+ assert.equal(redirect.headers.get('location'),route+query);
+ const landing=await get(route+query);
+ assert.equal(landing.status,200);
+ assert.ok(landing.html.includes(`<link rel="canonical" href="${canonicalOrigin+route}">`));
+ assert.equal((await get('/produkte/fehlt/',{redirect:'manual'})).status,404);
+}));
+
 test('sitemap stays valid if Shopify catalog is temporarily unavailable',async()=>{
  let shouldFail=false;
  const app=createApp({origin:canonicalOrigin,store:{

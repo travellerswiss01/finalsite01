@@ -269,8 +269,9 @@ export function createApp({store=createStorefront(),origin=process.env.PUBLIC_OR
     const content=view.shell(articlePage(article,view.articlePurchase(article.purchase,products)),{path:pathname,title:article.title,description:plainText(article.summary),article,origin:publicOrigin});
     res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'});res.end(req.method==='HEAD'?undefined:content);return;
    }
+   const productHandle=pathname.match(/^\/produkte\/([^/]+)\/?$/)?.[1];
    // Scanner paths are not storefront pages: do not wake Shopify for a 404.
-   if(!pageRoutes.has(pathname)&&!/^\/produkte\/[^/]+$/.test(pathname)&&!/^\/rechtliches\/[^/]+$/.test(pathname)){
+   if(!pageRoutes.has(pathname)&&!productHandle&&!/^\/rechtliches\/[^/]+$/.test(pathname)){
     res.writeHead(404,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'});
     res.end(req.method==='HEAD'?undefined:view.shell('<section class="container page-content service-error"><h1>Diese Seite wurde nicht gefunden.</h1><p>Entdecke unsere aktuellen Produkte im Sortiment.</p><a class="button" href="/sortiment">Zum Sortiment</a></section>',{path:pathname,title:'Seite nicht gefunden',origin:publicOrigin,status:404}));return;
    }
@@ -296,9 +297,10 @@ export function createApp({store=createStorefront(),origin=process.env.PUBLIC_OR
    else if(['/sortiment','/saisonales','/geschenkkoerbe','/suche'].includes(pathname)){
     const q=(url.searchParams.get('q')||'').slice(0,200);const category=(url.searchParams.get('kategorie')||'').slice(0,100);
     const seasonal=pathname==='/saisonales';content=view.listing(await store.catalog(),{q,category,gifts:pathname==='/geschenkkoerbe',search:pathname==='/suche',seasonal});title=seasonal?'Saisonales':pathname==='/geschenkkoerbe'?'Thurgauer Geschenkkörbe & Geschenksets':pathname==='/suche'?'Produkte suchen':'Sortiment';
-   }else if(pathname.startsWith('/produkte/')){
-    let handle;try{handle=decodeURIComponent(pathname.slice('/produkte/'.length));}catch{throw new StorefrontError('Ungültige Adresse.',400);}product=(await store.catalog()).find(p=>p.handle===handle);
+   }else if(productHandle){
+    let handle;try{handle=decodeURIComponent(productHandle);}catch{throw new StorefrontError('Ungültige Adresse.',400);}product=(await store.catalog()).find(p=>p.handle===handle);
     if(product){
+     if(pathname.endsWith('/')){res.writeHead(301,{Location:view.productUrl(product)+url.search});res.end();return;}
      const variant=url.searchParams.get('variant');
      const selected=/^\d{1,20}$/.test(variant||'')?product.variants.find(item=>item.id==='gid://shopify/ProductVariant/'+variant):undefined;
      content=view.productPage(product,selected);
