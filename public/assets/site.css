@@ -219,3 +219,7 @@
   text-decoration: underline;
   text-underline-offset: .2em;
 }
+
+/* Match the homepage purchase color without changing other actions. */
+.product-detail--apfelbalsamico .product-form button[data-purchase-label]{background:#244532;color:#fff;border-radius:5px}
+.product-detail--apfelbalsamico .product-form button[data-purchase-label]:hover:not(:disabled){background:#19372a}
