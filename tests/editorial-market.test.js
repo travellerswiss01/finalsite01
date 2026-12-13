@@ -14,6 +14,12 @@ test('Marktlink hat ein Ziel, die Presse hat zwei Original-Links und das Foto l√
   assert.match(html,/href="#weihnachtsmarkt-aadorf"/);
   assert.match(html,/id="weihnachtsmarkt-aadorf"/);
   assert.match(html,/Bekannt aus der Zeitung/);
+  assert.match(html,/href="https:\/\/www.thurgauerzeitung.ch\//);
+  assert.match(html,/<time datetime="2026-12-11">11\. Dezember 2026<\/time>/);
+  assert.match(html,/<time datetime="2026-12-10">10\. Dezember 2026<\/time>/);
+  assert.match(html,/id="presse"[\s\S]*?biottos-josef-apfel-720\.webp/);
+  assert.match(html,/Auch im Tagblatt/);
+  assert.equal((html.match(/class="bt-press-story /g)||[]).length,2);
   assert.match(html,/href="https:\/\/www.tagblatt.ch\//);
   assert.match(html,/href="https:\/\/elgger-zeitung.ch\//);
   assert.match(html,/esencia-de-manzana-original\.webp/);

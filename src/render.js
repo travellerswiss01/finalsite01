@@ -232,8 +232,12 @@ function tastingExperience(products){
 }
 const appleBalsamicStoryPath=`${BLOG_PATH}/was-in-unserem-apfelbalsamico-steckt`;
 function pressCoverage(){
- const cards=pressReports.map(article=>`<li><a href="${escape(article.url)}"><img ${article.photo.fromArticle?'class="bt-press-original" ':''}src="${escape(article.photo.url)}" width="${article.photo.width}" height="${article.photo.height}" loading="lazy" decoding="async" alt="${escape(article.photo.alt)}"><div><span class="bt-press-outlet">${escape(article.outlet)} <time datetime="${article.date}">${article.dateLabel}</time></span><span class="bt-press-title">${escape(article.title)}</span></div>${icon('arrow')}</a></li>`).join('');
- return `<section class="container bt-press bt-editorial-press" id="presse" aria-labelledby="BtPressHeading"><h2 id="BtPressHeading">Bekannt aus der Zeitung</h2><ul>${cards}</ul></section>`;
+ const cards=pressReports.map(a=>{
+  const url=a.mirror||a.url;
+  const photo=a.mirror ? `<figure><img src="${escape(a.photo.url)}" srcset="${escape(a.photo.url)} 720w, /assets/biottos-josef-apfel-1200.webp 1200w" sizes="(min-width: 780px) 390px, calc(100vw - 36px)" width="${a.photo.width}" height="${a.photo.height}" alt="${escape(a.photo.alt)}" loading="lazy" decoding="async"><figcaption>Josef Ignaz Zehnder im Biottos Lädeli</figcaption></figure>` : "";
+  return `<article class="bt-press-story ${a.mirror ? "bt-press-feature" : ""}">${photo}<div class="bt-press-copy"><p class="bt-press-source">${escape(a.outlet)} <time datetime="${a.date}">${escape(a.dateLabel)}</time></p><h3><a href="${escape(url)}">${escape(a.title)}</a></h3><p class="bt-press-deck">${escape(a.summary)}</p><div class="bt-press-links"><a href="${escape(url)}">Originalartikel lesen ${icon("arrow")}</a>${a.mirror ? `<a href="${escape(a.url)}">Auch im Tagblatt</a>` : ""}</div></div></article>`;
+ }).join("");
+ return `<section class="container bt-press bt-editorial-press" id="presse" aria-labelledby="BtPressHeading"><h2 id="BtPressHeading">Bekannt aus der Zeitung</h2><div class="bt-press-stories">${cards}</div></section>`;
 }
 function tastingDetailPhoto(){
  return `<section class="container bt-editorial-note bt-esencia" aria-labelledby="BtEsenciaTitle"><img src="/assets/esencia-de-manzana-original.webp" width="1100" height="1467" alt="Originales Pipettenfläschchen Öpfelbalsamico – Esencia de manzana von Biottos Lädeli" loading="lazy" decoding="async"><div><p class="bt-editorial-kicker">BALSAMICO-DEGUSTATION</p><h2 id="BtEsenciaTitle">Ein paar Tropfen zum Schluss.</h2><a href="#BtDegustationRequest">Degustation anfragen ↗</a></div></section>`;

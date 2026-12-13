@@ -6,19 +6,20 @@ export const pressReports = [
     outlet: 'Thurgauer Zeitung / Tagblatt',
     title: 'Wie aus 33 Apfelsorten flüssiges Gold wird',
     date: '2026-12-11',
-    dateLabel: '11.12.2026',
+    dateLabel: '11. Dezember 2026',
+    mirror: 'https://www.thurgauerzeitung.ch/ostschweiz/frauenfeld/essig-aus-dem-hinterthurgau-wie-aus-33-apfelsorten-fluessiges-gold-wird-ld.4283393',
     url: 'https://www.tagblatt.ch/ostschweiz/frauenfeld/essig-aus-dem-hinterthurgau-wie-aus-33-apfelsorten-fluessiges-gold-wird-ld.4283393',
-    photo: {url: '/assets/presse-apfelkisten.webp', alt: 'Frisch geerntete Äpfel in Holzkisten bei Biottos Lädeli', width: 900, height: 675},
-    summary: 'Christoph Heer hat die Familie Zehnder in Maischhausen besucht. Er beschreibt, wie aus eigenem Apfelessig und eingekochtem Süssmost der Apfelbalsamico von Biottos Lädeli entsteht.'
+    photo: {url: '/assets/biottos-josef-apfel-720.webp', alt: 'Josef Ignaz Zehnder mit einem Apfel und einer Flasche Apfelbalsamico im Lädeli', width: 720, height: 464},
+    summary: 'Christoph Heer zeigt, wie die Familie Zehnder aus gereiftem Apfelessig und selbst eingekochtem Apfeldicksaft ihren Balsamico herstellt.'
   },
   {
     outlet: 'Elgger / Aadorfer Zeitung',
     title: 'Aus 33 Apfelsorten entsteht Thurgauer Balsamico',
     date: '2026-12-10',
-    dateLabel: '10.12.2026',
+    dateLabel: '10. Dezember 2026',
     url: 'https://elgger-zeitung.ch/aus-33-apfelsorten-entsteht-thurgauer-balsamico',
     photo: {url: '/assets/presse-elgger-holzkochherd.jpeg', alt: 'Apfelsaft wird auf dem Holzkochherd von Biottos Lädeli eingekocht. Foto: Biottos Lädeli.', width: 1000, height: 1536, fromArticle: true},
-    summary: 'Emanuela Manzari berichtet von Josef Zehnders Produktidee und davon, wie die Familie die Äpfel für den Balsamico von Hand auflas.'
+    summary: 'Emanuela Manzari erzählt, wie aus der Essigtradition der Familie eine neue Spezialität entstand.'
   }
 ];
 
