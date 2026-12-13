@@ -89,25 +89,42 @@
 .vinegar-detail-grid figure[hidden]{display:none}
 @media(max-width:599px){.vinegar-tools .vinegar-zoom{width:44px;justify-content:center}.vinegar-tools .vinegar-zoom span{display:none}}
 
-/* Animate only the existing announcement; retain its text, colour, type and height. */
-.announcement-marquee{width:100%;overflow:hidden}
-.announcement-marquee-track{display:flex;width:max-content;animation:announcement-marquee-scroll 60s linear infinite}
-.announcement-marquee-copy{display:flex;flex:0 0 auto;align-items:center;justify-content:center;gap:14px;white-space:nowrap;min-width:calc(100vw - 32px);padding-inline:32px}
-.announcement:hover .announcement-marquee-track{animation-play-state:paused}
-@keyframes announcement-marquee-scroll{to{transform:translateX(-50%)}}
-@media(max-width:599px){.announcement-marquee-track{animation-duration:24s}}
-@media(min-width:1600px){.announcement-marquee-track{animation-duration:75s}}
-@media(prefers-reduced-motion:reduce){
- .announcement-marquee-track{animation:none;width:100%}
- .announcement-marquee-copy{min-width:0;width:100%;padding:0;white-space:normal}
- .announcement-marquee-copy+.announcement-marquee-copy{display:none}
+/* Keep the shipping notice visible, with the regional note on wider screens. */
+.announcement-marquee{width:100%}
+.announcement-marquee-copy{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+}
+.announcement-marquee-copy+.announcement-marquee-copy,
+.announcement-marquee-message>span:nth-child(n + 3){display:none}
+.announcement-marquee-message{display:inline-flex;align-items:center}
+.announcement-marquee-message>span:nth-child(2){
+  border-inline-start:1px solid rgb(255 255 255 / 45%);
+  margin-inline-start:18px;
+  padding-inline-start:18px;
+}
+@media(max-width:749px){
+  .announcement-marquee-message>span:nth-child(2){display:none}
 }
 
-/* Give each announcement statement more breathing room. */
-.announcement-marquee-message{display:inline-flex;flex:none;align-items:center;gap:0}
-.announcement-marquee-message>span:not(.announcement-marquee-separator){flex:0 0 max(300px,50vw);width:max(300px,50vw);text-align:center}
-.announcement-marquee-message>.announcement-marquee-separator{flex:0 0 96px;width:96px;text-align:center}
-@media(prefers-reduced-motion:reduce){.announcement-marquee-message{flex-wrap:wrap;justify-content:center;gap:16px 32px}.announcement-marquee-message>span:not(.announcement-marquee-separator),.announcement-marquee-message>.announcement-marquee-separator{flex:0 0 auto;width:auto}}
+.product-grid>.product-card{
+  border:1px solid #ded8ca;
+  border-radius:4px;
+}
+
+/* Refine the standard purchase button while retaining its existing colours and states. */
+:is(.product-grid,.product-detail:not(.product-detail--apfelbalsamico)) .product-form button[data-purchase-label]:not(:disabled):not([aria-disabled="true"]){
+  min-height:48px;
+  border-radius:4px;
+  font-size:16px;
+  gap:10px;
+}
+:is(.product-grid,.product-detail:not(.product-detail--apfelbalsamico)) .product-form button[data-purchase-label]:not(:disabled):not([aria-disabled="true"]) .icon{
+  width:22px;
+  height:22px;
+}
 
 /* Lucia's four-course Christmas menu */
 .cooking-christmas{padding:clamp(56px,7vw,92px) 0;background:#153e2c;color:#f8f4e9}
