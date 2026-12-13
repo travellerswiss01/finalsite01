@@ -18,7 +18,7 @@ export const pressReports = [
     date: '2026-12-10',
     dateLabel: '10. Dezember 2026',
     url: 'https://elgger-zeitung.ch/aus-33-apfelsorten-entsteht-thurgauer-balsamico',
-    photo: {url: '/assets/presse-elgger-holzkochherd.jpeg', alt: 'Apfelsaft wird auf dem Holzkochherd von Biottos Lädeli eingekocht. Foto: Biottos Lädeli.', width: 1000, height: 1536, fromArticle: true},
+    photo: {url: '/assets/presse-josef-zwei-flaschen.jpg', alt: 'Josef Ignaz Zehnder mit zwei Flaschen neben dem Schild Bruchsch Essig?', width: 1600, height: 1059},
     summary: 'Emanuela Manzari erzählt, wie aus der Essigtradition der Familie eine neue Spezialität entstand.'
   }
 ];
