@@ -368,6 +368,13 @@
 .bt-vinegar-sizes li{margin:0}
 .bt-vinegar-sizes a{display:inline-flex;align-items:center;min-height:44px;padding:4px 5px;color:#214d36;text-underline-offset:3px;font-size:.8rem;white-space:nowrap}
 .bt-vinegar-sizes a:is(:hover,:focus-visible){color:#101f18;text-decoration-thickness:2px}
+
+/* Keep size links in the same grid card as the bottle, in normal flow. */
+.bt-vinegar-near-hero .vinegar-lineup>.bt-vinegar-tile{display:flex;flex-direction:column}
+.bt-vinegar-near-hero .vinegar-lineup>.bt-vinegar-tile>.bt-vinegar-purchase{flex:0 0 auto;height:auto;grid-template-rows:auto auto}
+.bt-vinegar-near-hero .vinegar-lineup>.bt-vinegar-tile>.bt-vinegar-sizes{margin:0;padding:0 3px 4px;border-top:1px solid #e5dacc;gap:0 2px}
+.bt-vinegar-near-hero .vinegar-lineup .bt-vinegar-sizes a{justify-content:center;min-width:44px;padding-inline:2px;text-decoration:underline}
+
 .bt-product-further summary{cursor:pointer;min-height:44px;align-content:center}
 
 /* Editorial press cards */
