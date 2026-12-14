@@ -46,6 +46,19 @@ test('flagship and gift pages expose accurate search snippets and page-specific 
  assert.ok(home.html.includes('property="og:image" content="'+canonicalOrigin+'/assets/hero.jpg"'));
 },{catalog:async()=>[{...normalizedProduct,handle:'apfelbalsamico',title:'Apfelbalsamico'}]}));
 
+test('homepage puts 33 apple varieties first and keeps the shipping band visible but out of Google snippets',()=>run(async get=>{
+ const home=await get('/');
+ assert.equal(home.status,200);
+ assert.match(meta(home.html,'description'),/^Apfelbalsamico aus 33 Thurgauer Apfelsorten\./);
+ assert.match(home.html,/<div class="announcement" data-nosnippet>/);
+ assert.match(home.html,/Gratisversand in der Schweiz ab CHF 150/);
+ assert.match(home.html,/Aus 33 Thurgauer Apfelsorten\./);
+ assert.match(home.html,/<a class="bt-degu-request-link" href="#BtDegustationRequest">Degustation anfragen/);
+ assert.match(home.html,/<details class="bt-degu-request" id="BtDegustationRequest">/);
+ const contact=await get('/kontakt');
+ assert.doesNotMatch(contact.html,/<div class="announcement" data-nosnippet>/);
+}));
+
 test('key pages have distinct server-rendered descriptions and canonical URLs',()=>run(async get=>{
  const routes=['/','/sortiment','/saisonales','/geschenkkoerbe','/geschenk-konfigurator','/kontakt','/ueber-uns','/garten','/kochservice',productUrl(normalizedProduct)];
  const descriptions=new Set();

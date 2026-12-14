@@ -22,7 +22,10 @@
 .bt-degu-copy{min-width:0}
 #DegustationTitle{font-size:clamp(2.3rem,5vw,4.7rem);max-width:15ch;text-wrap:balance;overflow-wrap:normal}
 .bt-degu-wrap{column-gap:clamp(20px,5vw,76px)}
-.bt-degu-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+.bt-degu-actions{display:flex;flex-direction:column;align-items:flex-start;gap:3px;margin-top:18px}
+.bt-degu-actions .bt-degu-request-link{display:inline-flex;align-items:center;gap:.5em;min-height:44px;color:#244532;font-size:.93rem;font-weight:550;text-decoration:underline;text-decoration-color:#a18c65;text-underline-offset:.26em}
+.bt-degu-actions .bt-degu-request-link:hover{color:#173226;text-decoration-color:currentColor}
+.bt-degu-request-link span{font-size:1.1em}
 .bt-degu-secondary{display:inline-flex;align-items:center;min-height:46px;padding:9px 15px;border:1px solid #244532;border-radius:3px;color:#244532;background:transparent;font:inherit;font-weight:700;text-decoration:none}
 .bt-degu-secondary:hover{background:#e8dfce;color:#173226}
 #degustation .bt-degu-button:hover{background:#183323;color:white}
@@ -311,8 +314,8 @@
  #DegustationTitle{font-size:clamp(1.5rem,6.55vw,2.65rem)}
  .bt-degu-wrap>.bt-degu-photo{grid-column:2;grid-row:1;align-self:center;justify-self:center;width:100%;max-width:182px}
  .bt-degu-wrap .bt-degu-photo img{height:clamp(142px,44vw,215px);max-height:none;transform:scale(1.12);transform-origin:center}
- .bt-degu-wrap .bt-degu-actions{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0}
- .bt-degu-wrap .bt-degu-actions a{justify-content:center;text-align:center;padding-inline:6px;line-height:1.25}
+ .bt-degu-wrap .bt-degu-actions{grid-column:1/-1;grid-row:2;gap:2px;margin:0}
+ .bt-degu-wrap .bt-degu-actions .bt-degu-button{justify-content:center;padding-inline:16px;line-height:1.25}.bt-degu-wrap .bt-degu-actions .bt-degu-request-link{padding-inline:0}
  .bt-degu-wrap .bt-degu-links{grid-column:1/-1;grid-row:3;margin:0;font-size:.86rem}
 }
 

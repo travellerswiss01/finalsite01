@@ -278,7 +278,7 @@ export function createApp({store=createStorefront(),origin=process.env.PUBLIC_OR
    const shop=await store.shop();let content,title,description,product,status=200;
    // Descriptions reflect existing page copy; they never change visible content.
    const descriptions={
-    '/':'Regionale Spezialitäten und Geschenkharassen aus dem Thurgau bei Biottos Lädeli entdecken. Abholung in Guntershausen.',
+    '/':'Apfelbalsamico aus 33 Thurgauer Apfelsorten. Entdecke die Spezialität von Biottos Lädeli aus Maischhausen und unsere Geschenkkörbe aus dem Thurgau.',
     '/sortiment':'Entdecke das Sortiment von Biottos Lädeli: Säfte, Essig und Balsamico, Spezialitäten, Dörrfrüchte, Backwaren und Geschenkharassen.',
     '/saisonales':'Entdecke die saisonale Auswahl von Biottos Lädeli. Hier findest du die aktuell als saisonal gekennzeichneten Produkte aus unserem Sortiment.',
     '/geschenkkoerbe':'Thurgauer Geschenkkörbe und regionale Geschenksets entdecken. Mit Apfelbalsamico, Birnenweggen und weiteren Spezialitäten aus Biottos Lädeli.',
