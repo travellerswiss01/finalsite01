@@ -412,3 +412,16 @@
 .bt-degu-dialog .bt-degu-panel{margin:0;padding:3px 0 0;border:0;background:transparent;max-width:none}
 .bt-degu-dialog .bt-degu-panel p{font-size:.9rem}
 .bt-degu-dialog :focus-visible{outline:2px solid #765426;outline-offset:3px}
+
+/* Geschenksets */
+.bt-choerbli.bt-season-gift>div{align-self:start}
+.bt-choerbli-contents{overflow-anchor:none;margin-bottom:10px}
+.bt-choerbli-contents summary{color:#25372a;line-height:1.45}
+.bt-set-list{list-style:none;margin:0;padding:0}
+.bt-set-list li{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid #ded6c7;line-height:1.45;overflow-wrap:anywhere}
+.bt-set-list a{text-underline-offset:3px}
+.bt-set-size{white-space:nowrap;font-variant-numeric:tabular-nums;color:#545443}
+@media(prefers-reduced-motion:no-preference){
+ .bt-choerbli-contents[open]>ul{animation:bt-set-show .16s ease-out}
+ @keyframes bt-set-show{from{opacity:0}to{opacity:1}}
+}

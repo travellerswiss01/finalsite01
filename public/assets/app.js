@@ -387,6 +387,7 @@ document.addEventListener('change',e=>{
  if(e.target.matches('[data-cart-quantity]'))editQuantity(e.target,true);
  if(e.target.matches('[data-variant-select]')){
   const option=e.target.selectedOptions[0];const root=e.target.closest('.imagefilm-shop')||e.target.closest('.product-detail')||e.target.closest('.product-card');root.querySelector('[data-price]').textContent=option.dataset.price;
+  root.querySelector('.bt-choerbli-contents')?.querySelectorAll('[data-set-variant]').forEach(list=>{list.hidden=list.dataset.setVariant!==option.value;});
   const gallery=root.querySelector('[data-product-gallery]');
   if(gallery){
    const thumbs=[...gallery.querySelectorAll('[data-gallery-image]')];
