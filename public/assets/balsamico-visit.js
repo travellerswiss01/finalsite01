@@ -1,15 +1,33 @@
 (()=>{
  document.documentElement.classList.add('js');
  const request=document.getElementById('BtDegustationRequest');
- const trigger=document.querySelector('a[href="#BtDegustationRequest"]');
- const show=()=>{if(request)request.open=true;};
- trigger?.addEventListener('click',event=>{
-  if(!request)return;event.preventDefault();show();
-  if(location.hash!=='#BtDegustationRequest')history.replaceState(null,'','#BtDegustationRequest');
-  const field=request.querySelector('select');field?.focus({preventScroll:true});
-  if(matchMedia('(max-width: 749px)').matches&&field?.getBoundingClientRect().bottom>innerHeight)request.scrollIntoView({block:'nearest',behavior:'instant'});
+ const triggers=document.querySelectorAll('a[href="#BtDegustationRequest"]');
+ const booking=document.getElementById('BtDegustationDialog');
+ const panel=request?.querySelector('.bt-degu-panel');
+ const slot=booking?.querySelector('[data-bt-degu-fields]');
+ const chosenDate=document.getElementById('BtDegustationDate');
+ const modal=Boolean(panel&&slot&&typeof booking.showModal==='function');
+ let opener;
+ if(modal){
+  for(const trigger of triggers){trigger.setAttribute('aria-haspopup','dialog');trigger.setAttribute('aria-controls','BtDegustationDialog');}
+  booking.querySelector('[data-bt-degu-close]')?.addEventListener('click',()=>booking.close());
+  booking.addEventListener('close',()=>{request.append(panel);opener?.focus({preventScroll:true});opener=undefined;});
+ }
+ const show=(trigger,fromLink)=>{
+  if(!request)return;
+  if(modal){
+   if(booking.open)return;
+   opener=trigger;slot.append(panel);booking.showModal();chosenDate?.focus({preventScroll:true});return;
+  }
+  request.open=true;
+  if(fromLink)request.scrollIntoView({block:'nearest',behavior:'instant'});
+  if(fromLink)chosenDate?.focus({preventScroll:true});
+ };
+ for(const trigger of triggers)trigger.addEventListener('click',event=>{
+  if(!request)return;
+  event.preventDefault();show(trigger,true);
  });
- if(location.hash==='#BtDegustationRequest')show();
+ if(location.hash==='#BtDegustationRequest'&&request)request.open=true;
  const labels=document.querySelector('[data-bt-labels]');
  const dialog=document.querySelector('[data-bt-label-dialog]');
  if(labels&&typeof dialog?.showModal==='function'){

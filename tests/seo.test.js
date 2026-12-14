@@ -55,6 +55,10 @@ test('homepage puts 33 apple varieties first and keeps the shipping band visible
  assert.match(home.html,/Aus 33 Thurgauer Apfelsorten\./);
  assert.match(home.html,/<a class="bt-degu-request-link" href="#BtDegustationRequest">Degustation anfragen/);
  assert.match(home.html,/<details class="bt-degu-request" id="BtDegustationRequest">/);
+ assert.match(home.html,/<dialog id="BtDegustationDialog"/);
+ assert.ok(home.html.indexOf('id="BtDegustationDate"')<home.html.indexOf('id="BtDegustationPeople"'));
+ assert.match(home.html,/id="BtDegustationDate" name="date" type="date"/);
+ assert.equal((home.html.match(/href="#BtDegustationRequest"/g)||[]).length,2);
  const contact=await get('/kontakt');
  assert.doesNotMatch(contact.html,/<div class="announcement" data-nosnippet>/);
 }));
