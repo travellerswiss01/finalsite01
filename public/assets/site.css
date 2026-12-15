@@ -223,3 +223,48 @@
 /* Match the homepage purchase color without changing other actions. */
 .product-detail--apfelbalsamico .product-form button[data-purchase-label]{background:#244532;color:#fff;border-radius:5px}
 .product-detail--apfelbalsamico .product-form button[data-purchase-label]:hover:not(:disabled){background:#19372a}
+
+/* Gift basket detail pages: keep the purchase control visually aligned with Biottos. */
+.product-detail--gift-basket .product-form button[data-purchase-label] {
+  background: #244532;
+  color: #fff;
+  border-radius: 5px;
+}
+.product-detail--gift-basket .product-form button[data-purchase-label]:hover:not(:disabled) {
+  background: #19372a;
+}
+.product-detail--gift-basket .bt-product-further {
+  border-block: 1px solid #ded8cd;
+}
+.product-detail--gift-basket .bt-product-further > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  padding: 8px 0;
+  list-style: none;
+  cursor: pointer;
+  color: #244532;
+  font-weight: 600;
+}
+.product-detail--gift-basket .bt-product-further > summary::-webkit-details-marker { display: none; }
+.product-detail--gift-basket .bt-product-further > summary::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  margin-right: 4px;
+  flex: none;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+.product-detail--gift-basket .bt-product-further[open] > summary::after {
+  transform: rotate(225deg);
+}
+.product-detail--gift-basket .bt-product-further > summary:focus-visible,
+.product-detail--gift-basket .product-form button[data-purchase-label]:focus-visible {
+  outline: 2px solid #244532;
+  outline-offset: 3px;
+}
+.product-detail--gift-basket .bt-product-further > p { margin: 0 0 12px; }
