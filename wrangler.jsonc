@@ -7,7 +7,7 @@
     "enable_nodejs_http_server_modules"
   ],
   "build": {
-    "command": "node scripts/build-worker-assets.js"
+    "command": "node scripts/check-cards.js --live && node --test tests/product-card.test.js && node scripts/build-worker-assets.js"
   },
   "assets": {
     "directory": "./public",

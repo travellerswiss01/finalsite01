@@ -40,16 +40,6 @@
 .academy .ac-product-section,.academy .ac-section { margin-top: clamp(2.6rem, 6.8vw, 6rem); }
 .academy .ac-section-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1.3rem; padding-bottom: .7rem; border-bottom: 1px solid var(--ac-rule); margin-bottom: 1.4rem; }
 .academy .ac-section-heading h2 { margin: 0; }
-.academy .ac-product-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 1.6rem; }
-.academy .ac-product { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
-.academy .ac-product-photo { display: block; width: 100%; background: var(--ac-ivory); border-bottom: 1px solid var(--ac-rule); }
-.academy .ac-product-photo img { width: 100%; aspect-ratio: 1 / 1; object-fit: contain; }
-.academy .ac-product h3 { margin: 1rem 0 .5rem; }
-.academy .ac-product p { margin-bottom: .9rem; font-size: .94rem; color: var(--ac-muted); }
-.academy .ac-variants { display: grid; gap: .35rem; width: 100%; margin: auto 0 .7rem; padding: 0; list-style: none; }
-.academy .ac-variants .form-error { margin: .25rem 0; color: #941c20; }
-.academy .ac-variants .button { width: 100%; min-height: 2.7rem; justify-content: flex-start; gap: .5rem; border: 1px solid var(--ac-rule); border-radius: 0; padding: .5rem .65rem; background: var(--ac-ivory); color: var(--ac-ink); font-size: .88rem; }
-.academy .ac-variants .button:hover { background: var(--ac-moss); border-color: var(--ac-ink); }
 .academy .ac-textlink { font-size: .94rem; text-decoration: underline; text-underline-offset: .2em; }
 .academy .ac-textlink .icon { margin-left: .13rem; }
 .academy .ac-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1.15rem; }
@@ -141,18 +131,12 @@
 .academy .academy-diary-actions button { min-height: 2.75rem; color: var(--ac-ink); background: var(--ac-ivory); border: 1px solid var(--ac-rule); padding: .4rem .75rem; }
 .academy .academy-diary-entry dd { white-space: pre-wrap; }
 
-@media (max-width: 1000px) {
-  .academy .ac-product-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-}
-
 @media (max-width: 650px) {
   .academy .ac-wrap,.academy .ac-nav ul { width: calc(100% - 2rem); }
   .academy .ac-nav ul { gap: 0 .9rem; }
   .academy .ac-nav a { padding-block: .48rem; }
   .academy .ac-hero,.academy .ac-explore,.academy .ac-manufacture,.academy .ac-index { grid-template-columns: 1fr; }
-  .academy .ac-product-grid,.academy .ac-form-grid,.academy .ac-finder { gap: 1rem .7rem; }
-  .academy .ac-product h3 { overflow-wrap: anywhere; }
-  .academy .ac-result .ac-product-grid { grid-template-columns: 1fr; }
+  .academy .ac-form-grid,.academy .ac-finder { gap: 1rem .7rem; }
   .academy .ac-history-controls,.academy .ac-definitions,.academy .ac-aroma-families { grid-template-columns: 1fr; }
   .academy .ac-region-list { columns: 1; }
   .academy .ac-map-controls label { max-width: none; }

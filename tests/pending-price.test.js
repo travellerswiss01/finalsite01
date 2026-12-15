@@ -15,7 +15,8 @@ test('unpriced products remain visible with an inquiry link and no zero price or
 });
 test('pending variants do not lower the listed price or appear as free structured offers',()=>{
  const mixed={...normalizedProduct,variants:[pendingVariant,normalizedProduct.variants[0]]};
- assert.match(card(mixed),/Ab CHF 8\.50/);
+ assert.match(card(mixed),/data-price aria-live="polite">CHF 8\.50</);
+ assert.doesNotMatch(card(mixed),/CHF 0\.00|<option [^>]*data-price-pending="true"[^>]*selected/);
  assert.match(card(mixed),/data-price-pending="true"/);
  const html=shell('',{product:mixed});
  const schemas=[...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map(m=>JSON.parse(m[1]));

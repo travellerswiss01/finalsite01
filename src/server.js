@@ -12,7 +12,7 @@ import {hasPrice} from './pricing.js';
 import {academyDiaryPath,academyPage,academyPath,academyRoutes,academySeeds,matchAcademy} from './academy/view.js';
 import {mergeAcademyContent} from './academy/content.js';
 
-const types={'.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.ico':'image/x-icon'};
+const types={'.woff2':'font/woff2','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.ico':'image/x-icon'};
 const pageRoutes=new Set(['/','/sortiment','/saisonales','/geschenkkoerbe','/suche','/geschenk-konfigurator','/garten','/kochservice','/kontakt','/firmengeschenke','/ueber-uns','/warenkorb']);
 const COOKIE='biottos_cart';
 const emptyCart={totalQuantity:0,lines:{nodes:[],pageInfo:{hasNextPage:false}},cost:{subtotalAmount:{amount:'0',currencyCode:'CHF'},totalAmount:{amount:'0',currencyCode:'CHF'}},checkoutUrl:null};
@@ -266,7 +266,7 @@ export function createApp({store=createStorefront(),origin=process.env.PUBLIC_OR
    if(article){
     let products=[];
     if(req.method==='GET'&&article.purchase?.length){try{products=await store.catalog();}catch{ /* Product links remain usable as a fallback. */ }}
-    const content=view.shell(articlePage(article,view.articlePurchase(article.purchase,products)),{path:pathname,title:article.title,description:plainText(article.summary),article,origin:publicOrigin});
+    const content=view.shell(articlePage(article,view.articlePurchase(article.purchase,products),products),{path:pathname,title:article.title,description:plainText(article.summary),article,origin:publicOrigin});
     res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'});res.end(req.method==='HEAD'?undefined:content);return;
    }
    const productHandle=pathname.match(/^\/(?:produkte|products)\/([^/]+)\/?$/)?.[1];

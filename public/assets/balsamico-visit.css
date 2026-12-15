@@ -36,7 +36,6 @@
 .bt-home-choices{display:flex;flex-wrap:wrap;gap:8px 14px;padding-block:16px}
 .bt-home-choices a{display:inline-flex;gap:8px;align-items:center;justify-content:space-between;min-height:44px;padding:6px 11px;border-bottom:1px solid #cfc4af;color:#244532;font-weight:650;text-decoration:none}
 .bt-home-choices a:hover,.bt-home-choices a:focus-visible{background:#f6f0e5}
-.featured[aria-label="Geschenkideen"] .product-card{border-color:#d9cebc}
 .bt-firm-link{padding-top:12px}
 .bt-lucia-home{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:28px;margin-block:28px;padding-block:24px;border-block:1px solid #d9cebc}
 .bt-lucia-home h2{margin-bottom:10px}
@@ -176,24 +175,6 @@
 .gift-builder-page .gift-message{margin-block:0 13px;padding:10px 14px}
 .gift-builder-page .gift-message summary{cursor:pointer;min-height:38px;font-weight:700;color:#244532}
 .gift-builder-page .gift-message summary span{font-weight:400;font-size:.85em}
-.gift-builder-page .gift-builder-grid{gap:9px}
-.gift-builder-page .gift-builder-item{grid-template-columns:clamp(62px,16vw,88px) minmax(0,1fr) 46px;gap:8px 11px;padding:10px 9px 10px 11px;border-radius:7px;align-items:center}
-.gift-builder-page .gift-builder-image{grid-column:1;grid-row:1;align-self:start}
-.gift-builder-page .gift-builder-details{grid-column:2;grid-row:1}
-.gift-builder-page .gift-builder-choice{grid-column:3;grid-row:1;position:relative;align-self:start}
-.gift-builder-page .gift-builder-choice input{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
-.gift-builder-page .gift-builder-choice label{display:grid;place-items:center;width:44px;height:44px;border:1px solid #b8c2b7;border-radius:7px;background:#f3f5ef;color:#244532;cursor:pointer}
-.gift-builder-page .gift-builder-choice label span{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
-.gift-builder-page .gift-builder-choice label:before{content:"+";font-size:1.58rem;line-height:1;font-weight:500}
-.gift-builder-page .gift-builder-choice input:checked+label{border-color:#244532;background:#244532;color:white}
-.gift-builder-page .gift-builder-choice input:checked+label:before{content:"✓";font-size:1.15rem}
-.gift-builder-page .gift-builder-choice input:disabled+label{cursor:default;background:#f3f1eb;color:#695f52}
-.gift-builder-page .gift-builder-choice input:disabled+label:before{content:"–"}
-.gift-builder-page .gift-builder-choice input:focus-visible+label{outline:2px solid #244532;outline-offset:3px}
-.gift-builder-page .gift-builder-type{display:none}
-.gift-builder-page .gift-builder-price{margin:0;font-size:.9rem}
-.gift-builder-page .gift-builder-item:not(:has([data-gift-select]:checked)) .gift-builder-selection{display:none}
-.gift-builder-page .gift-builder-item:has([data-gift-select]:checked){border-color:#95a995;background:#fdfcf7}
 .gift-builder-page .gift-builder-summary{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:7px;padding:8px 10px max(8px,env(safe-area-inset-bottom));margin-inline:0}
 .gift-builder-page .gift-builder-summary .button{min-height:44px;min-width:0;max-width:none;background:#244532;color:#fff}
 .gift-builder-page .gift-builder-summary .button:disabled{background:#dfded5;color:#4d554b;opacity:1}
@@ -201,11 +182,9 @@
 .gift-builder-page .gift-builder-total strong{font-size:1.08rem;color:#244532;line-height:1.25}
 @media(max-width:749px){.gift-builder-page .gift-builder-summary .button{width:auto;font-size:.83rem;padding-inline:10px}}
 .gift-builder-page [data-gift-available="true"]{cursor:pointer;transition:background-color 140ms ease-out,border-color 140ms ease-out}
-.gift-builder-page .gift-builder-choice label{transition:background-color 140ms ease-out,transform 140ms ease-out}
-.gift-builder-page .gift-builder-choice input:checked+label:before{animation:bt-gift-confirm 150ms ease-out both}
 .gift-item-details-link{display:inline-block;padding-block:8px;color:#244532;font-size:.8rem;text-decoration:underline}
 @keyframes bt-gift-confirm{from{transform:scale(.72);opacity:.5}to{transform:scale(1);opacity:1}}
-@media(prefers-reduced-motion:reduce){.gift-builder-page [data-gift-available="true"],.gift-builder-page .gift-builder-choice label{transition:none}.gift-builder-page .gift-builder-choice input:checked+label:before{animation:none}}
+@media(prefers-reduced-motion:reduce){.gift-builder-page [data-gift-available="true"]{transition:none}}
 .bt-product-availability{margin:5px 0 12px;font-size:.9rem;color:#294635;line-height:1.45}
 .bt-product-availability [data-bt-stock]{font-weight:700;display:block}
 .bt-product-availability [data-bt-pickup]{display:block}
@@ -261,7 +240,6 @@
 .bt-choerbli-contents summary{cursor:pointer;font-weight:650;min-height:44px;padding-block:11px}
 .bt-choerbli-contents[open] summary{margin-bottom:4px}
 .bt-choerbli-contents+.bt-choerbli-actions{margin-top:6px}
-
 
 /* Keep the original files; align each visible bottle from its own image bounds. */
 .bt-degu-wrap:has(+.bt-vinegar-near-hero){padding-bottom:clamp(12px,1.8vw,24px)}

@@ -1,0 +1,11 @@
+# Verbindliche Regeln für Biottos Lädeli
+
+Diese Vorgaben gelten im ganzen Repository für Codex, ChatGPT, Asa, Biottos Marketing Engine und weitere Mitwirkende, die hier arbeiten. Bei externen Systemen muss der Export durch dieselbe Prüfung laufen. Diese Datei kann fremde Dienste nicht technisch steuern.
+
+1. Vor Änderungen `git status`, den aktuellen Stand von `cloudflare-biottos` und `DESIGN.md` prüfen. Fremde Arbeit erhalten. Keine parallele Bearbeitung derselben Dateien.
+2. Der freigegebene Entwurf heisst B. Produktkarten über `card` aus `src/render.js` erzeugen. Für das Journal nur `purchase` einsetzen. Keine Kaufbuttons in Artikeltext, eigene Produkttemplates, Inline-Stile, roten Verkaufsaktionen, Kartenrahmen oder eigenen Preislisten ergänzen.
+3. Gemeinsame Styles und Tokens ausschliesslich in `public/assets/product-card.css` ändern. Den lokalen Font mit OFL-Lizenz ausliefern. Katalog, Titel, Preise, Varianten, Verfügbarkeit und Originalbilder aus Shopify verwenden. Das ausgewählte Produkt muss zu URL, Bildhinweis, CHF-Preis und übermittelter ID passen.
+4. Produktnamen und Fotos zugänglich lassen. Fokus, Tastatursteuerung, reduzierte Bewegung, Fehlermeldungen, Links und Kaufmöglichkeiten prüfen. Vorhandene Checkout-, SEO- und Lagerlogik erhalten.
+5. Vor dem Zusammenführen `npm run check`, `npm test` und `npm run check:cards` ausführen. Die letzte Prüfung liest den Shopify-Katalog. Bei Fehlern anhalten, Ursache beheben und erneut prüfen. Keine Ausnahmen durch Entfernen von Tests schaffen.
+6. Mit `npm run preview:cards` eine lokale Vorschau starten. `python scripts/check-card-layout.py http://127.0.0.1:PORT test-results/cards` nutzt Python und Playwright mit Chromium. PORT durch den ausgegebenen Port ersetzen. 320, 360, 390, 430, 768 und 1440 px prüfen. Bei einer Änderung an der Kauflogik einen isolierten Warenkorb prüfen und leeren. Keine Bestellung auslösen.
+7. Der Worker-Build prüft Kartenquellen, Katalog und Regressionstests vor dem Asset-Build. Ein Fehlschlag stoppt diesen Build. Vor jeder Publikation den aktuellen Stand neu prüfen, Nachweise sichern und die ausdrückliche Veröffentlichungsfreigabe abwarten. Kein Push auf eine automatisiert veröffentlichende Branch ohne Freigabe. Keine kostenpflichtigen Dienste, Tarifänderungen, Preisänderungen oder Bestandsänderungen.

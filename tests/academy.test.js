@@ -47,7 +47,8 @@ test('the academy renders canonicals, crawled entries, live Shopify variants and
   const homeHtml = await home.text();
   assert.match(homeHtml,/Apfelbalsamico im Test/);
   assert.match(homeHtml,/CHF 9\.99/);
-  assert.match(homeHtml,/name="id" type="hidden" value="1"/);
+  assert.match(homeHtml,/<option value="1"[^>]*data-available="true"[^>]*selected/);
+  assert.doesNotMatch(homeHtml,/<option value="[23]"[^>]*(?:data-available="true"|selected)/);
   assert.doesNotMatch(homeHtml,/name="id" type="hidden" value="[23]"|CHF 0\.00/);
   assert.doesNotMatch(home.headers.get('content-security-policy'),/blob:/);
   assert.match((await get('/essigakademie/degustationsbuch')).headers.get('content-security-policy'),/img-src 'self' blob:/);

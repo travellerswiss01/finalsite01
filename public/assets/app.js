@@ -249,7 +249,7 @@ if(giftForm){
    if(isSelected){
     chosen++;
     const variant=selectedVariant(item);
-    if(control.tagName==='INPUT'){control.dataset.price=variant.dataset.price;control.dataset.currency=variant.dataset.currency;}
+    updateCardVariant(item,variant);
     item.querySelector('[data-gift-price]').textContent=money({amount:variant.dataset.price,currencyCode:variant.dataset.currency});
     total+=Number(variant.dataset.price)*Number(quantity.value||1);
    }
@@ -383,10 +383,66 @@ document.addEventListener('focusin',e=>{
 document.addEventListener('focusout',e=>{
  if(e.target.matches('[data-cart-quantity]')&&editingQuantities.has(e.target))editQuantity(e.target,true);
 });
+// Sync every representation of the selection, including links used before checkout.
+function updateCardVariant(root,option){
+ const data=option.dataset;
+ const id=option.value.split('/').pop();
+ if(root.dataset.selection===id)return;
+ root.dataset.selection=id;
+ const pack=root.querySelector('[data-pack]');
+ if(pack)pack.textContent=data.title||'Variante';
+ for(const anchor of root.querySelectorAll('[data-pc-link]')){
+  const url=new URL(anchor.href);
+  url.searchParams.set('variant',id);
+  anchor.href=url.pathname+url.search;
+ }
+ const photo=root.querySelector('[data-photo]');
+ const img=photo?.querySelector('img');
+ if(img&&data.image){
+  const source=new URL(data.image);
+  photo.href=source.href;
+  const resized=width=>{source.searchParams.set('width',width);return source.href;};
+  img.srcset=[320,600,900,1200].map(w=>`${resized(w)} ${w}w`).join(', ');
+  img.src=resized(600);
+  img.alt=data.alt||img.alt;
+ }
+ const note=root.querySelector('[data-card-image-note]');
+ const text=data.imageNote?.startsWith('Abgebildet:')?data.imageNote:'';
+ if(note){note.hidden=!text;note.textContent=text;}
+}
+
+let photoDialog;
+document.addEventListener('click',e=>{
+ const link=e.target.closest('[data-photo]');
+ if(!link||e.ctrlKey||e.shiftKey||e.metaKey||e.altKey||e.button!==0||!window.HTMLDialogElement)return;
+ e.preventDefault();
+ if(!photoDialog){
+  photoDialog=document.createElement('dialog');
+  photoDialog.className='pc-lightbox';
+  photoDialog.setAttribute('aria-labelledby','PhotoCaption');
+  const close=document.createElement('button');
+  close.type='button';close.textContent='×';close.setAttribute('aria-label','Foto schliessen');
+  close.addEventListener('click',()=>photoDialog.close());
+  const caption=document.createElement('p');caption.id='PhotoCaption';
+  photoDialog.append(close,document.createElement('img'),caption);
+  photoDialog.addEventListener('click',event=>{if(event.target===photoDialog)photoDialog.close();});
+  document.body.append(photoDialog);
+ }
+ const photo=photoDialog.querySelector('img');
+ photo.src=link.href;
+ photo.alt=link.querySelector('img').alt;
+ photoDialog.querySelector('p').textContent=photo.alt;
+ photoDialog.showModal();
+});
+
 document.addEventListener('change',e=>{
  if(e.target.matches('[data-cart-quantity]'))editQuantity(e.target,true);
  if(e.target.matches('[data-variant-select]')){
-  const option=e.target.selectedOptions[0];const root=e.target.closest('.imagefilm-shop')||e.target.closest('.product-detail')||e.target.closest('.product-card');root.querySelector('[data-price]').textContent=option.dataset.price;
+  const option=e.target.selectedOptions[0];const card=e.target.closest('.product-card');const root=card||e.target.closest('.product-detail');
+  if(!root)return;
+  root.querySelector('[data-price]').textContent=option.dataset.price;
+  if(card)updateCardVariant(root,option);
+
   root.querySelector('.bt-choerbli-contents')?.querySelectorAll('[data-set-variant]').forEach(list=>{list.hidden=list.dataset.setVariant!==option.value;});
   const gallery=root.querySelector('[data-product-gallery]');
   if(gallery){
@@ -399,9 +455,9 @@ document.addEventListener('change',e=>{
    const thumb=matching||thumbs.find(item=>item.dataset.galleryImage===option.dataset.image)||thumbs[0];
    if(thumb) showGalleryPhoto(gallery,thumb);
   }
-  else{const image=root.querySelector('.detail-main-image,.product-image img,.imagefilm-product');if(image&&option.dataset.image){image.removeAttribute('srcset');image.src=option.dataset.image;image.alt=option.dataset.alt||image.alt;} const note=root.querySelector('[data-card-image-note]');if(note){note.textContent=option.dataset.imageNote||'';note.hidden=!note.textContent;}}
+  else if(!card){const image=root.querySelector('.detail-main-image');if(image&&option.dataset.image){image.removeAttribute('srcset');image.src=option.dataset.image;image.alt=option.dataset.alt||image.alt;} const note=root.querySelector('[data-card-image-note]');if(note){note.textContent=option.dataset.imageNote||'';note.hidden=!note.textContent;}}
   const button=e.target.closest('form').querySelector('button[type="submit"]');
-  if(button){button.disabled=option.dataset.available!=='true';button.textContent=option.dataset.pricePending==='true'?'Preis folgt':button.disabled?'Ausverkauft':button.dataset.purchaseLabel||'In den Warenkorb';}
+  if(button){button.disabled=option.dataset.available!=='true';const caption=card?button.querySelector('[data-buy-text]'):button;caption.textContent=option.dataset.pricePending==='true'?'Preis folgt':button.disabled?'Ausverkauft':button.dataset.purchaseLabel||'In den Warenkorb';}
   const stock=root.querySelector('[data-bt-stock]'),pickup=root.querySelector('[data-bt-pickup]');
   if(stock)stock.textContent=option.dataset.pricePending==='true'?'Preis folgt':option.dataset.available==='true'?'Verfügbar':'Ausverkauft';
   if(pickup)pickup.hidden=option.dataset.available!=='true';

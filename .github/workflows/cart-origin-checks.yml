@@ -4,9 +4,11 @@ on:
     branches:
       - codex/mockup-homepage
       - main
+      - cloudflare-biottos
   push:
     branches:
       - main
+      - cloudflare-biottos
 permissions:
   contents: read
 jobs:

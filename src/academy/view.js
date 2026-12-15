@@ -3,9 +3,7 @@ import regionalData from './regions.json' with {type:'json'};
 import profiles from './profiles.json' with {type:'json'};
 import {articles,articleUrl,plainText} from '../blog.js';
 import {PRESS_PATH,pressReports} from '../discovery-pages.js';
-import {buyForm,escape,icon,image,productUrl,variantPrice} from '../render.js';
-import {variantTitle} from '../gallery.js';
-import {isPurchasable} from '../pricing.js';
+import {card,escape,icon} from '../render.js';
 import {diary,finder,tasteAtlas} from './tools.js';
 
 export const academyPath = '/essigakademie';
@@ -49,16 +47,7 @@ function productCards(handles,products,heading='Passend aus dem Lädeli') {
   const catalog = new Map(products.map(p=>[p.handle,p]));
   const matched = [...new Set(handles)].map(handle=>catalog.get(handle)).filter(Boolean);
   if (!matched.length) return '';
-  return `<section class="ac-product-section"><div class="ac-section-heading"><h2>${escape(heading)}</h2>${link('/sortiment?kategorie=Essig%20%26%20Balsamico','Essig im Sortiment')}</div><div class="ac-product-grid">${matched.map(p=>{
-    const sorted = [...p.variants].filter(isPurchasable).sort((a,b)=>Number(a.price.amount)-Number(b.price.amount));
-    return `<article class="ac-product"><a class="ac-product-photo" href="${productUrl(p)}">${image(p.featuredImage,{title:p.title,width:600,sizes:'(max-width: 600px) 44vw, 265px'})}</a>
-      <h3><a href="${productUrl(p)}">${escape(p.title)}</a></h3><p>${escape(productNotes[p.handle]||p.description)}</p>
-      ${sorted.length?`<ul class="ac-variants" aria-label="Bestellbare Varianten von ${escape(p.title)}">${sorted.map(v=>{
-        const label = `${variantTitle(p,v)} · ${variantPrice(v)}`;
-        return `<li>${buyForm({...p,variants:[v],availableForSale:true},{buttonText:label,buttonAriaLabel:`${label} – ${p.title} in den Warenkorb`})}</li>`;
-      }).join('')}</ul>`:'<p class="ac-muted">Zurzeit keine Variante online bestellbar.</p>'}
-      ${link(productUrl(p),'Produktdetails')}</article>`;
-  }).join('')}</div></section>`;
+  return `<section class="ac-product-section"><div class="ac-section-heading"><h2>${escape(heading)}</h2>${link('/sortiment?kategorie=Essig%20%26%20Balsamico','Essig im Sortiment')}</div><div class="pc-grid">${matched.map(p=>card(p,{context:'akademie',heading:3,copy:productNotes[p.handle]||p.description})).join('')}</div></section>`;
 }
 
 function deck(kicker,title,intro) {
