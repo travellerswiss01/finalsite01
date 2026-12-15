@@ -36,6 +36,9 @@ audit=r"""() => {
   const c=getComputedStyle(card)
   const btn=card.querySelector('.pc-buy,.pc-choice label')
   const img=card.querySelector('.pc-media img')
+  const panel=card.closest('details.discovery-choice')
+  if(panel&&!panel.open)continue
+  if(panel)check(card.checkVisibility()&&root.height>0,handle+' hidden panel card')
   check(root.width>=125,handle+' narrow '+root.width)
   check(c.borderTopWidth==='0px'&&c.boxShadow==='none',handle+' frame')
   check(a&&getComputedStyle(a).textDecorationLine==='none',handle+' link decoration')
@@ -59,7 +62,7 @@ audit=r"""() => {
  }
  return {count:cards.length,errors,urls,domMs:Math.round(performance.getEntriesByType('navigation')[0].domContentLoadedEventEnd)}
 }"""
-results={'cases':[],'errors':[],'links':{},'variants':[]}
+results={'cases':[],'panels':[],'errors':[],'links':{},'variants':[]}
 targets=set()
 def check(ok,label):
  if not ok:results['errors'].append(label)
@@ -113,7 +116,7 @@ with sync_playwright() as pw:
    p.set_viewport_size({'width':1440,'height':900})
    r=p.goto(base+path,wait_until='domcontentloaded',timeout=24000)
    check(r.status==200,path+' '+str(r.status))
-   p.evaluate("""() => {document.querySelectorAll('details.discovery-choice').forEach(e=>e.open=true);document.querySelectorAll('.pc-photo img').forEach(e=>e.loading='eager')}""")
+   p.evaluate("""() => {document.querySelectorAll('.pc-photo img').forEach(e=>e.loading='eager')}""")
    p.evaluate("document.fonts.ready")
    for w in widths:
     p.set_viewport_size({'width':w,'height':900})
@@ -122,6 +125,18 @@ with sync_playwright() as pw:
     row=p.evaluate(audit)
     targets.update(row.pop('urls'))
     for err in row.pop('errors'):check(False,f'{path} {w}: {err}')
+    if path=='/':
+     # Named details form an exclusive group. Inspect each panel while it is open.
+     panels=p.locator('details.discovery-choice').all()
+     check(len(panels)>=6,'missing discovery panels')
+     for panel in reversed(panels):
+      panel.evaluate('e=>e.open=true')
+      tile=panel.locator('article[data-card]')
+      check(tile.is_visible(),f'{w} hidden choice')
+      result=p.evaluate(audit)
+      targets.update(result['urls'])
+      for err in result['errors']:check(False,f'panel {w}: {err}')
+      results['panels'].append({'width':w,'name':tile.get_attribute('data-layout')})
     if path in blog:
      expected=len(next(a['purchase'] for a in articles if a['handle']==path.split('/')[-1]))
      check(row['count']==expected,path+' missing cards')
