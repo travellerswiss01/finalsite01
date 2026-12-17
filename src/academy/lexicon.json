@@ -1,6 +1,38 @@
 {
   "lexicon": [
     {
+      "slug": "apfelbalsamico",
+      "title": "Was ist Apfelbalsamico?",
+      "intro": "Bei Biottos Lädeli kommen zwei Zutaten zusammen. Der Apfelessig bringt die Säure, der Apfeldicksaft die Süsse. Wie viel davon im fertigen Gericht auffällt, hängt auch von den anderen Zutaten ab.",
+      "sections": [
+        {
+          "title": "Was bedeutet «drei Jahre gereift» bei Biottos?",
+          "text": "Die drei Jahre beziehen sich auf den Thurgauer Apfelessig. Erst nach der Reifezeit wird er mit Apfeldicksaft zum Apfelbalsamico verarbeitet. Bei einer anderen Flasche lohnt sich ein Blick auf die Zutaten und die Angaben des Herstellers."
+        },
+        {
+          "title": "Ein Vergleich mit zwei Apfelschnitzen",
+          "text": "Schneide zwei Schnitze aus demselben Apfel. Gib auf den ersten einen Tropfen Apfelessig, auf den zweiten einen Tropfen Apfelbalsamico. Bei welchem Bissen tritt die Säure zuerst hervor? Bei welchem bleibt der Apfel länger im Vordergrund? Mit dem gleichen Versuch kannst du auch entscheiden, welche Flasche besser zu deinem Käse passt."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Biottos Lädeli · Apfelbalsamico",
+          "url": "/produkte/apfelbalsamico",
+          "type": "Produktangaben"
+        }
+      ],
+      "updated": "2026-12-17",
+      "related": [
+        "apfelessig",
+        "balsamico",
+        "sensorische-beurteilung"
+      ],
+      "products": [
+        "apfelbalsamico",
+        "apfelessig"
+      ]
+    },
+    {
       "slug": "was-ist-essig",
       "title": "Was ist Essig?",
       "intro": "Gärungsessig entsteht, wenn Essigsäurebakterien Alkohol in Essigsäure umwandeln. Für Obstessig vergären Hefen zuerst den Zucker der Frucht zu Alkohol. Die zweite Umwandlung gibt dem Essig seine charakteristische Säure.",
