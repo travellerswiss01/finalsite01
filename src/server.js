@@ -12,7 +12,7 @@ import {hasPrice} from './pricing.js';
 import {academyDiaryPath,academyPage,academyPath,academyRoutes,academySeeds,matchAcademy} from './academy/view.js';
 import {mergeAcademyContent} from './academy/content.js';
 
-const types={'.woff2':'font/woff2','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.ico':'image/x-icon'};
+const types={'.woff2':'font/woff2','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.ico':'image/x-icon','.webmanifest':'application/manifest+json'};
 const pageRoutes=new Set(['/','/sortiment','/saisonales','/geschenkkoerbe','/suche','/geschenk-konfigurator','/garten','/kochservice','/kontakt','/firmengeschenke','/ueber-uns','/warenkorb']);
 const COOKIE='biottos_cart';
 const emptyCart={totalQuantity:0,lines:{nodes:[],pageInfo:{hasNextPage:false}},cost:{subtotalAmount:{amount:'0',currencyCode:'CHF'},totalAmount:{amount:'0',currencyCode:'CHF'}},checkoutUrl:null};
@@ -95,7 +95,7 @@ export function createApp({store=createStorefront(),origin=process.env.PUBLIC_OR
   const publicOrigin=new URL(origin||requestOrigin).origin;
   const secure=requestOrigin.startsWith('https://');
   try {
-   if(pathname.startsWith('/assets/')){
+   if(pathname==='/favicon.ico'||pathname.startsWith('/assets/')){
     if(req.method!=='GET'&&req.method!=='HEAD'){sendJson(res,405,{error:'Methode nicht erlaubt.'});return;}
     const publicDir=path.resolve(fileURLToPath(new URL('../public/',import.meta.url)));
     let decoded;try{decoded=decodeURIComponent(pathname);}catch{throw new StorefrontError('Ungültige Adresse.',400);}

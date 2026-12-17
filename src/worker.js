@@ -20,7 +20,7 @@ export default {
       url.host = productionHost;
       return Response.redirect(url, 301);
     }
-    if (url.pathname.startsWith('/assets/')) {
+    if (url.pathname === '/favicon.ico' || url.pathname.startsWith('/assets/')) {
       if (url.pathname === '/assets/imagefilm.mp4' && request.method === 'GET' && request.headers.has('Range')) {
         return serveVideoRange(request, env.ASSETS, imageFilmSize);
       }
