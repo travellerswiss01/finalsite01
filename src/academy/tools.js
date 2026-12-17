@@ -12,7 +12,9 @@ export function finder(params, products, links, offers) {
   const selection = finderSelection(params);
   const submitted = params.has('gericht-finden');
   const results = submitted && Object.keys(selection).length ? findVinegar(selection) : [];
-  const controls = Object.entries(finderFields).map(([name,{label,options}]) => `
+  const mainFields = ['dish','preference','occasion'];
+  const more = Object.keys(finderFields).filter(key=>!mainFields.includes(key));
+  const controls = names => names.map(name=>[name,finderFields[name]]).map(([name,{label,options}]) => `
     <label>${label}<select name="${name}"><option value="">${name==='dish'?'Bitte wählen':'Offen'}</option>
     ${Object.entries(options).map(([value,text])=>`<option value="${value}"${selection[name]===value?' selected':''}>${text}</option>`).join('')}</select></label>`).join('');
   const [best,...alternatives] = results;
@@ -24,7 +26,7 @@ export function finder(params, products, links, offers) {
     ${offers(['appleBalsamic','pearBalsamic'].includes(best.key)&&(selection.dish==='gift'||selection.occasion==='present')?[...best.products,'balsamico-duo']:best.products,products)}
     ${alternatives.length?`<h3>Alternativen</h3><ul class="ac-alternatives">${alternatives.map(item=>`<li><strong>${item.title}</strong><p>${item.reason}</p>${item.link&&links.has(item.link)?`<a class="ac-textlink" href="${links.get(item.link)}">Lexikoneintrag</a>`:''}</li>`).join('')}</ul>`:''}
   </section>` : submitted?'<p class="ac-muted" role="status">Wähle mindestens ein Kriterium, um eine Empfehlung zu erhalten.</p>':'';
-  return `<form class="ac-form ac-finder" action="#empfehlung" method="get">${controls}<div class="ac-actions"><input type="hidden" name="gericht-finden" value="1">${button('Essig finden')}<a href="/essigakademie/essigfinder">Zurücksetzen</a></div></form>${recommendations}<details class="ac-method"><summary>Wie entstehen die Empfehlungen?</summary><p>Regeln gewichten Verwendung, Hauptzutat und Gericht stärker als persönliche Vorlieben. Beim Würzen von Sushi-Reis bleibt Reisessig die Empfehlung. Die Anwendungshinweise sind kulinarische Richtwerte. Bezugsquellen erscheinen nur für geeignete Essige aus dem veröffentlichten Shop-Sortiment.</p><p><a href="/essigakademie/lexikon">Essigsorten und ihre Quellen nachlesen</a></p></details>`;
+  return `<form class="ac-form ac-finder" action="#empfehlung" method="get">${controls(mainFields)}<details class="bt-more"${more.some(key=>selection[key])?' open':''}><summary>Genauer auswählen</summary><div class="ac-form-grid">${controls(more)}</div></details><div class="ac-actions"><input type="hidden" name="gericht-finden" value="1">${button('Essig finden')}<a href="/essigakademie/essigfinder">Zurücksetzen</a></div></form>${recommendations}<details class="ac-method"><summary>Wie entstehen die Empfehlungen?</summary><p>Regeln gewichten Verwendung, Hauptzutat und Gericht stärker als persönliche Vorlieben. Beim Würzen von Sushi-Reis bleibt Reisessig die Empfehlung. Die Anwendungshinweise sind kulinarische Richtwerte. Bezugsquellen erscheinen nur für geeignete Essige aus dem veröffentlichten Shop-Sortiment.</p><p><a href="/essigakademie/lexikon">Essigsorten und ihre Quellen nachlesen</a></p></details>`;
 }
 
 export function tasteAtlas(params, profiles, products, offers) {

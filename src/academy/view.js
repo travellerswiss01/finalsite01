@@ -1,3 +1,5 @@
+import {pen, facts} from '../engravings.js';
+import {symbols, entries, journey, tasting} from './studio.js';
 import lexiconData from './lexicon.json' with {type:'json'};
 import regionalData from './regions.json' with {type:'json'};
 import profiles from './profiles.json' with {type:'json'};
@@ -21,10 +23,10 @@ const makerUrl = slug => route('manufakturen',slug);
 const sections = {lexikon:'lexicon',magazin:'magazine',weltkarte:'regions',manufakturen:'manufacturers'};
 const productHandles = ['apfelbalsamico','birnen-balsamico','apfelessig','birnenessig','holunderbluten-essig','holunderbluetennessig','esencia-de-manzana','balsamico-duo'];
 const productNotes = {
-  apfelbalsamico:'Apfelessig aus der eigenen Thurgauer Ernte reift drei Jahre. Apfeldicksaft bringt die fruchtige Süsse, etwa zu Käse und Ofengemüse.',
-  'birnen-balsamico':'Vergorener Birnensaft und Birnendicksaft. Laut Hersteller zwei Jahre gereift. Probiere ihn zu mildem Käse oder Birnendesserts.',
-  apfelessig:'Aus der eigenen Thurgauer Ernte, drei Jahre gereift. Seine frische Säure passt zu Vinaigrettes und Marinaden.',
-  'balsamico-duo':'Apfelbalsamico und Birnen-Balsamico in einem Geschenkset. Ideal, um beide am selben Gericht zu probieren.',
+  apfelbalsamico:'Fruchtig-süss zu Hartkäse und Ofengemüse.',
+  'birnen-balsamico':'Zu mildem Käse und Birnendesserts.',
+  apfelessig:'Frische Säure für Vinaigrettes und Marinaden.',
+  'balsamico-duo':'Apfel und Birne im direkten Vergleich.',
 };
 const journalHandles = ['was-in-unserem-apfelbalsamico-steckt','apfelbalsamico-fuenf-ideen'];
 const journal = journalHandles.map(handle=>articles.find(item=>item.handle===handle)).filter(Boolean);
@@ -57,7 +59,7 @@ function deck(kicker,title,intro) {
 function searchList(entries,{base,label,prefill='',productLink=false}) {
   const filtered = entries.filter(item=>searchText(`${item.title||item.name} ${item.intro}`).includes(searchText(prefill)));
   return `<form action="${base}" method="get" class="ac-search"><label>${label}<input type="search" name="q" value="${escape(prefill)}" maxlength="80"></label><button class="ac-secondary" type="submit">Suchen</button>${prefill?`<a href="${base}">Suche zurücksetzen</a>`:''}</form>
-    ${filtered.length?`<div class="ac-index">${filtered.map(item=>`<article><h2><a href="${base}/${encodeURIComponent(item.slug)}">${escape(item.title||item.name)}</a></h2><p>${escape(item.intro)}</p>${productLink?`<small>${escape(item.location)}</small>`:''}</article>`).join('')}</div>`:'<p role="status">Keine passenden Einträge gefunden.</p>'}`;
+    ${filtered.length?`<div class="ac-index">${filtered.map(item=>`<article><h2><a href="${base}/${encodeURIComponent(item.slug)}">${escape(item.title||item.name)}</a></h2><details class="bt-brief"><summary>Kurz erklärt</summary><p>${escape(item.intro)}</p></details>${productLink?`<small>${escape(item.location)}</small>`:''}</article>`).join('')}</div>`:'<p role="status">Keine passenden Einträge gefunden.</p>'}`;
 }
 
 function searchText(value) {
@@ -69,7 +71,7 @@ function sources(entry) {
 }
 
 function feature(entry,crossLinks,extra='') {
-  return `${cover(entry.image)}<div class="ac-reading">${entry.sections.map(section=>`<section><h2>${escape(section.title)}</h2>${section.text.split(/\n\s*\n/).map(text=>`<p>${escape(text)}</p>`).join('')}</section>`).join('')}
+  return `${cover(entry.image)}<div class="ac-reading">${entry.sections.map((section,i)=>`<details class="bt-reading"${i===0?' open':''}><summary><h2>${escape(section.title)}</h2></summary>${section.text.split(/\n\s*\n/).map(text=>`<p>${escape(text)}</p>`).join('')}</details>`).join('')}
     ${extra}${crossLinks.length?`<section class="ac-links"><h2>Weiterlesen</h2><ul>${crossLinks.map(item=>`<li>${link(item.href,item.label)}</li>`).join('')}</ul></section>`:''}${sources(entry)}</div>`;
 }
 
@@ -85,20 +87,23 @@ function mapMarkup(regions) {
 
 function manuscript(products) {
   return `<div class="ac-manufacture">${cover({src:'/assets/biottos-josef-apfel-720.webp',alt:'Josef Zehnder mit einem Apfel in der Hand',credit:'Foto: Biottos Lädeli'},{eager:true})}
-    <div class="ac-reading"><h2>Vom Apfel zum Balsamico</h2><p>Für unseren Apfelbalsamico verwenden wir 33 Thurgauer Apfelsorten. Die Familie Zehnder verbindet rund drei Jahre gereiften Apfelessig aus eigener Ernte mit eingekochtem Süssmost. Die Reifeangabe bezieht sich auf den Apfelessig in der Rezeptur.</p>
+    <div class="ac-reading"><h2>Vom Apfel zum Balsamico</h2>${facts()}<p>Wir verbinden gereiften Apfelessig aus eigener Ernte mit eingekochtem Süssmost.</p>
     <p>${link(articleUrl(journal[0]),'Herstellung im Detail')}</p><h2>Bei uns in Maischhausen</h2><p>Biottos Lädeli liegt an der Hauptstrasse 90 in 8357 Guntershausen bei Aadorf. Bestellungen kannst du im Lädeli abholen. Die Produktseiten zeigen die verfügbaren Gebinde und der Checkout die möglichen Lieferoptionen.</p><p>${link('/kontakt','Kontakt und Abholung')}</p></div></div>
+    ${journey()}
     ${productCards(productHandles,products,'Essig aus der Manufaktur')}
     <section class="ac-section ac-press"><h2>Über uns in der Presse</h2><ul>${pressReports.map(report=>`<li><p class="ac-kicker">${escape(report.outlet)} · ${date(report.date)}</p><h3><a href="${escape(report.url)}">${escape(report.title)}</a></h3></li>`).join('')}</ul>${link(PRESS_PATH,'Alle Medienberichte')}</section>`;
 }
 
 function home(data,products) {
-  return `<div class="ac-hero"><div>${deck('Biottos Lädeli · Thurgau','Essigakademie','Vom Apfel in unserer Mosterei bis zum Reisessig aus Japan. Entdecke, wie Essig entsteht, wie er schmeckt und was er auf dem Teller bewirkt.')}
-    <div class="ac-actions">${link('#aus-dem-laedeli','Unsere Essige entdecken','ac-button')}${link(route('essigfinder'),'Essig fürs Gericht finden')}</div></div>
+  return `<div class="ac-hero"><div>${deck('Biottos Lädeli · Thurgau','Essigakademie','Welcher Essig passt heute auf deinen Teller?')}
+    ${entries()}<div class="bt-quick">${link('#aus-dem-laedeli','Unsere Essige')}${link('#probieren','Mit Sepp probieren')}</div></div>
     ${cover({src:'/assets/presse-apfelkisten.webp',alt:'Frisch geerntete Äpfel in Holzkisten bei Biottos Lädeli',credit:'Apfelernte bei Biottos Lädeli, Thurgau'},{eager:true})}</div>
+    <aside class="bt-discover">${pen('drop')}<div><p class="ac-kicker">Wusstest du schon?</p><p data-fact aria-live="polite">Unser Apfelessig reift rund drei Jahre, bevor wir ihn mit Apfeldicksaft verbinden.</p></div></aside>
+    ${tasting()}
     <div id="aus-dem-laedeli">${productCards(productHandles,products,'Aus unserer Manufaktur')||'<section class="ac-section"><h2>Aus unserer Manufaktur</h2><p>Der Katalog konnte gerade nicht geladen werden.</p><a class="ac-textlink" href="https://biottoslaedeli.myshopify.com/collections/all">Shopify-Sortiment öffnen</a></section>'}</div>
     <section class="ac-explore ac-section"><div><p class="ac-kicker">Geografie und Handwerk</p><h2>Essigtraditionen aus ${data.regions.length} Regionen</h2><p>Von den Obstgärten im Thurgau bis zu den Reifegärten von Kagoshima. Entdecke Rohstoffe, Herstellung und typische Verwendungen.</p>${link(route('weltkarte'),'Essigweltkarte öffnen','ac-button')}</div><ul class="ac-home-regions">${data.regions.map(r=>`<li>${link(regionUrl(r.slug),r.name)}</li>`).join('')}</ul></section>
     <section class="ac-section"><div class="ac-section-heading"><h2>Aus dem Magazin</h2>${link(route('magazin'),'Alle Beiträge')}</div><div class="ac-stories">${data.magazine.slice(0,2).map(article=>`<article><h3>${link(route('magazin',article.slug),article.title)}</h3><p>${escape(article.intro)}</p></article>`).join('')}</div></section>
-    <section class="ac-section ac-workbench"><h2>Probieren und festhalten</h2><ul><li>${link(route('geschmacksatlas'),'Geschmacksprofile vergleichen')}</li><li>${link(route('degustationsbuch'),'Eigene Degustationen festhalten')}</li><li>${link(route('lexikon'),'Im Essiglexikon nachschlagen')}</li></ul></section>`;
+    <section class="ac-section ac-workbench"><h2>Probieren und festhalten</h2><ul><li>${pen('wheel')}${link(route('geschmacksatlas'),'Geschmacksprofile vergleichen')}</li><li>${pen('spoon')}${link(route('degustationsbuch'),'Eigene Degustationen festhalten')}</li><li>${pen('book')}${link(route('lexikon'),'Im Essiglexikon nachschlagen')}</li></ul></section>`;
 }
 
 const pages = {
@@ -150,7 +155,7 @@ export function academyPage({section,entry},params,data,products) {
       case 'degustationsbuch': body=diary(); break;
     }
   }
-  const menu = `<nav class="ac-nav" aria-label="Essigakademie"><ul>${nav.map(([slug,label])=>`<li><a href="${route(slug)}"${slug===section?` aria-current="${entry?'location':'page'}"`:''}>${label}</a></li>`).join('')}</ul></nav>`;
+  const menu = `<details class="bt-menu"><summary>${pen(symbols[section])} ${section?pages[section][0]:'Essigakademie'} <span>Alle Themen</span></summary><nav class="ac-nav" aria-label="Essigakademie"><ul>${nav.map(([slug,label])=>`<li><a href="${route(slug)}"${slug===section?` aria-current="${entry?'location':'page'}"`:''}>${pen(symbols[slug])}${label}</a></li>`).join('')}</ul></nav></details>`;
   const topic = entry?pages[section][0]:'Biottos Essigakademie';
   const content = `<div class="academy">${menu}<div class="ac-wrap">${crumb}${section?deck(topic,title,description):''}${body}</div></div>`;
   const noindex = ['q','gericht-finden','vergleichen','profil'].some(key=>params.has(key));
