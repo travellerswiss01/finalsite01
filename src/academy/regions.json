@@ -6,6 +6,8 @@
       "iso": "CH",
       "lat": 47.47163,
       "lon": 8.92473,
+      "mapPlace": "Maischhausen",
+      "mapNote": "Für unseren Balsamico mischen wir gereiften Apfelessig mit Apfeldicksaft.",
       "intro": "Von Maischhausen im Thurgau aus beginnt die Reise mit Äpfeln und Birnen. Die Ostschweizer Mostkultur liefert den regionalen Kontext für Essig aus Kernobst.",
       "types": ["Fruchtessig", "Balsamessig"],
       "sections": [
@@ -29,6 +31,8 @@
       "iso": "IT",
       "lat": 44.6471,
       "lon": 10.9252,
+      "mapPlace": "Modena",
+      "mapNote": "In Modena reift traditioneller Balsamico in einer Reihe von immer kleineren Holzfässern.",
       "intro": "In der Emilia-Romagna reift traditioneller Balsamico in Fassreihen. Schon ein Blick auf die vollständige Herkunftsbezeichnung verrät, welche Produktspezifikation gilt.",
       "types": ["Balsamessig", "Weinessig"],
       "sections": [
@@ -51,6 +55,8 @@
       "iso": "AT",
       "lat": 47.0047,
       "lon": 15.9281,
+      "mapPlace": "Riegersburg",
+      "mapNote": "Rund um die Riegersburg wachsen die Äpfel für steirischen Balsamessig.",
       "intro": "Rund um Riegersburg verbindet die südöstliche Steiermark Obstbau und Essighandwerk. Am Apfel-Balsamessig lässt sich nachvollziehen, wie stark der Rohstoff eine lokale Spezialität prägt.",
       "types": ["Fruchtessig", "Balsamessig"],
       "sections": [
@@ -73,6 +79,8 @@
       "iso": "FR",
       "lat": 47.9029,
       "lon": 1.9093,
+      "mapPlace": "Orléans",
+      "mapNote": "In Orléans wird Wein langsam zu Essig, während er im Holzfass mit Luft in Berührung kommt.",
       "intro": "Orléans an der Loire steht für einen historischen Weinessigstil. Das Fass gehört hier bereits zur Essigbildung und kann auch für die weitere Reifung eine Rolle spielen.",
       "types": ["Weinessig"],
       "sections": [
@@ -95,6 +103,8 @@
       "iso": "ES",
       "lat": 36.685,
       "lon": -6.126,
+      "mapPlace": "Jerez de la Frontera",
+      "mapNote": "In Andalusien reift Sherryessig in Holzfässern. Dort entwickelt er sein würziges Aroma.",
       "intro": "Im Marco de Jerez in Andalusien entsteht aus regionalem Wein der geschützte Vinagre de Jerez. Die Reifung im Holz ist ein gemeinsamer Nenner seiner unterschiedlichen Stile.",
       "types": ["Weinessig", "Sherryessig"],
       "sections": [
@@ -117,6 +127,8 @@
       "iso": "JP",
       "lat": 31.679,
       "lon": 130.82,
+      "mapPlace": "Kagoshima",
+      "mapNote": "In Kagoshima reift Reisessig unter freiem Himmel in dunklen Keramikkrügen.",
       "intro": "In Kagoshima reift ein bernsteinfarbener Reisessig in Keramikkrügen unter freiem Himmel. Fukuyama und Hayato in Kirishima bilden das Herkunftsgebiet des geschützten Topfessigs.",
       "types": ["Reisessig", "Schwarzessig"],
       "sections": [
@@ -139,6 +151,8 @@
       "iso": "CN",
       "lat": 32.188,
       "lon": 119.425,
+      "mapPlace": "Zhenjiang",
+      "mapNote": "Am Unterlauf des Jangtse entsteht aus Klebreis ein dunkler, aromatischer Essig.",
       "intro": "Zhenjiang in Jiangsu ist für einen dunklen, aromatischen Klebreisessig bekannt. Der Ort steht für einen von mehreren chinesischen Schwarzessigstilen.",
       "types": ["Reisessig", "Schwarzessig"],
       "sections": [
@@ -161,6 +175,8 @@
       "iso": "KR",
       "lat": 37.61,
       "lon": 126.44,
+      "mapPlace": "Ganghwa",
+      "mapNote": "Reis, Gerste oder andere Getreide geben koreanischem Sikcho seinen Geschmack.",
       "intro": "Koreanischer Sikcho umfasst eine grosse Vielfalt. Historische Schriften führen Essige aus Reis, Gerste und weiteren Getreiden auf. Heutige Betriebe interpretieren diese Traditionen unterschiedlich.",
       "types": ["Reisessig", "Getreideessig", "Schwarzessig"],
       "sections": [

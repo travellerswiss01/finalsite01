@@ -1,15 +1,4 @@
 const SVG = 'http://www.w3.org/2000/svg';
-const maxZoom = 8;
-const labelOffsets = {
- CH:[-15, -20], IT:[18, 26], AT:[23, -12], FR:[-25, -7], ES:[-15, 21],
- JP:[17, 24], CN:[-16, 18], KR:[14, -13]
-};
-const oceans = [
- {coordinates:[-48, 4], text:'Atlantik'},
- {coordinates:[-133, 1], text:'Pazifik'},
- {coordinates:[83, -23], text:'Indischer Ozean'}
-];
-
 function svgElement(name, attributes = {}) {
  const element = document.createElementNS(SVG, name);
  for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
@@ -41,271 +30,323 @@ function readRegions(list, map) {
   const name = anchor.dataset.mapName || anchor.querySelector('strong,h2,h3')?.textContent.trim() || anchor.textContent.trim();
   const types = rawTypes.split('|').map(type => type.trim()).filter(Boolean);
   const intro = anchor.dataset.mapIntro || '';
-  const searchable = normalize([name, slug, intro, ...types].join(' '));
+  const {mapPlace:place = '', mapNote:note = ''} = anchor.dataset;
+  const searchable = normalize([name, slug, intro, place, note, ...types].join(' '));
   const valid = lon && lat && coordinates.every(Number.isFinite) && Math.abs(coordinates[0]) <= 180 && Math.abs(coordinates[1]) <= 90;
-  return {anchor, slug, iso, name, types, intro, searchable, point:valid ? projectEqualEarth(...coordinates, map) : null};
+  return {anchor, slug, iso, name, types, intro, place, note, searchable, point:valid ? projectEqualEarth(...coordinates, map) : null};
  });
 }
 
-function popup(stage) {
- const section = document.createElement('div');
- section.className = 'academy-map-popup';
- section.hidden = true;
- const label = document.createElement('strong');
- const details = document.createElement('p');
- const link = document.createElement('a');
- const focus = document.createElement('button');
- focus.type = 'button';
- focus.textContent = 'Auf der Karte zentrieren';
- const actions = document.createElement('div');
- actions.className = 'academy-map-popup-actions';
- actions.append(link, focus);
- section.append(label, details, actions);
- stage.after(section);
- return {section, label, details, link, focus};
-}
+// Projected bounds include room for lettering. The actual places stay at their
+// geographic coordinates. A new region outside these windows opens in the atlas.
+const views = {
+ europa:  {center:[614,115], span:[102,88], codes:['CH','IT','AT','FR','ES'], name:'Europa'},
+ ostasien:{center:[977,153], span:[83,68], codes:['JP','CN','KR'], name:'Ostasien'},
+ welt:    {center:[600,300], span:[1200,600], codes:[], name:'Welt'}
+};
+const directions = {
+ CH:[-18,-56], FR:[-44,34], IT:[30,44], AT:[29,-34], ES:[41,-34],
+ JP:[40,28], CN:[-47,-22], KR:[15,-38], europa:[-64,-10], ostasien:[-40,37]
+};
+const continent = region => Object.keys(views).find(key => views[key].codes.includes(region.iso)) || 'welt';
 
-function addMarker(layer, region) {
- const marker = svgElement('g', {
-  class:'academy-map-marker', role:'button', tabindex:'0',
-  'aria-label':region.name, 'aria-pressed':'false', 'data-map-marker':region.slug
- });
- const [dx, dy] = labelOffsets[region.iso] || [14, -13];
- const line = svgElement('line', {x1:0, y1:0, x2:dx * .78, y2:dy * .78});
- const accessibleHit = svgElement('circle', {r:14, class:'academy-map-marker-hit'});
- const ring = svgElement('circle', {r:8.5, class:'academy-map-marker-ring'});
- const pin = svgElement('circle', {r:4.1, class:'academy-map-marker-pin'});
- const label = svgElement('text', {x:dx, y:dy, 'text-anchor':dx < 0 ? 'end' : 'start', 'dominant-baseline':'central', 'aria-hidden':'true'});
- label.textContent = region.name;
- marker.append(line, accessibleHit, ring, pin, label);
- layer.append(marker);
- return marker;
-}
-
-function renderWorld(svg, map, regionIsos) {
+function renderWorld(svg, map, regions) {
  const layer = svgElement('g', {'aria-hidden':'true'});
  layer.append(svgElement('path', {class:'academy-map-water', d:map.sphere}));
- const land = svgElement('g');
- const pathsByIso = new Map();
- for (const [iso, pathData] of map.countries) {
-  const path = svgElement('path', {d:pathData, class:'academy-map-land'});
-  if (regionIsos.has(iso)) {
-   path.dataset.mapCountry = iso;
-   if (!pathsByIso.has(iso)) pathsByIso.set(iso, []);
-   pathsByIso.get(iso).push(path);
-  }
-  land.append(path);
+ const paths = new Map(), unnamed = [];
+ for (const [iso,d] of map.countries) {
+  const path = svgElement('path', {d, class:'academy-map-land'});
+  layer.append(path);
+  if (!iso) unnamed.push(path);
+  else if (!paths.has(iso)) paths.set(iso,path);
  }
- layer.append(land, svgElement('path', {class:'academy-map-grid', d:map.graticule}));
+ layer.append(svgElement('path', {class:'academy-map-grid', d:map.graticule}));
  svg.append(layer);
- return {layer, pathsByIso};
+ // Some Natural Earth map units, including metropolitan France, have no ISO field.
+ for (const region of regions) {
+  const {iso,point} = region;
+  if (!paths.has(iso) && point) {
+   const path = unnamed.find(p => p.isPointInFill?.(new DOMPoint(...point)));
+   if (path) paths.set(iso,path);
+  }
+  const path = paths.get(iso);
+  if (path) path.dataset.mapCountry = iso;
+ }
+ return {layer, paths};
+}
+
+function addMarker(svg, place, group = false) {
+ const {name, slug} = place;
+ const g = svgElement('g', {
+  class:'academy-map-marker', role:'button', tabindex:'-1',
+  'aria-label':group ? name+' vergrössern' : name,
+  ...(group ? {'data-map-group':slug} : {'data-map-marker':slug,'aria-pressed':'false'})
+ });
+ const stem = svgElement('line');
+ const hit = svgElement('rect', {class:'atlas-hit', height:44, y:-22});
+ const paper = svgElement('rect', {class:'atlas-tag',height:27,y:-13.5,rx:3});
+ const text = svgElement('text', {'text-anchor':'middle', 'aria-hidden':'true',dy:'.345em'});
+ text.textContent = name;
+ const label = svgElement('g');
+ label.append(hit, paper, text);
+ g.append(stem,svgElement('circle',{r:13,class:'atlas-hit'}),
+  svgElement('circle',{r:10,class:'atlas-halo'}),
+  svgElement('circle',{r:5.5,class:'academy-map-marker-pin'}),label);
+ svg.append(g);
+ return {g,stem,hit,paper,text,label,place};
+}
+
+function arrange(items, width, height, inWorld) {
+ const used = [inWorld && matchMedia('(max-width:620px)').matches
+  ? {x:width-50,y:height-28,w:100,h:51} : {x:width-31,y:height-57,w:55,h:103}];
+ if (!inWorld) used.push({x:36,y:41,w:57,h:66});
+ const overlaps = (a,b) => Math.abs(a.x-b.x)<(a.w+b.w)/2+3 && Math.abs(a.y-b.y)<(a.h+b.h)/2+1;
+ for (const item of items) {
+  const {label,stem,w,place,x,y} = item;
+  const [dx,dy] = directions[place.iso || place.slug] || [0,-40];
+  const options = [[dx,dy],[-w/2-15,-10],[0,-42],[0,42],[-w/2-18,0],[w/2+18,0],[dx,-dy],[-dx,dy],
+   [-42,-58],[42,58],[-42,58],[42,-58],[0,-80],[0,80]];
+  let spot;
+  for (const [a,b] of options) {
+   const box = {x:Math.max(w/2+8,Math.min(width-w/2-8,x+a)), y:Math.max(23,Math.min(height-23,y+b)), w, h:44};
+   if (used.some(block=>overlaps(box,block))) continue;
+   if (items.some(pin=>overlaps(box,{x:pin.x,y:pin.y,w:19,h:18}))) continue;
+   spot=box;
+   break;
+  }
+  label.style.display = stem.style.display = spot ? '' : 'none';
+  if (!spot) continue;
+  used.push(spot);
+  label.setAttribute('transform','translate('+(spot.x-x)+' '+(spot.y-y)+')');
+  stem.setAttribute('x2',spot.x-x);
+  stem.setAttribute('y2',spot.y-y);
+ }
 }
 
 function setup(root, map) {
- const stage = root.querySelector('[data-map-stage]');
- const list = root.querySelector('[data-map-regions]');
+ const get = selector => root.querySelector(selector);
+ const stage = get('[data-map-stage]');
+ const list = get('[data-map-regions]');
  if (!stage || !list) return;
  const regions = readRegions(list, map);
  if (!regions.length) return;
-
- const search = root.querySelector('[data-map-search]');
- const filter = root.querySelector('[data-map-filter]');
- const status = root.querySelector('[data-map-status]');
- const zoomIn = root.querySelector('[data-map-zoom-in]');
- const zoomOut = root.querySelector('[data-map-zoom-out]');
- const reset = root.querySelector('[data-map-reset]');
- for (const control of [search, filter, zoomIn, zoomOut, reset]) {
-  if (control) control.disabled = false;
- }
- const svg = svgElement('svg', {'aria-label':'Weltkarte der Essigregionen', role:'group'});
- const regionIsos = new Set(regions.map(region => region.iso));
- const regionBySlug = new Map(regions.map(region => [region.slug, region]));
- const {layer:world, pathsByIso} = renderWorld(svg, map, regionIsos);
- const annotations = svgElement('g', {class:'academy-map-oceans', 'aria-hidden':'true'});
- const oceanLabels = oceans.map(({coordinates, text}) => {
-  const label = svgElement('text', {'text-anchor':'middle'});
-  label.textContent = text;
-  annotations.append(label);
-  return {label, point:projectEqualEarth(...coordinates, map)};
- });
- const markerLayer = svgElement('g');
- const markers = new Map(regions.filter(region => region.point)
-  .map(region => [region.slug, addMarker(markerLayer, region)]));
- svg.append(annotations, markerLayer);
+ const search = get('[data-map-search]'), filter = get('[data-map-filter]');
+ const status = get('[data-map-status]'), zoomIn = get('[data-map-zoom-in]'), zoomOut = get('[data-map-zoom-out]');
+ const tabs = [...root.querySelectorAll('[data-map-view]')];
+ const previous = get('[data-map-prev]'), next = get('[data-map-next]');
+ const popup = get('.academy-map-popup');
+ const photo = get('.ac-map-photo'), credit = get('[data-map-credit]');
+ const svg = svgElement('svg', {'aria-label':'Essigregionen',role:'group'});
  stage.replaceChildren(svg);
- stage.tabIndex = 0;
- stage.setAttribute('aria-label', 'Interaktive Karte. Pfeiltasten verschieben die Ansicht. Plus und Minus ändern den Zoom.');
- stage.dataset.mapReady = 'true';
- const preview = popup(stage);
+ const {layer:world,paths} = renderWorld(svg,map,regions);
+ const markers = regions.filter(r=>r.point).map(r=>addMarker(svg,r));
+ const groups = ['europa','ostasien'].map(slug=>addMarker(svg,{slug, name:views[slug].name},true));
+ const all = [...markers,...groups];
 
- let width = 1;
- let height = 1;
- let zoom = 1;
- let pan = [0, 0];
- let selected = null;
- let visible = new Set(regions);
- let repaint = 0;
+ let width=1, height=1, zoom=1, pan=[0,0], selected, visible=regions, view='europa';
+ let repaint=0, custom=false;
  const pointers = new Map();
-
- function scale() {
-  return Math.min(width / map.width, height / map.height) * zoom;
- }
-
- function origin(currentScale) {
-  return [(width - map.width * currentScale) / 2 + pan[0], (height - map.height * currentScale) / 2 + pan[1]];
- }
+ const maxZoom = 50;
+ const base = () => Math.min(width/map.width, height/map.height);
+ const scale = () => base()*zoom;
+ const origin = k => [(width-map.width*k)/2+pan[0], (height-map.height*k)/2+pan[1]];
+ const members = key => visible.filter(r=>continent(r)===key);
 
  function clampPan() {
-  const currentScale = scale();
-  const maxX = Math.max(width * .23, (map.width * currentScale - width) / 2 + width * .23);
-  const maxY = Math.max(height * .23, (map.height * currentScale - height) / 2 + height * .23);
-  pan = [Math.max(-maxX, Math.min(maxX, pan[0])), Math.max(-maxY, Math.min(maxY, pan[1]))];
+  const k=scale();
+  pan = pan.map((v,i)=>{
+   const max = Math.max(0, ((i?map.height:map.width)*k-(i?height:width))/2);
+   return Math.min(max,Math.max(-max,v));
+  });
  }
 
  function paint() {
-  repaint = 0;
-  const currentScale = scale();
-  const [left, top] = origin(currentScale);
-  world.setAttribute('transform', 'translate(' + left + ' ' + top + ') scale(' + currentScale + ')');
-  for (const {label, point:[x, y]} of oceanLabels) {
-   label.setAttribute('x', left + x * currentScale);
-   label.setAttribute('y', top + y * currentScale);
+  repaint=0;
+  const k=scale();
+  const [left,top]=origin(k);
+  world.setAttribute('transform','translate('+left+' '+top+') scale('+k+')');
+  const active=[];
+  for (const item of all) {
+   const {place,g}=item;
+   const group = g.dataset.mapGroup;
+   const cluster = group && members(group).filter(r=>r.point);
+   const point = group ? (cluster.includes(selected)?selected:cluster[0])?.point : place.point;
+   const shown = point && (group ? k<1.94 && cluster.length>1 :
+    visible.includes(place) && (k>=1.94 || continent(place)==='welt' || members(continent(place)).length<2));
+   const x=left+(point?.[0]||0)*k, y=top+(point?.[1]||0)*k;
+   const inside = Boolean(shown && x>=6 && x<=width-6 && y>=6 && y<=height-6);
+   g.classList.toggle('academy-map-inactive', !inside);
+   g.setAttribute('tabindex',inside?'0':'-1');
+   if (!inside) continue;
+   item.x=x; item.y=y;
+   g.setAttribute('transform','translate('+x+' '+y+')');
+   if (group) g.classList.toggle('is-current',cluster.includes(selected));
+   active.push(item);
   }
-  for (const region of regions) {
-   if (!region.point) continue;
-   const x = left + region.point[0] * currentScale;
-   const y = top + region.point[1] * currentScale;
-   const marker = markers.get(region.slug);
-   marker.setAttribute('transform', 'translate(' + x + ' ' + y + ')');
-   const inView = x > -3 && x < width + 3 && y > -3 && y < height + 3;
-   marker.classList.toggle('academy-map-inactive', !visible.has(region) || !inView);
-   marker.setAttribute('tabindex', visible.has(region) && inView ? '0' : '-1');
-  }
-  if (zoomIn) zoomIn.disabled = zoom >= maxZoom;
-  if (zoomOut) zoomOut.disabled = zoom <= 1;
+  arrange(active, width, height, view==='welt');
+  zoomIn.disabled=zoom>=maxZoom;
+  zoomOut.disabled=zoom<=1;
+  stage.classList.toggle('is-zoomed',custom && zoom>1);
  }
 
  function schedulePaint() {
-  if (!repaint) repaint = requestAnimationFrame(paint);
+  if (!repaint) repaint=requestAnimationFrame(paint);
+ }
+
+ function center(point,k) {
+  zoom = Math.min(maxZoom,Math.max(1,k/base()));
+  pan = [(map.width/2-point[0])*scale(), (map.height/2-point[1])*scale()];
+  clampPan();
+  schedulePaint();
+ }
+
+ function fit() {
+  const {span, center:mid}=views[view];
+  const k=Math.min(width/span[0],height/span[1]);
+  center(mid,view==='welt'?base():k);
+  custom=false;
  }
 
  function measure() {
-  const bounds = stage.getBoundingClientRect();
-  width = Math.max(bounds.width, 1);
-  height = Math.max(bounds.height, 1);
-  svg.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
-  clampPan();
-  schedulePaint();
+  const old=scale(), [x,y]=origin(old);
+  const middle=[(width/2-x)/old,(height/2-y)/old];
+  width=Math.max(1,stage.clientWidth);
+  height=Math.max(1,stage.clientHeight);
+  svg.setAttribute('viewBox','0 0 '+width+' '+height);
+  for (const m of all) m.label.style.display='';
+  for (const m of all) m.w=Math.ceil(m.text.getComputedTextLength())+16;
+  for (const m of all) for (const el of [m.paper,m.hit]) {
+   el.setAttribute('width',m.w);
+   el.setAttribute('x',-m.w/2);
+  }
+  if (custom) center(middle,base()*zoom);
+  else fit();
  }
 
- function zoomAt(target, x = width / 2, y = height / 2) {
-  const oldScale = scale();
-  const [left, top] = origin(oldScale);
-  zoom = Math.max(1, Math.min(maxZoom, target));
-  const newScale = scale();
-  pan = [
-   x - (x - left) / oldScale * newScale - (width - map.width * newScale) / 2,
-   y - (y - top) / oldScale * newScale - (height - map.height * newScale) / 2
-  ];
-  clampPan();
-  schedulePaint();
+ function zoomAt(target, x=width/2, y=height/2) {
+  if (target<=1) { showView('welt'); return; }
+  const k=scale(), [left,top]=origin(k);
+  const newK=base()*Math.min(maxZoom,Math.max(1,target));
+  custom=true;
+  center([(x-left)/k+(width/2-x)/newK,(y-top)/k+(height/2-y)/newK],newK);
  }
 
  function select(region) {
-  selected = region;
-  for (const item of regions) {
-   const isSelected = item === region;
-   const marker = markers.get(item.slug);
-   if (marker) {
-    marker.setAttribute('aria-pressed', String(isSelected));
-    marker.classList.toggle('academy-map-selected', isSelected);
+  selected=region;
+  for (const m of markers) m.g.setAttribute('aria-pressed', String(m.place===region));
+  for (const [iso,path] of paths) {
+   if (!path.dataset.mapCountry) continue;
+   path.classList.toggle('academy-map-selected',region?.iso===iso);
+   path.classList.toggle('academy-map-highlight',visible.some(r=>r.iso===iso));
+  }
+  popup.hidden=!region;
+  photo.replaceChildren();
+  credit.replaceChildren();
+  if (region) {
+   popup.querySelector('strong').textContent=region.name;
+   const place=popup.querySelector('small');
+   place.textContent=region.place;
+   place.hidden=!region.place;
+   popup.querySelector('p').textContent=region.note || region.intro || region.types.join(' · ');
+   const link=popup.querySelector('a');
+   link.href=region.anchor.href;
+   link.setAttribute('aria-label','Region entdecken – '+region.name);
+   const fragment=region.anchor.nextElementSibling?.content?.cloneNode(true);
+   const img=fragment?.querySelector('img');
+   photo.hidden=!img;
+   if (img) {
+    img.addEventListener('error',()=>{ if (img.parentElement===photo) photo.hidden=true; },{once:true});
+    photo.append(img);
+    const caption=fragment.querySelector('figcaption');
+    if (caption) credit.append('Foto · ',...caption.childNodes);
    }
   }
-  for (const [iso, paths] of pathsByIso) {
-   for (const path of paths) path.classList.toggle('academy-map-selected', region?.iso === iso);
-  }
-  preview.section.hidden = !region;
-  if (!region) return;
-  preview.label.textContent = region.name;
-  preview.details.textContent = region.intro || region.types.join(' · ');
-  preview.details.hidden = !preview.details.textContent;
-  preview.link.href = region.anchor.href;
-  preview.link.textContent = 'Region entdecken';
-  preview.link.setAttribute('aria-label', 'Region entdecken – ' + region.name);
-  preview.focus.hidden = !region.point;
+  previous.disabled=next.disabled=visible.length<=1;
+  status.textContent=!visible.length?'Keine Treffer. Ändere die Suche oder lösche den Filter.':
+   (visible.length===1?'1 Region':visible.length+' Regionen')+(region?' · '+region.name:'');
+  schedulePaint();
+ }
+
+ function showView(key, region) {
+  view=key;
+  custom=false;
+  root.dataset.view=key;
+  for (const tab of tabs) tab.setAttribute('aria-pressed',String(tab.dataset.mapView===key));
+  const pool=key==='welt'?visible:members(key);
+  const chosen=region || (pool.includes(selected)?selected:pool[0]);
+  if (selected!==chosen) select(chosen);
+  measure();
  }
 
  function filterRegions() {
-  const query = normalize(search?.value || '');
-  const type = normalize(filter?.value || '');
-  visible = new Set(regions.filter(region =>
-   (!query || query.split(/\s+/).every(word => region.searchable.includes(word))) &&
-   (!type || type === 'alle' || region.types.some(tag => normalize(tag) === type))
-  ));
-  const visibleIsos = new Set(Array.from(visible, region => region.iso));
-  for (const region of regions) {
-   const listItem = region.anchor.parentElement;
-   (listItem?.localName === 'li' ? listItem : region.anchor).toggleAttribute('hidden', !visible.has(region));
-  }
-  for (const [iso, paths] of pathsByIso) {
-   for (const path of paths) path.classList.toggle('academy-map-highlight', visibleIsos.has(iso));
-  }
-  if (!visible.has(selected)) select(visible.values().next().value || null);
-  if (status) status.textContent = visible.size === 1 ? '1 passende Region' : visible.size + ' passende Regionen';
-  schedulePaint();
+  const query=normalize(search.value), type=normalize(filter.value);
+  visible=regions.filter(region=>
+   (!query || query.split(/\s+/).every(word=>region.searchable.includes(word))) &&
+   (!type || region.types.some(t=>normalize(t)===type)));
+  for (const region of regions) region.anchor.parentElement.hidden=!visible.includes(region);
+  for (const tab of tabs) tab.disabled=tab.dataset.mapView!=='welt' && !members(tab.dataset.mapView).length;
+  get('.ac-map-refine').classList.toggle('filtered',Boolean(query||type));
+  get('.ac-map-book').hidden=!visible.length;
+  const chosen=visible.includes(selected)?selected:visible.find(r=>r.iso==='CH') || visible[0];
+  get('h2').hidden=!visible.length;
+  get('h2').textContent=(query||type)?'Passende Regionen':'Alle Regionen';
+  select(chosen);
+  showView(chosen ? continent(chosen) : 'welt', chosen);
  }
-
- function centerSelected() {
-  if (!selected?.point) return;
-  zoom = Math.max(zoom, 3.2);
-  const currentScale = scale();
-  const [x, y] = selected.point;
-  pan = [(map.width / 2 - x) * currentScale, (map.height / 2 - y) * currentScale];
-  clampPan();
-  schedulePaint();
+ function browse(step) {
+  const region=visible[(visible.indexOf(selected)+step+visible.length)%visible.length];
+  if (region) showView(continent(region),region);
  }
-
- function resetView() {
-  zoom = 1;
-  pan = [0, 0];
-  const first = regions.find(region => region.iso === 'CH' && visible.has(region)) || visible.values().next().value;
-  select(first || null);
-  schedulePaint();
- }
-
  function chooseByEvent(event) {
-  const target = event.target.closest('[data-map-marker], [data-map-country].academy-map-highlight');
-  const region = target?.dataset.mapMarker
-   ? regionBySlug.get(target.dataset.mapMarker)
-   : regions.find(item => item.iso === target?.dataset.mapCountry && visible.has(item));
-  if (!region || !visible.has(region)) return;
-  select(region);
-  if (status) status.textContent = region.name + ' ausgewählt';
+  const target=event.target.closest('[data-map-group], [data-map-marker], [data-map-country].academy-map-highlight');
+  if (!target) return;
+  const {mapGroup,mapMarker,mapCountry}=target.dataset;
+  if (mapGroup) {
+   showView(mapGroup);
+   if (event.type==='keydown') requestAnimationFrame(()=>markers.find(m=>m.place===selected)?.g.focus({preventScroll:true}));
+   return;
+  }
+  const region=visible.find(r=>mapMarker?r.slug===mapMarker:r.iso===mapCountry);
+  if (region) {
+   if (view==='welt' && continent(region)!=='welt') showView(continent(region),region);
+   else select(region);
+  }
  }
 
- search?.addEventListener('input', filterRegions);
- filter?.addEventListener('change', filterRegions);
- preview.focus.addEventListener('click', centerSelected);
- zoomIn?.addEventListener('click', () => zoomAt(zoom * 1.45));
- zoomOut?.addEventListener('click', () => zoomAt(zoom / 1.45));
- reset?.addEventListener('click', resetView);
- stage.addEventListener('click', chooseByEvent);
- stage.addEventListener('keydown', event => {
-  if (event.target.closest('[data-map-marker]') && (event.key === 'Enter' || event.key === ' ')) {
+ get('[data-map-tools]').hidden=get('.ac-map-zoom').hidden=false;
+ search.disabled=filter.disabled=false;
+ stage.tabIndex=0;
+ stage.dataset.mapReady='true';
+ stage.setAttribute('aria-label','Interaktive Karte. Pfeiltasten verschieben, Plus und Minus zoomen, Pos1 zeigt die Welt.');
+ for (const tab of tabs) tab.addEventListener('click',()=>showView(tab.dataset.mapView));
+ search.addEventListener('input', filterRegions);
+ filter.addEventListener('change', filterRegions);
+ get('[data-map-clear]').addEventListener('click',()=>{
+  search.value=filter.value='';
+  filterRegions();
+  search.focus();
+ });
+ next.addEventListener('click',()=>browse(1));
+ previous.addEventListener('click',()=>browse(-1));
+ zoomIn.addEventListener('click',()=>zoomAt(zoom*1.45));
+ zoomOut.addEventListener('click',()=>zoomAt(zoom/1.45));
+ stage.addEventListener('click',chooseByEvent);
+ stage.addEventListener('keydown',event=>{
+  if (event.target.closest('[data-map-marker],[data-map-group]') && ['Enter',' '].includes(event.key)) {
    event.preventDefault();
    chooseByEvent(event);
    return;
   }
-  if (event.target !== stage) return;
-  const shifts = {ArrowLeft:[42, 0], ArrowRight:[-42, 0], ArrowUp:[0, 42], ArrowDown:[0, -42]};
-  const shift = shifts[event.key];
+  if (event.target!==stage) return;
+  const shift={ArrowLeft:[42,0],ArrowRight:[-42,0],ArrowUp:[0,42],ArrowDown:[0,-42]}[event.key];
   if (shift) {
-   pan = [pan[0] + shift[0], pan[1] + shift[1]];
+   custom=true;
+   pan=[pan[0]+shift[0],pan[1]+shift[1]];
    clampPan();
    schedulePaint();
-  } else if (event.key === '+' || event.key === '=') zoomAt(zoom * 1.45);
-  else if (event.key === '-') zoomAt(zoom / 1.45);
-  else if (event.key === 'Home') resetView();
+  } else if (event.key==='+' || event.key==='=') zoomAt(zoom*1.45);
+  else if (event.key==='-') zoomAt(zoom/1.45);
+  else if (event.key==='Home') showView('welt');
   else return;
   event.preventDefault();
  });
@@ -316,12 +357,12 @@ function setup(root, map) {
   zoomAt(zoom * Math.exp(-event.deltaY * .008), event.clientX - bounds.left, event.clientY - bounds.top);
  }, {passive:false});
  stage.addEventListener('dblclick', event => {
-  if (event.target.closest('[data-map-marker]')) return;
+  if (event.target.closest('[data-map-marker],[data-map-group]')) return;
   const bounds = stage.getBoundingClientRect();
   zoomAt(zoom * 1.45, event.clientX - bounds.left, event.clientY - bounds.top);
  });
  stage.addEventListener('pointerdown', event => {
-  if (event.button !== 0 || event.target.closest('[data-map-marker]')) return;
+  if (event.button !== 0 || event.target.closest('[data-map-marker],[data-map-group]')) return;
   pointers.set(event.pointerId, [event.clientX, event.clientY]);
  });
  stage.addEventListener('pointermove', event => {
@@ -341,6 +382,7 @@ function setup(root, map) {
    const y = (now[1] + other[1]) / 2 - bounds.top;
    if (oldDistance > 0) zoomAt(zoom * distance / oldDistance, x, y);
   }
+  custom=true;
   pan = [
    pan[0] + (now[0] - previous[0]) / (other ? 2 : 1),
    pan[1] + (now[1] - previous[1]) / (other ? 2 : 1)
@@ -356,19 +398,16 @@ function setup(root, map) {
   stage.addEventListener(eventName, event => pointers.delete(event.pointerId));
  }
  new ResizeObserver(measure).observe(stage);
- resetView();
+ document.fonts?.ready.then(measure);
  filterRegions();
- measure();
 }
 
 if (typeof document !== 'undefined') {
  for (const root of document.querySelectorAll('[data-academy-map]')) {
   import('./academy-map-data.js').then(({default:map}) => setup(root, map)).catch(() => {
-   const status = root.querySelector('[data-map-status]');
-   const stage = root.querySelector('[data-map-stage]');
-   if (status) status.textContent = 'Die grafische Karte ist derzeit nicht verfügbar. Die Regionenliste führt zu allen Einträgen.';
-   if (stage) stage.hidden = true;
-   for (const control of root.querySelectorAll('[data-map-zoom-in], [data-map-zoom-out], [data-map-reset], [data-map-search], [data-map-filter]')) control.disabled = true;
+   root.querySelector('[data-map-status]').textContent='Die Karte konnte nicht geladen werden. Wähle unten eine Region.';
+   for (const el of root.querySelectorAll('.ac-map-book,[data-map-tools]')) el.hidden=true;
+   for (const li of root.querySelectorAll('[data-map-regions] li')) li.hidden=false;
   });
  }
 }

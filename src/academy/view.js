@@ -78,11 +78,49 @@ function feature(entry,crossLinks,extra='') {
 function mapMarkup(regions) {
   const types = [...new Set(regions.flatMap(region=>region.types))].sort((a,b)=>a.localeCompare(b,'de-CH'));
   return `<section data-academy-map class="ac-map" aria-label="Essigweltkarte">
-    <div class="ac-map-controls"><label>Region suchen<input data-map-search type="search" placeholder="Land oder Essigart" disabled></label><label>Essigart<select data-map-filter disabled><option value="">Alle Essigarten</option>${types.map(t=>`<option>${escape(t)}</option>`).join('')}</select></label>
-    <div class="ac-map-zoom" aria-label="Kartenansicht"><button class="ac-secondary" type="button" data-map-zoom-in aria-label="Karte vergrössern" disabled>+</button><button class="ac-secondary" type="button" data-map-zoom-out aria-label="Karte verkleinern" disabled>−</button><button class="ac-secondary" type="button" data-map-reset disabled>Weltansicht</button></div></div>
-    <div data-map-stage class="ac-map-stage"></div><noscript><p>Die Regionsliste steht dir ohne JavaScript zur Verfügung.</p></noscript>
-    <p class="ac-map-credit">Kartengrundlage <a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth</a> im Massstab 1:50 Mio. · <a href="https://doi.org/10.1080/17538947.2018.1501107">Equal Earth</a> · Grenzverläufe im Weltmassstab. Die Punkte markieren redaktionelle Bezugspunkte. Die Darstellung dient der geografischen Orientierung.</p>
-    <p data-map-status role="status"></p><h2>Regionen</h2><ul class="ac-region-list" data-map-regions>${regions.map(r=>`<li><a href="${regionUrl(r.slug)}" data-map-region="${escape(r.slug)}" data-map-iso="${escape(r.iso)}" data-map-lat="${escape(r.lat)}" data-map-lon="${escape(r.lon)}" data-map-types="${escape(r.types.join('|'))}" data-map-name="${escape(r.name)}" data-map-intro="${escape(r.intro)}"><strong>${escape(r.name)}</strong><span>${escape(r.types.join(' · '))}</span>${icon('arrow')}</a></li>`).join('')}</ul></section>`;
+    <div class="ac-map-toolbar" data-map-tools hidden>
+      <div class="ac-map-views" role="group" aria-label="Kartenausschnitt">
+        <button type="button" data-map-view="europa">Europa</button>
+        <button type="button" data-map-view="ostasien">Ostasien</button>
+        <button type="button" data-map-view="welt" data-map-reset>Welt</button>
+      </div>
+      <details class="ac-map-refine">
+        <summary><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg>Filter</summary>
+        <div class="ac-map-controls">
+          <label>Region suchen<input data-map-search type="search" placeholder="Land, Ort oder Essigart" disabled></label>
+          <label>Essigart<select data-map-filter disabled><option value="">Alle Essigarten</option>${types.map(t=>`<option>${escape(t)}</option>`).join('')}</select></label>
+          <button type="button" data-map-clear>Filter löschen</button>
+        </div>
+      </details>
+    </div>
+    <div class="ac-map-book">
+      <div class="ac-map-frame">
+        <div data-map-stage class="ac-map-stage"></div>
+        <svg class="ac-map-compass" aria-hidden="true" viewBox="0 0 60 70"><g stroke="#193530" fill="#fff9e8" stroke-width="1"><circle cx="30" cy="40" r="21"/><circle cx="30" cy="40" r="17" fill="none" stroke-dasharray="1 2.33" stroke-width="2.6"/><path d="M15 25L45 55M15 55L45 25"/><path d="M30 13L34 36L56 40L34 44L30 67L26 44L4 40L26 36Z"/><path fill="#193530" d="M30 13V40L26 36ZM56 40H30L34 36ZM30 67V40L34 44ZM4 40H30L26 44Z"/><circle cx="30" cy="40" r="2.6"/></g><text x="30" y="11" text-anchor="middle" font-family="Georgia,serif" font-size="12" fill="#193530" stroke="#fff9e8" stroke-width="3" paint-order="stroke">N</text></svg>
+        <div class="ac-map-zoom" role="group" aria-label="Zoom" hidden>
+          <button type="button" data-map-zoom-in aria-label="Karte vergrössern" disabled>+</button>
+          <button type="button" data-map-zoom-out aria-label="Karte verkleinern" disabled>−</button>
+        </div>
+      </div>
+      <div class="academy-map-popup" hidden>
+        <div class="ac-map-photo"></div>
+        <div class="ac-map-story">
+          <div class="ac-map-heading"><strong></strong><div class="ac-map-browse">
+            <button type="button" data-map-prev aria-label="Vorherige Region">${icon('arrow')}</button>
+            <button type="button" data-map-next aria-label="Nächste Region">${icon('arrow')}</button>
+          </div></div>
+          <small></small>
+          <p></p>
+          <a class="ac-map-link">Region entdecken ${icon('arrow')}</a>
+        </div>
+      </div>
+    </div>
+    <div class="ac-map-meta"><p data-map-status role="status"></p>
+      <details class="ac-map-credit"><summary>Karte &amp; Bildnachweis</summary>
+        <div><span data-map-credit></span>Kartengrundlage <a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth</a> 1:50 Mio. · Projektion <a href="https://doi.org/10.1080/17538947.2018.1501107">Equal Earth</a>. Die Punkte zeigen Orte aus unseren Beiträgen. Grenzen sind vereinfacht dargestellt.</div>
+      </details>
+    </div>
+    <h2>Alle Regionen</h2><ul class="ac-region-list" data-map-regions>${regions.map(r=>`<li><a href="${regionUrl(r.slug)}" data-map-region="${escape(r.slug)}" data-map-iso="${escape(r.iso)}" data-map-lat="${escape(r.lat)}" data-map-lon="${escape(r.lon)}" data-map-types="${escape(r.types.join('|'))}" data-map-name="${escape(r.name)}" data-map-intro="${escape(r.intro)}" data-map-place="${escape(r.mapPlace||'')}" data-map-note="${escape(r.mapNote||'')}"><strong>${escape(r.name)}</strong><span>${escape(r.types.join(' · '))}</span>${icon('arrow')}</a>${r.image?`<template>${cover(r.image)}</template>`:''}</li>`).join('')}</ul></section>`;
 }
 
 function manuscript(products) {
@@ -110,7 +148,7 @@ const pages = {
   '': ['Essigakademie','Essig aus dem Thurgau, internationale Traditionen, ein Essigfinder und ein persönliches Degustationsbuch.'],
   manufaktur: ['Unsere Manufaktur','Die Familie Zehnder verarbeitet Thurgauer Äpfel und Birnen in Maischhausen.'],
   magazin: ['Gourmet-Magazin','Küchenpraxis, Reifung und Essigkultur mit Quellen zum Weiterlesen.'],
-  weltkarte: ['Essigweltkarte','Von Maischhausen bis Kagoshima. Entdecke regionale Essigtraditionen, Herstellungsverfahren und Manufakturen.'],
+  weltkarte: ['Essigweltkarte','Vom Apfel im Thurgau bis zum Reis in Japan.'],
   essigfinder: ['Essigfinder','Finde einen Essig, der zu deinem Gericht, deinem Geschmack und deinem Anlass passt.'],
   geschmacksatlas: ['Geschmacksatlas','Vergleiche Essige nach neun sensorischen Merkmalen. Zu jedem Profil siehst du, woher die Angaben stammen.'],
   degustationsbuch: ['Degustationsbuch','Sammle deine Eindrücke zu Essigen aus aller Welt.'],
