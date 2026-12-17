@@ -475,6 +475,24 @@ document.addEventListener('keydown',e=>{
 });
 syncCart().catch(err=>{if(document.querySelector('[data-cart-page-content]')){document.querySelector('[data-cart-page-content]').textContent='Warenkorb konnte nicht geladen werden.';error(err.message);}});
 
+const accountLink=document.querySelector('.account-link');
+const accountSheet=document.getElementById('AccountSheet');
+if(accountLink&&typeof accountSheet?.showModal==='function'){
+ accountLink.addEventListener('click',event=>{
+  if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  event.preventDefault();
+  accountSheet.showModal();
+ });
+ accountSheet.addEventListener('click',event=>{
+  if(event.target.closest('[data-account-close]'))accountSheet.close();
+  if(event.target!==accountSheet)return;
+  const box=accountSheet.getBoundingClientRect();
+  if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)accountSheet.close();
+ });
+ accountSheet.addEventListener('close',()=>accountLink.focus({preventScroll:true}));
+ window.addEventListener('pagehide',()=>{if(accountSheet.open)accountSheet.close();});
+}
+
 const notices=document.querySelector('.shop-notices');
 if(notices){
  const messages=notices.querySelector('[data-notices]');
