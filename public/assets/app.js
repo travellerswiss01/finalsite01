@@ -360,6 +360,7 @@ document.addEventListener('click',async e=>{
   finally{setBusy(false);}
  }
  if(!e.target.closest('.nav-dropdown'))document.querySelectorAll('.nav-dropdown[open]').forEach(el=>el.open=false);
+ if(!e.target.closest('.mobile-nav'))document.querySelectorAll('.mobile-nav[open]').forEach(el=>el.open=false);
 });
 
 function editQuantity(input,commit){
@@ -465,10 +466,44 @@ document.addEventListener('change',e=>{
  }
 });
 document.addEventListener('keydown',e=>{
- if(e.key==='Escape')document.querySelectorAll('.nav-dropdown[open],.mobile-nav[open]').forEach(el=>el.open=false);
+ if(e.key==='Escape'){
+  const menu=e.target.closest?.('.nav-dropdown[open],.mobile-nav[open],.shop-filters[open]');
+  if(menu){menu.open=false;menu.querySelector('summary').focus();}
+  else document.querySelectorAll('.nav-dropdown[open],.mobile-nav[open]').forEach(el=>el.open=false);
+ }
  if(e.key==='Enter'&&e.target?.matches?.('[data-cart-quantity]')){e.preventDefault();editQuantity(e.target,true);}
 });
 syncCart().catch(err=>{if(document.querySelector('[data-cart-page-content]')){document.querySelector('[data-cart-page-content]').textContent='Warenkorb konnte nicht geladen werden.';error(err.message);}});
+
+const notices=document.querySelector('.shop-notices');
+if(notices){
+ const messages=notices.querySelector('[data-notices]');
+ const items=[...messages.children];
+ const previous=notices.querySelector('[data-notice-prev]');
+ const next=notices.querySelector('[data-notice-next]');
+ const toggle=notices.querySelector('[data-notice-toggle]');
+ const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+ let index=0, timer, paused=motion.matches;
+ function step(offset){
+  items[index].hidden=true;
+  index=(index+offset+items.length)%items.length;
+  items[index].hidden=false;
+ }
+ function update(){
+  clearInterval(timer);
+  toggle.setAttribute('aria-label',paused?'Hinweise abspielen':'Hinweise pausieren');
+  toggle.classList.toggle('is-paused',paused);
+  messages.setAttribute('aria-live',paused?'polite':'off');
+  if(!paused&&!document.hidden)timer=setInterval(()=>step(1),8000);
+ }
+ previous.hidden=next.hidden=toggle.hidden=false;
+ previous.addEventListener('click',()=>{paused=true;update();step(-1);});
+ next.addEventListener('click',()=>{paused=true;update();step(1);});
+ toggle.addEventListener('click',()=>{paused=!paused;update();});
+ document.addEventListener('visibilitychange',update);
+ motion.addEventListener('change',()=>{if(motion.matches){paused=true;update();}});
+ update();
+}
 
 const offerCarousel=document.querySelector('[data-offer-carousel]');
 if(offerCarousel){

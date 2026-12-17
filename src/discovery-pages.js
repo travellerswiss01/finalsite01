@@ -1,3 +1,6 @@
+import {engraving} from './engravings.js';
+
+export const BUSINESS_PATH = '/firmen-gastronomie';
 export const PRESS_PATH = '/presse';
 export const VINEGAR_GUIDES = {'de-CH': '/apfelessig-apfelbalsamico', en: '/en/apple-vinegar'};
 
@@ -24,6 +27,30 @@ export const pressReports = [
 ];
 
 export const discoveryPages = {
+  [BUSINESS_PATH]: {
+    title: 'Thurgauer Spezialitäten für Firmen & Gastronomie',
+    description: 'Firmengeschenke aus dem Thurgau zusammenstellen oder Essig und Balsamico für die Restaurantküche degustieren. Frag die Familie Zehnder in Maischhausen.',
+    content: `<section class="container page-content bt-business">
+      <div class="bt-heading"><h1>Für Firmen &amp; Gastronomie</h1></div>
+      <div class="business-options">
+        <section>
+          ${engraving('gift')}
+          <h2>Ein Dankeschön fürs Team</h2>
+          <p>Vom Balsamico-Duo bis zum Thurgauer Apfelharass kannst du die <a href="/geschenkkoerbe">Geschenke im Shop</a> vergleichen oder ein <a href="/geschenk-konfigurator">eigenes Geschenk zusammenstellen</a>.</p>
+          <p>Wie viele Personen möchtest du beschenken? Schreib uns die Stückzahl, dein Budget pro Geschenk und den gewünschten Termin.</p>
+          <a class="business-contact" href="mailto:biottoslaedeli@gmail.com?subject=Anfrage%20Firmengeschenke">Firmengeschenke anfragen</a>
+        </section>
+        <section>
+          ${engraving('bottle')}
+          <h2>Essig für deine Küche</h2>
+          <p>Ein paar Tropfen <a href="/produkte/apfelbalsamico">Apfelbalsamico</a> zu gereiftem Käse oder <a href="/produkte/apfelessig">Apfelessig</a> für die Haussauce? Probiere unsere Sorten in Maischhausen.</p>
+          <p>Erzähl uns, welches Gericht du planst, welche Menge du brauchst und wann du für eine Degustation vorbeikommen möchtest.</p>
+          <a class="business-contact" href="mailto:biottoslaedeli@gmail.com?subject=Gastronomie%20und%20Degustation">Degustation anfragen</a>
+        </section>
+      </div>
+      <p>Du erreichst uns auch telefonisch unter <a href="tel:+41523653658">052 365 36 58</a>. Hier findest du <a href="/firmengeschenke">Details zu Firmengeschenken</a> und die <a href="/kontakt">Adresse und Öffnungszeiten</a>.</p>
+    </section>`
+  },
   [PRESS_PATH]: {
     title: 'Presse und Medienberichte',
     description: 'Zwei regionale Zeitungen berichten über Biottos Lädeli, die Familie Zehnder und den Apfelbalsamico aus 33 Apfelsorten. Mit Links zu den Originalberichten.',
