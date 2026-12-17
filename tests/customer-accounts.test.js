@@ -32,3 +32,18 @@ test('Account actions use the correct hosted destinations without collecting sig
     [account + '/profile', 'Profil'],
   ]);
 });
+
+test('All account links preserve the shop in the original tab, including the footer and no-script fallback', () => {
+  const html = shell('');
+  const links = [...html.matchAll(/<a [^>]*href="([^"]+)"[^>]*>/g)].filter(([, href]) => href.startsWith(account));
+  assert.equal(links.length, 5);
+  for (const [link] of links) {
+    assert.match(link, /data-account-window/);
+    assert.match(link, /target="_blank"/);
+    assert.match(link, /rel="noopener noreferrer"/);
+    assert.match(link, /referrerpolicy="no-referrer"/);
+  }
+  assert.match(html, /id="AccountInfo"[^>]*>[^<]*neuen Fenster oder Tab/);
+  assert.match(html, /aria-label="Mein Kundenkonto \(neues Fenster oder Tab\)"/);
+  assert.doesNotMatch(html, /<a [^>]*class="shop-link"[^>]*target="_blank"/);
+});

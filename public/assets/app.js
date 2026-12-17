@@ -477,9 +477,10 @@ syncCart().catch(err=>{if(document.querySelector('[data-cart-page-content]')){do
 
 const accountLink=document.querySelector('.account-link');
 const accountSheet=document.getElementById('AccountSheet');
+const plainAccountClick=event=>event.button===0&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey;
 if(accountLink&&typeof accountSheet?.showModal==='function'){
  accountLink.addEventListener('click',event=>{
-  if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  if(!plainAccountClick(event))return;
   event.preventDefault();
   accountSheet.showModal();
  });
@@ -492,6 +493,31 @@ if(accountLink&&typeof accountSheet?.showModal==='function'){
  accountSheet.addEventListener('close',()=>accountLink.focus({preventScroll:true}));
  window.addEventListener('pagehide',()=>{if(accountSheet.open)accountSheet.close();});
 }
+
+// Keep the native new-tab link on phones, on modified clicks and if a popup is blocked.
+function openAccountWindow(event){
+ if(event.defaultPrevented||!plainAccountClick(event))return;
+ if(window.matchMedia('(min-width: 900px) and (pointer: fine)').matches){
+  const width=Math.min(860,screen.availWidth-40);
+  const height=Math.min(840,screen.availHeight-80);
+  const left=Math.max(0,Math.round(window.screenX+(window.outerWidth-width)/2));
+  const top=Math.max(0,Math.round(window.screenY+(window.outerHeight-height)/2));
+  const popup=window.open('','_blank',`popup,width=${width},height=${height},left=${left},top=${top}`);
+  if(popup){
+   // Sever the opener before navigating. Copy only the link's destination and privacy policy.
+   popup.opener=null;
+   const link=popup.document.createElement('a');
+   link.href=event.currentTarget.href;
+   link.rel='noopener noreferrer';
+   link.click();
+   event.preventDefault();
+  }
+ }
+ if(accountSheet?.open)accountSheet.close();
+}
+document.querySelectorAll('a[data-account-window]:not(.account-link)').forEach(link=>{
+ link.addEventListener('click',openAccountWindow);
+});
 
 const notices=document.querySelector('.shop-notices');
 if(notices){
