@@ -13,3 +13,7 @@ const recipes=articles.filter(a=>['vanilleglace-apfel-brezeli','nuesslisalat-apf
 assert.equal(recipes.length,2);
 for(const a of recipes)assert.match(articlePage(a),/Von Balsamico-Sepp/);
 for(const html of [...Object.keys(fragen).map(genuss),...recipes.map(a=>a.body)])for(const [,url] of html.matchAll(/href="([^"]+)"/g))assert.ok(urls.has(url),url);
+for(const [words,label] of [[0,'1 Minute'],[1,'1 Minute'],[180,'1 Minute'],[181,'2 Minuten'],[361,'3 Minuten']]){
+ const html=articlePage({...recipes[0],body:'<p>'+'Apfel '.repeat(words)+'</p>'});
+ assert.ok(html.includes(label+' Lesezeit'),String(words));
+}
