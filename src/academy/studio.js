@@ -33,5 +33,5 @@ export function profile(){
  <p><strong>Frucht</strong> · Thurgauer Äpfel<br><strong>Süsse</strong> · Apfeldicksaft<br><strong>Säure</strong> · gereifter Apfelessig</p>
  <p><strong>Intensität</strong> · Vergleiche einen Tropfen auf Brot mit einem zweiten auf Brot und Öl. Wo schmeckst du den Apfel deutlicher?</p>
  <a href="/essigakademie/geschmacksatlas">Im Geschmacksatlas vergleichen</a></details></div>
- <h3>Ideen für die Küche</h3>${pairings()}</section>`;
+ <h3>Ein paar Tropfen zum Schluss.</h3>${pairings()}</section>`;
 }
