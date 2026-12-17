@@ -1,5 +1,5 @@
-import {pen, facts} from '../engravings.js';
-import {symbols, entries, journey, tasting} from './studio.js';
+import {facts} from '../engravings.js';
+import {entries, journey, tasting} from './studio.js';
 import lexiconData from './lexicon.json' with {type:'json'};
 import regionalData from './regions.json' with {type:'json'};
 import profiles from './profiles.json' with {type:'json'};
@@ -136,12 +136,12 @@ function home(data,products) {
   return `<div class="ac-hero"><div>${deck('Biottos Lädeli · Thurgau','Essigakademie','Welcher Essig passt heute auf deinen Teller?')}
     ${entries()}<div class="bt-quick">${link('#aus-dem-laedeli','Unsere Essige')}${link('#probieren','Mit Sepp probieren')}</div></div>
     ${cover({src:'/assets/presse-apfelkisten.webp',alt:'Frisch geerntete Äpfel in Holzkisten bei Biottos Lädeli',credit:'Apfelernte bei Biottos Lädeli, Thurgau'},{eager:true})}</div>
-    <aside class="bt-discover">${pen('drop')}<div><p class="ac-kicker">Wusstest du schon?</p><p data-fact aria-live="polite">Unser Apfelessig reift rund drei Jahre, bevor wir ihn mit Apfeldicksaft verbinden.</p></div></aside>
+    <aside class="bt-discover"><div><p class="ac-kicker">Wusstest du schon?</p><p data-fact aria-live="polite">Unser Apfelessig reift rund drei Jahre, bevor wir ihn mit Apfeldicksaft verbinden.</p></div></aside>
     ${tasting()}
     <div id="aus-dem-laedeli">${productCards(productHandles,products,'Aus unserer Manufaktur')||'<section class="ac-section"><h2>Aus unserer Manufaktur</h2><p>Der Katalog konnte gerade nicht geladen werden.</p><a class="ac-textlink" href="https://biottoslaedeli.myshopify.com/collections/all">Shopify-Sortiment öffnen</a></section>'}</div>
     <section class="ac-explore ac-section"><div><p class="ac-kicker">Geografie und Handwerk</p><h2>Essigtraditionen aus ${data.regions.length} Regionen</h2><p>Von den Obstgärten im Thurgau bis zu den Reifegärten von Kagoshima. Entdecke Rohstoffe, Herstellung und typische Verwendungen.</p>${link(route('weltkarte'),'Essigweltkarte öffnen','ac-button')}</div><ul class="ac-home-regions">${data.regions.map(r=>`<li>${link(regionUrl(r.slug),r.name)}</li>`).join('')}</ul></section>
     <section class="ac-section"><div class="ac-section-heading"><h2>Aus dem Magazin</h2>${link(route('magazin'),'Alle Beiträge')}</div><div class="ac-stories">${data.magazine.slice(0,2).map(article=>`<article><h3>${link(route('magazin',article.slug),article.title)}</h3><p>${escape(article.intro)}</p></article>`).join('')}</div></section>
-    <section class="ac-section ac-workbench"><h2>Probieren und festhalten</h2><ul><li>${pen('wheel')}${link(route('geschmacksatlas'),'Geschmacksprofile vergleichen')}</li><li>${pen('spoon')}${link(route('degustationsbuch'),'Eigene Degustationen festhalten')}</li><li>${pen('book')}${link(route('lexikon'),'Im Essiglexikon nachschlagen')}</li></ul></section>`;
+    <section class="ac-section ac-workbench"><h2>Probieren und festhalten</h2><ul><li>${link(route('geschmacksatlas'),'Geschmacksprofile vergleichen')}</li><li>${link(route('degustationsbuch'),'Eigene Degustationen festhalten')}</li><li>${link(route('lexikon'),'Im Essiglexikon nachschlagen')}</li></ul></section>`;
 }
 
 const pages = {
@@ -193,7 +193,7 @@ export function academyPage({section,entry},params,data,products) {
       case 'degustationsbuch': body=diary(); break;
     }
   }
-  const menu = `<details class="bt-menu"><summary>${pen(symbols[section])} ${section?pages[section][0]:'Essigakademie'} <span>Alle Themen</span></summary><nav class="ac-nav" aria-label="Essigakademie"><ul>${nav.map(([slug,label])=>`<li><a href="${route(slug)}"${slug===section?` aria-current="${entry?'location':'page'}"`:''}>${pen(symbols[slug])}${label}</a></li>`).join('')}</ul></nav></details>`;
+  const menu = `<details class="bt-menu"><summary> ${section?pages[section][0]:'Essigakademie'} <span>Alle Themen</span></summary><nav class="ac-nav" aria-label="Essigakademie"><ul>${nav.map(([slug,label])=>`<li><a href="${route(slug)}"${slug===section?` aria-current="${entry?'location':'page'}"`:''}>${label}</a></li>`).join('')}</ul></nav></details>`;
   const topic = entry?pages[section][0]:'Biottos Essigakademie';
   const content = `<div class="academy">${menu}<div class="ac-wrap">${crumb}${section?deck(topic,title,description):''}${body}</div></div>`;
   const noindex = ['q','gericht-finden','vergleichen','profil'].some(key=>params.has(key));
