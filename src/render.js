@@ -83,10 +83,10 @@ function nav(path,mobile=false){
  const items=`
    ${group('Shop',link('/sortiment','Shop – alle Produkte')+catalog)}
    ${link('/produkte/apfelbalsamico','Apfelbalsamico '+apple,'bt-menu-apple')}
-   ${group('Geschenke',link('/geschenkkoerbe','Geschenkkörbe &amp; Duos')+link('/geschenk-konfigurator','Geschenk gestalten')+link('/firmengeschenke','Firmengeschenke'))}
+   ${group('Geschenke',link('/geschenkkoerbe','Geschenkkörbe &amp; Duos')+link('/geschenk-konfigurator','Geschenk gestalten')+link('/firmengeschenke','Firmengeschenke')+link('/firmengeschenke-thurgau','Geschenke nach Budget'))}
    ${group('Essigakademie',academy.map(([suffix,label])=>link('/essigakademie'+suffix,label)).join(''))}
    ${link(BUSINESS_PATH,'Firmen &amp; Gastronomie')}
-   ${group('Hof &amp; Lädeli',link('/kochservice','Kochservice')+farm)}
+   ${group('Hof &amp; Lädeli',link('/genussreise-maischhausen','Hofbesuch mit Degustation')+link('/kochservice','Kochservice')+farm)}
    ${link('/ueber-uns','Über uns')}
    ${link('/kontakt','Kontakt')}
  `;
