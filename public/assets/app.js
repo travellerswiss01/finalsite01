@@ -218,6 +218,18 @@ function flushQuantities(){
  quantitySave=saveQuantities().finally(()=>{quantitySave=null;});
  return quantitySave;
 }
+// Close the desktop list when tabbing beyond it or switching to the mobile layout.
+const desktopNav=document.querySelector('.desktop-nav');
+if(desktopNav){
+ const closeGroups=()=>desktopNav.querySelectorAll('details[open]').forEach(group=>group.open=false);
+ desktopNav.addEventListener('focusout',event=>{
+  const group=event.target.closest('.nav-dropdown[open]');
+  if(group && event.relatedTarget && !group.contains(event.relatedTarget))group.open=false;
+ });
+ window.matchMedia('(min-width: 1200px)').addEventListener('change',closeGroups);
+ window.addEventListener('pagehide',closeGroups);
+}
+
 // Keep the server-rendered details usable even if scripts or modal dialogs are unavailable.
 const mobileNav=document.querySelector('.mobile-nav');
 if(mobileNav && typeof HTMLDialogElement!=='undefined' && HTMLDialogElement.prototype.showModal){

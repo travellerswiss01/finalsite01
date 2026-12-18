@@ -77,3 +77,17 @@ test('mobile menu includes the search form, four disclosure groups and direct li
  assert.match(menu,/data-cart-open [^>]*aria-controls="CartDrawer"/);
  assert.match(menu,/Warenkorb<span data-cart-count hidden>0<\/span>/);
 });
+
+test('horizontal navigation mirrors the mobile groups and keeps the golden apple link on product pages',()=>{
+ const html=shell('',{path:'/produkte/apfelbalsamico'});
+ const desktop=html.split('<nav class="desktop-nav"')[1].split('</nav>')[0];
+ const mobile=html.split('<details class="mobile-nav">')[1].split('<nav aria-label="Hauptmenü">')[1].split('</nav>')[0];
+ const targets=nav=>[...nav.matchAll(/<a href="([^"]+)"/g)].map(m=>m[1]);
+ assert.deepEqual(targets(desktop),targets(mobile));
+ assert.deepEqual([...desktop.matchAll(/<details class="nav-dropdown" name="desktop-sections"><summary>([^<]+)</g)].map(m=>m[1].trim()),
+  ['Shop','Geschenke','Essigakademie','Hof &amp; Lädeli']);
+ assert.equal(desktop.match(/<ul class="dropdown">/g).length,4);
+ assert.match(desktop,/href="\/produkte\/apfelbalsamico" class="bt-menu-apple" aria-current="page">Apfelbalsamico <svg aria-hidden="true"/);
+ assert.match(desktop,/href="\/sortiment">Shop – alle Produkte/);
+ assert.doesNotMatch(desktop,/academy-nav-link/);
+});
