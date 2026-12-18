@@ -475,7 +475,8 @@ document.addEventListener('keydown',e=>{
 });
 syncCart().catch(err=>{if(document.querySelector('[data-cart-page-content]')){document.querySelector('[data-cart-page-content]').textContent='Warenkorb konnte nicht geladen werden.';error(err.message);}});
 
-const accountLink=document.querySelector('.account-link');
+// The header goes straight to Shopify. The footer also offers order and profile shortcuts.
+const accountLink=document.querySelector('[data-account-menu]');
 const accountSheet=document.getElementById('AccountSheet');
 const plainAccountClick=event=>event.button===0&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey;
 if(accountLink&&typeof accountSheet?.showModal==='function'){
@@ -515,7 +516,7 @@ function openAccountWindow(event){
  }
  if(accountSheet?.open)accountSheet.close();
 }
-document.querySelectorAll('a[data-account-window]:not(.account-link)').forEach(link=>{
+document.querySelectorAll('a[data-account-window]:not([data-account-menu])').forEach(link=>{
  link.addEventListener('click',openAccountWindow);
 });
 
