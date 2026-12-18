@@ -607,6 +607,84 @@ if(notices){
  update();
 }
 
+
+function setupGuide(guide){
+ const dialog=guide.querySelector('dialog');
+ const body=dialog.querySelector('[data-body]');
+ const answers=[];
+ const options=[...guide.querySelectorAll('template[data-pick]')];
+ const questions=()=>{
+  const gift=answers[0]===1;
+  return [
+   ['Für wen suchst du etwas?','Für meine Küche','Zum Verschenken'],
+   gift?['Was macht der Person Freude?','Feine Salatsaucen','Süsses zum Zmorge','Verschiedenes zum Probieren']:
+    ['Was magst du besonders?','Fruchtig und süss-sauer','Kräftige Säure','Fruchtige Süsse'],
+   gift?['Wie gross darf das Geschenk sein?','Ein kleines Mitbringsel','Etwas zum Teilen']:
+    ['Wie oft möchtest du es geniessen?','Erst einmal probieren','Regelmässig']
+  ];
+ };
+ function result(){
+  const [gift,taste,large]=answers;
+  const picks=gift?
+   [['apfelbalsamico','balsamico-duo'],['birnel','birnel'],['balsamico-duo','thurgauer-choerbli']]:
+   [['apfelbalsamico','apfelbalsamico'],['apfelessig','apfelessig'],['birnel','birnel']];
+  const handle=picks[taste][large];
+  const tips={
+   apfelbalsamico:'Apfeldicksaft rundet die Säure des gereiften Essigs ab. Probiere ihn mit Baumnussöl auf Nüsslisalat.',
+   apfelessig:'Für eine klare Säure im Dressing. Mit Senf und Rapsöl passt er besonders gut zu Kartoffelsalat.',
+   birnel:'Für süsse Momente am Frühstückstisch. Ein Löffel Birnendicksaft verfeinert Naturjoghurt oder ein Butterbrot.',
+   'birnen-balsamico':'Ein fruchtiger Akzent für Salate mit Birnenspalten und Baumnüssen.',
+   'balsamico-duo':'Zwei Flaschen zum Vergleichen. Dazu passen frisches Brot und ein mildes Öl für eine kleine Degustation.',
+   'thurgauer-choerbli':'Mehrere Thurgauer Spezialitäten laden zum gemeinsamen Probieren ein.',
+   'thurgauer-apfelharass':'Eine Auswahl aus dem Thurgau zum Teilen und Entdecken.'
+  };
+  const alternatives={'apfelbalsamico':'birnen-balsamico','thurgauer-choerbli':'thurgauer-apfelharass','balsamico-duo':'apfelbalsamico'};
+  const find=h=>options.filter(o=>o.dataset.pick===h).sort((a,b)=>a.dataset.volume-b.dataset.volume);
+  let list=find(handle);
+  const substitute=!list.length;
+  if(substitute)list=find(alternatives[handle]);
+  const chosen=list.at(large?-1:0);
+  if(!chosen){
+   body.innerHTML='<h2 id="bt-question" tabindex="-1">Zurzeit kein passender Treffer</h2><p>Versuche eine andere Auswahl oder entdecke unser ganzes Sortiment.</p><a href="/sortiment">Zum Sortiment →</a>';
+   return;
+  }
+  body.replaceChildren(chosen.content.cloneNode(true));
+  const size=list.length>1?(large?'Die grössere Variante ':'Die kleinere Variante ')+(gift?(large?'eignet sich zum Teilen. ':'passt als Mitbringsel. '):(large?'lohnt sich bei regelmässiger Verwendung. ':'eignet sich zum Kennenlernen. ')):'';
+  body.querySelector('p').textContent=(substitute?'Als verfügbare Alternative empfehlen wir diese Auswahl. ':'')+size+tips[chosen.dataset.pick];
+ }
+ function draw(){
+  const step=answers.length;
+  guide.querySelector('[data-step]').textContent=step===3?'Unsere Empfehlung':'Frage '+(step+1)+' von 3';
+  guide.querySelector('[data-back]').hidden=!step;
+  guide.querySelector('[data-reset]').hidden=step<2;
+  if(step===3)result();
+  else{
+   const [title,...choices]=questions()[step];
+   body.innerHTML='<h2 tabindex="-1" id="bt-question"></h2>';
+   body.firstChild.textContent=title;
+   choices.forEach((label,i)=>{
+    const button=document.createElement('button');
+    button.type='button';
+    button.textContent=label;
+    button.onclick=()=>{answers.push(i);draw()};
+    body.append(button);
+   });
+  }
+  dialog.scrollTop=0;
+  if(dialog.open)body.querySelector('h2').focus({preventScroll:true});
+ }
+ function start(){
+  answers.length=0;draw();dialog.showModal();body.querySelector('h2').focus();
+ }
+ guide.querySelector('[data-back]').onclick=()=>{answers.pop();draw()};
+ guide.querySelector('[data-reset]').onclick=()=>{answers.length=0;draw()};
+ guide.querySelector('.bt-start').onclick=start;
+ guide.hidden=false;
+ if(location.hash==='#produktberater')start();
+ window.addEventListener('hashchange',()=>{if(location.hash==='#produktberater'&&!dialog.open)start()});
+}
+document.querySelectorAll('.bt-guide').forEach(setupGuide);
+
 const offerCarousel=document.querySelector('[data-offer-carousel]');
 if(offerCarousel){
  const slides=[...offerCarousel.querySelectorAll('[data-offer-slide]')];

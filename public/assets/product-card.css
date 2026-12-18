@@ -725,3 +725,24 @@ body .announcement[data-nosnippet]{
 .bl-pair{margin:0;grid-template-columns:1fr 1.35fr;align-items:center}
 .bl-note{margin-top:clamp(34px,5vw,72px);border-top:1px solid #c6ccbf;padding-top:28px}
 @media(max-width:760px){.bl-gifts,.bl-pair{grid-template-columns:1fr}.bl-story header,.bl-note{text-align:left}.bl-gifts img{aspect-ratio:1/1;object-fit:cover;object-position:center 60%}.bl-story small{letter-spacing:.07em}.bl-story .business-contact{font-size:.96rem}}
+
+.bt-guide[hidden],.bt-guide [hidden]{display:none!important}
+.bt-guide{padding-block:18px;scroll-margin-top:100px}
+.bt-guide button,.bt-guide a{cursor:pointer;color:inherit;font:inherit;border:0;background:none;letter-spacing:normal;min-height:44px;text-transform:none}
+.bt-guide .bt-start{background:#183b31;color:white;display:grid;grid-template-columns:1fr auto;text-align:left;align-items:center;width:100%;padding:20px clamp(18px,4vw,48px);font:normal clamp(24px,3vw,38px)/1.15 Georgia,serif}
+.bt-start span,.bt-guide small{display:block;font:600 12px/1.5 var(--pc-font);letter-spacing:.1em;text-transform:uppercase}
+.bt-start span{color:#e5d7ba;margin-bottom:6px}
+.bt-start b{grid-area:1/2/3/3;font-weight:400;padding-left:10px}
+.bt-guide dialog{position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(530px,94vw);max-height:90dvh;overflow:auto;overscroll-behavior:contain;background:#f8f7f2;color:var(--pc-ink);border:0;padding:clamp(22px,5vw,46px);font:16px/1.5 var(--pc-font)}
+.bt-guide dialog::backdrop{background:rgb(9 13 12/.62)}
+.bt-guide form{position:absolute;right:10px;top:8px;margin:0}
+.bt-guide form button{width:44px;font-size:28px}
+.bt-guide small{color:#365448;margin-right:25px}
+.bt-guide h2{font:normal clamp(26px,4vw,36px)/1.1 Georgia,serif;color:#183b31;margin:20px 0;outline:none}
+.bt-guide [data-body] button,.bt-guide a{display:flex;width:100%;justify-content:space-between;align-items:center;text-align:left;background:white;padding:15px;margin-top:10px;font-weight:550;box-sizing:border-box;text-decoration:none}
+.bt-guide [data-body] button:after{content:'→';margin-left:8px}
+.bt-guide [data-body] button:hover,.bt-guide a,.bt-guide .bt-start:hover{background:#102f26;color:white}
+.bt-guide :is(a,button):focus-visible{outline:3px solid var(--pc-focus);outline-offset:3px}
+.bt-guide footer{display:flex;justify-content:space-between;background:none;padding:0;margin:12px 0 0;color:#365448;font-size:14px}
+.bt-guide img{display:block;width:100%;height:clamp(78px,19dvh,180px);object-fit:contain;margin-top:12px}
+.bt-guide p{font:inherit;margin:14px 0}
