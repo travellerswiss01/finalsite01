@@ -32,6 +32,11 @@ export const discoveryPages = {
     description: 'Firmengeschenke aus dem Thurgau zusammenstellen oder Essig und Balsamico für die Restaurantküche degustieren. Frag die Familie Zehnder in Maischhausen.',
     content: `<section class="container page-content bt-business">
       <div class="bt-heading"><h1>Für Firmen &amp; Gastronomie</h1></div>
+      <section aria-label="Fachhandel" style="margin:1.5rem 0 2rem;padding:1.5rem;background:#f4f2ec;color:#183b31">
+        <h2>Für den Fachhandel</h2>
+        <p>Du möchtest unseren Apfelbalsamico ins Sortiment aufnehmen? Stelle ab sechs Flaschen deine eigene Mischung aus Sorten und Grössen zusammen.</p>
+        <a class="business-contact" href="https://biottoslaedeli.myshopify.com/pages/fachhandel">Zum Händlerbereich →</a>
+      </section>
       <div class="business-options">
         <section>
           ${engraving('gift')}
