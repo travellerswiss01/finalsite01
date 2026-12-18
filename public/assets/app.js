@@ -218,9 +218,53 @@ function flushQuantities(){
  quantitySave=saveQuantities().finally(()=>{quantitySave=null;});
  return quantitySave;
 }
+// Keep the server-rendered details usable even if scripts or modal dialogs are unavailable.
+const mobileNav=document.querySelector('.mobile-nav');
+if(mobileNav && typeof HTMLDialogElement!=='undefined' && HTMLDialogElement.prototype.showModal){
+ const toggle=mobileNav.querySelector('summary');
+ const panel=mobileNav.querySelector('.bt-menu');
+ const menu=document.createElement('dialog');
+ menu.id='MobileMenu';
+ menu.setAttribute('aria-label','Hauptmenü');
+ toggle.setAttribute('aria-controls',menu.id);
+ toggle.setAttribute('aria-haspopup','dialog');
+ menu.append(panel);
+ document.body.append(menu);
+ const closeButton=panel.querySelector('[data-nav-close]');
+ closeButton.autofocus=true;
+ const desktop=window.matchMedia('(min-width: 1200px)');
+ function closeMenu(){
+  if(!menu.open)return;
+  menu.close();
+  mobileNav.open=false;
+  if(!desktop.matches)toggle.focus({preventScroll:true});
+ }
+ toggle.addEventListener('click',event=>{
+  event.preventDefault();
+  mobileNav.open=true;
+  panel.querySelectorAll('details[open]').forEach(group=>group.open=false);
+  menu.showModal();
+  closeButton.focus({preventScroll:true});
+  panel.querySelector('nav').scrollTop=0;
+  menu.scrollTop=0;
+ });
+ menu.addEventListener('cancel',event=>{event.preventDefault();closeMenu();});
+ menu.addEventListener('click',event=>{
+  if(event.target===menu || event.target.closest('[data-nav-close],a'))closeMenu();
+ });
+ // Keep the newly selected group reachable as its predecessor collapses.
+ panel.addEventListener('toggle',event=>{
+  const group=event.target;
+  if(!group.matches('details[open]'))return;
+  group.querySelector('summary').scrollIntoView({block:'nearest',behavior:'instant'});
+ },true);
+ desktop.addEventListener('change',()=>{if(desktop.matches)closeMenu();});
+ window.addEventListener('pagehide',closeMenu);
+}
+
 function openCart(trigger){
  if(!drawer||typeof drawer.showModal!=='function'){location.href='/warenkorb';return;}
- if(drawer.open)return;opener=trigger;oldOverflow=document.body.style.overflow;drawer.showModal();document.body.style.overflow='hidden';
+ if(drawer.open)return;opener=trigger.closest('#MobileMenu')?document.querySelector('.header-actions .cart-link'):trigger;oldOverflow=document.body.style.overflow;drawer.showModal();document.body.style.overflow='hidden';
  if(confirmation)confirmation.hidden=true;
 }
 drawer?.addEventListener('close',()=>{document.body.style.overflow=oldOverflow;const focus=opener?.closest('[data-cart-confirmation]')?document.querySelector('.cart-link'):opener;focus?.focus({preventScroll:true});});
@@ -360,7 +404,7 @@ document.addEventListener('click',async e=>{
   finally{setBusy(false);}
  }
  if(!e.target.closest('.nav-dropdown'))document.querySelectorAll('.nav-dropdown[open]').forEach(el=>el.open=false);
- if(!e.target.closest('.mobile-nav'))document.querySelectorAll('.mobile-nav[open]').forEach(el=>el.open=false);
+ if(!e.target.closest('.mobile-nav')&&!document.querySelector('#MobileMenu[open]'))document.querySelectorAll('.mobile-nav[open]').forEach(el=>el.open=false);
 });
 
 function editQuantity(input,commit){
@@ -467,6 +511,7 @@ document.addEventListener('change',e=>{
 });
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'){
+  if(document.querySelector('#MobileMenu[open]'))return;
   const menu=e.target.closest?.('.nav-dropdown[open],.mobile-nav[open],.shop-filters[open]');
   if(menu){menu.open=false;menu.querySelector('summary').focus();}
   else document.querySelectorAll('.nav-dropdown[open],.mobile-nav[open]').forEach(el=>el.open=false);

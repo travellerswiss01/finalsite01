@@ -39,7 +39,7 @@ test('Account actions use the correct hosted destinations without collecting sig
 test('All account links preserve the shop in the original tab, including the footer and no-script fallback', () => {
   const html = shell('');
   const links = [...html.matchAll(/<a [^>]*href="([^"]+)"[^>]*>/g)].filter(([, href]) => href.startsWith(account));
-  assert.equal(links.length, 5);
+  assert.equal(links.length, 6); // Header, mobile drawer, footer and three account actions.
   for (const [link] of links) {
     assert.match(link, /data-account-window/);
     assert.match(link, /target="_blank"/);
@@ -62,7 +62,7 @@ test('The optional account menu shows the original logo and explains email acces
 test('German and English account links preserve the Swiss region for all actions', () => {
   for (const [language, expected] of [['de-CH','de'],['en','en']]) {
     const links = [...shell('', { language }).matchAll(/href="([^"]+)" data-account-window/g)];
-    assert.equal(links.length, 5);
+    assert.equal(links.length, 6); // Header, mobile drawer, footer and three account actions.
     for (const [, href] of links) {
       const url = new URL(href.replaceAll('&amp;', '&'));
       assert.equal(url.origin, 'https://shopify.com');

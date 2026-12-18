@@ -54,3 +54,26 @@ test('business visitors can choose between gifts and a tasting without signing i
   assert.ok(content.includes('href="'+link+'"'));
  assert.equal(content.match(/href="mailto:/g).length,2);
 });
+
+test('mobile menu includes the search form, four disclosure groups and direct links without scripts',()=>{
+ const html=shell('',{path:'/produkte/apfelbalsamico'});
+ const menu=html.split('<details class="mobile-nav">')[1].split('<a class="brand"')[0];
+ assert.match(menu,/aria-label="Hauptmenü"/);
+ assert.match(menu,/href="\/" aria-label="Biottos Lädeli – Startseite"><img src="\/assets\/logo-740.webp"/);
+ assert.match(menu,/data-nav-close aria-label="Menü schliessen"/);
+ assert.match(menu,/role="search" action="\/suche" method="get"/);
+ assert.match(menu,/type="search" name="q"/);
+ const nav=menu.split('<nav aria-label="Hauptmenü">')[1].split('</nav>')[0];
+ assert.deepEqual([...nav.matchAll(/<details name="mobile-sections"><summary>([^<]+)</g)].map(m=>m[1].trim()),
+  ['Shop','Geschenke','Essigakademie','Hof &amp; Lädeli']);
+ const rows=nav.replace(/<details [^>]*><summary>([^<]+)[\s\S]*?<\/details>/g,'$1');
+ assert.deepEqual([...rows.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(m=>m[1].replace(/<[^>]*>/g,'').trim()),
+  ['Shop','Apfelbalsamico','Geschenke','Essigakademie','Firmen &amp; Gastronomie','Hof &amp; Lädeli','Über uns','Kontakt']);
+ assert.match(rows,/href="\/produkte\/apfelbalsamico" class="bt-menu-apple" aria-current="page"/);
+ for(const dest of ['/sortiment','/geschenk-konfigurator','/firmengeschenke','/essigakademie/essigfinder','/essigakademie/weltkarte']){
+  assert.ok(nav.includes('href="'+dest+'"'),dest);
+ }
+ assert.match(menu,/data-account-window target="_blank" rel="noopener noreferrer"/);
+ assert.match(menu,/data-cart-open [^>]*aria-controls="CartDrawer"/);
+ assert.match(menu,/Warenkorb<span data-cart-count hidden>0<\/span>/);
+});
