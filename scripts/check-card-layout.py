@@ -122,6 +122,15 @@ with sync_playwright() as pw:
     p.set_viewport_size({'width':w,'height':900})
     p.evaluate("new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))")
     p.evaluate("Promise.all([...document.querySelectorAll('.pc-photo img')].map(i=>i.decode().catch(()=>null)))")
+    if path=='/':
+     # The compact cards show a plus until the shopper opens the size picker.
+     for picker in p.locator('.pc-options').all():
+      picker.evaluate('e=>e.open=false')
+      toggle=picker.locator('summary')
+      box=toggle.bounding_box()
+      check(bool(box and box['width']>=44 and box['height']>=44),f'{w} compact control')
+      toggle.press('Enter')
+      check(picker.locator('.pc-buy').is_visible(),f'{w} compact purchase path')
     row=p.evaluate(audit)
     targets.update(row.pop('urls'))
     for err in row.pop('errors'):check(False,f'{path} {w}: {err}')

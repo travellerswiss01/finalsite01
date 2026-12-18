@@ -43,7 +43,7 @@ function giftControls(p,v,handle,pictures){
 }
 
 // Only pass markup from trusted server renderers in details. Editorial text goes into copy.
-export function productCard(p,{context='catalog',anchor='',heading=2,copy='',details='',preferred,gift=false,hosted='',labelled=false}={}){
+export function productCard(p,{context='catalog',anchor='',heading=2,copy='',details='',preferred,gift=false,hosted='',labelled=false,compact=false}={}){
  if(!p?.variants?.length)return '';
  const v=p.variants.find(x=>x.id===preferred)||p.variants.find(isPurchasable)||p.variants.find(hasPrice)||p.variants[0];
  const handle=escape(p.handle),title=escape(p.title),nameTag=heading===3?'h3':'h2';
@@ -58,18 +58,23 @@ export function productCard(p,{context='catalog',anchor='',heading=2,copy='',det
  const media=picture?`<div class="pc-media">
   <a class="pc-photo" href="${escape(img?.url||href)}" data-photo aria-label="${title} · Foto vergrössern" aria-haspopup="dialog">${picture}<span>${expand}</span></a></div>`:'';
  const warning=note.startsWith('Abgebildet:')?note:'';
+ const fold=compact&&picture&&!pending&&!gift;
+ const from=fold&&enabled&&p.variants.some(x=>isPurchasable(x)&&Number(x.price.amount)>Number(v.price.amount))&&
+  !p.variants.some(x=>isPurchasable(x)&&Number(x.price.amount)<Number(v.price.amount));
  const info=`<${nameTag} class="pc-title"><a ${titleLink}>${title}</a></${nameTag}>
-  <span class="pc-price" ${gift?'data-gift-price':'data-price'} aria-live="polite">${variantPrice(v)}</span>
+  <span class="pc-price" ${gift?'data-gift-price':'data-price'} aria-live="polite">${from?'<span class="pc-from">ab </span>':''}${variantPrice(v)}</span>
   <small data-card-image-note ${warning?'':'hidden'}>${escape(warning)}</small>`;
  let controls;
  if(gift)controls=`<div class="pc-info">${info}${giftControls(p,v,handle,pictures)}</div>`;
  else if(pending)controls=`<div class="pc-info">${info}<a class="pc-buy" href="/kontakt">Produkt anfragen</a></div>`;
  else if(hosted&&enabled&&p.variants.length===1)controls=`<div class="pc-info">${info}<span class="pc-size">${escape(cleanTitle(p,v))}</span>${hosted}</div>`;
  else controls=`<form class="product-form" data-product="${escape(p.id)}" action="${cartAction}" method="get">
-  ${info}${pack(p,v,id,pictures)}
+  ${info}
+  ${fold?`<details class="pc-options"><summary aria-label="Grösse und Warenkorb für ${title}"><span aria-hidden="true"></span></summary>`:''}
+  ${pack(p,v,id,pictures)}
   <input type="hidden" name="quantity" value="1"><input type="hidden" name="return_to" value="/cart">
   <button class="pc-buy" type="submit" data-purchase-label="In den Warenkorb" ${enabled?'':'disabled'}>${bag}<span data-buy-text>${enabled?'In den Warenkorb':'Ausverkauft'}</span><span class="sr-only"> · ${title}</span></button>
-  <p class="form-error" role="alert" hidden></p></form>`;
+  <p class="form-error" role="alert" hidden></p>${fold?'</details>':''}</form>`;
  const giftAttrs=gift?` data-gift-item data-gift-available="${Boolean(p.availableForSale&&p.variants.some(isPurchasable))}" data-gift-search="${escape((p.title+' '+p.productType).toLocaleLowerCase('de'))}"`:'';
  return `<article class="product-card" data-card="${handle}" data-layout="${escape(context)}" ${anchor?`id="${escape(anchor)}" tabindex="-1"`:''}${giftAttrs}>
   ${media}${controls}${description}${details}

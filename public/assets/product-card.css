@@ -561,3 +561,148 @@ div.bt-menu a:hover,div.bt-menu summary:hover,div.bt-menu details [aria-current=
  .bt-menu-actions{flex-wrap:wrap;justify-content:center;gap:0 8px}
  .bt-menu-actions:before{display:none}
 }
+
+/* White storefront. Only the home page loads these locally hosted typefaces. */
+@font-face{font-family:"Biottos Serif";src:url("/assets/cormorant-garamond-700.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Biottos Sans";src:url("/assets/dm-sans-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Biottos Sans";src:url("/assets/dm-sans-700.woff2") format("woff2");font-weight:700;font-display:swap}
+:root{
+ --home-body:"Biottos Sans",Arial,sans-serif;
+ --home-serif:"Biottos Serif","Times New Roman",serif;
+ --home-green:#153b2d;--home-text:#132f24;--home-line:#e4e4df
+}
+body .announcement[data-nosnippet]{
+ min-height:32px;height:auto;background:#13382c;padding:5px 8px;
+ font:400 clamp(11px,3.22vw,13px)/1.35 var(--home-body);letter-spacing:.01em
+}
+.home-delivery{display:flex;align-items:center;justify-content:center;gap:9px}
+.home-delivery svg{flex:none}
+.announcement[data-nosnippet]+.header{border-bottom:1px solid #efefed}
+@media(max-width:599px){
+ .announcement[data-nosnippet]+.header{padding:9px 5px 9px 3px;min-height:63px;gap:0}
+ .announcement[data-nosnippet]+.header .brand img.bundled-logo{width:min(46vw,204px);max-width:100%}
+ .announcement[data-nosnippet]+.header .header-actions{gap:clamp(1px,calc(6vw - 22px),6px)}
+ .announcement[data-nosnippet]+.header .shop-link{
+  background:var(--home-green);font:700 15px/1 var(--home-body);
+  padding-inline:clamp(9px,calc(10vw - 24px),15px);
+  min-height:44px;border-block:4px solid transparent;background-clip:padding-box
+ }
+ .announcement[data-nosnippet]+.header .icon-link .icon{width:24px;height:24px}
+ .announcement[data-nosnippet]+.header .cart-count:not([hidden]){top:3px;right:2px;min-width:17px;height:17px;font:700 11px/1 var(--home-body)}
+}
+#degustation{background:#fff;color:var(--home-text);border-color:var(--home-line)}
+.home-lead,.home-range,.home-delivery,#essig-balsamico-entdecken .product-card{text-rendering:geometricPrecision}
+.home-lead{
+ display:grid;grid-template-columns:60% 40%;align-items:center;
+ max-width:1050px;min-height:clamp(377px,44vw,545px);margin:auto;
+ padding:18px clamp(20px,5vw,64px);font-family:var(--home-body)
+}
+.home-copy{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+#degustation .home-place{
+ margin:0 0 14px;font:700 clamp(10.4px,1.12vw,13px)/1.35 var(--home-body);
+ color:#796241;letter-spacing:.195em
+}
+#degustation #DegustationTitle{
+ max-width:100%;margin:0 0 13px -.04em;color:#143628;
+ font:700 clamp(36.5px,7.3vw,78px)/1.09 var(--home-serif);letter-spacing:-.03em;
+ overflow-wrap:anywhere
+}
+.home-copy .bt-degu-title-link{color:inherit;text-decoration:none}
+.home-copy .bt-degu-title-link:hover{color:#315d47}
+#degustation .home-story{
+ font:400 clamp(18px,2vw,23px)/1.3 var(--home-body);letter-spacing:-.007em;
+ margin:0;max-width:100%;color:#2e3b33
+}
+#degustation .home-price{display:flex;align-items:center;gap:8px;margin:18px 0 0;font:400 clamp(15.5px,1.55vw,19px)/1.48 var(--home-body)}
+.home-price span{color:#8b7857;font-weight:700}
+.home-order{
+ display:flex;align-items:center;justify-content:space-between;gap:8px;max-width:100%;min-height:45px;
+ width:clamp(205px,22vw,242px);margin:19px 0 0;padding:12px 15px;border-radius:4px;
+ font:700 clamp(14.8px,1.4vw,17px)/1.3 var(--home-body);letter-spacing:.001em;color:#fff;background:var(--home-green)
+}
+.home-order:hover{background:#244e3b;text-decoration:none}
+.home-order svg{width:19px;height:19px;stroke-width:2}
+.home-copy .bt-degu-request-link{
+ min-height:44px;display:flex;align-items:center;margin-top:2px;
+ color:#173f2c;font:400 clamp(14px,1.4vw,16px)/1.5 var(--home-body);
+ text-decoration:underline;text-underline-offset:.28em;text-decoration-color:#526958
+}
+.home-bottle{display:grid;grid-template-columns:minmax(0,1fr);place-items:center;min-width:0;overflow:hidden}
+.home-bottle img{
+ display:block;height:clamp(340px,41vw,504px);width:auto;max-width:none;
+ aspect-ratio:1;object-fit:contain;grid-area:1/1;justify-self:center
+}
+.home-lead:not(:has(.home-bottle)){grid-template-columns:1fr;min-height:0;padding-block:48px}
+#degustation>.bt-degu-links{margin:0 auto;padding:0 5% 14px;max-width:1200px;font:400 15px/1.4 var(--home-body)}
+#essig-balsamico-entdecken{
+ max-width:1200px;margin:0 auto;padding:16px clamp(18px,4vw,48px) 12px;
+ border-top:1px solid var(--home-line)
+}
+.home-range{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:2px 8px;margin:0 0 12px}
+.home-range #BtVinegarHeading{
+ margin:0;color:#143628;font:700 clamp(28px,3.6vw,44px)/1.24 var(--home-serif);letter-spacing:-.025em
+}
+.home-range a{
+ display:inline-flex;align-items:center;gap:6px;min-height:44px;color:#19392e;
+ font:400 clamp(13px,1.45vw,16px)/1.25 var(--home-body);letter-spacing:-.018em
+}
+.home-range a svg{width:1.3em;height:1.3em}
+#essig-balsamico-entdecken .pc-grid{margin:0 auto}
+#essig-balsamico-entdecken .product-card{
+ --home-photo:clamp(190px,124cqi,355px);
+ --pc-panel:#f7f7f5;--pc-radius:5px;color:var(--home-text);font-family:var(--home-body)
+}
+#essig-balsamico-entdecken .pc-media{height:var(--home-photo);border-radius:var(--pc-radius)}
+#essig-balsamico-entdecken .pc-photo span{display:none}
+#essig-balsamico-entdecken .pc-photo img[src*="/1000007749.png"]{height:92.5%;top:4.7%}
+#essig-balsamico-entdecken .pc-photo img[src*="ff2a8155-abdd-460b-845d-4b608fc97d57"]{height:106.6%;top:-2.9%}
+#essig-balsamico-entdecken .product-form{
+ display:flex;flex-direction:column;align-items:stretch;gap:1px;padding:10px 0 0;
+ color:inherit;font:400 16px/1.37 var(--home-body)
+}
+#essig-balsamico-entdecken .pc-title{
+ color:var(--home-text);font:700 clamp(16px,6cqi,22px)/1.37 var(--home-body);
+ letter-spacing:-.02em;text-wrap:initial
+}
+#essig-balsamico-entdecken .pc-title a{display:inline;padding:0;height:auto}
+#essig-balsamico-entdecken .pc-price{
+ display:block;min-height:0;margin:0;font:400 clamp(14.5px,5cqi,18px)/1.38 var(--home-body);
+ color:#274b38;letter-spacing:normal
+}
+.pc-options{width:100%}
+.pc-options summary{
+ position:absolute;right:2px;top:calc(var(--home-photo) - 46px);height:44px;width:44px;
+ display:grid;place-items:center;list-style:none;border-radius:50%;color:var(--home-text)
+}
+.pc-options summary::-webkit-details-marker{display:none}
+.pc-options summary span{display:grid;place-items:center;width:32px;height:32px;background:#fff;border-radius:50%;border:1px solid #ebedea}
+.pc-options summary span::before,.pc-options summary span::after{content:"";grid-area:1/1;width:14px;height:1.6px;border-radius:2px;background:currentColor}
+.pc-options:not([open]) summary span::after{transform:rotate(90deg)}
+.pc-options[open] summary span,.pc-options summary:hover span{background:var(--home-green);color:white}
+.pc-options[open] .pc-size{justify-self:stretch;justify-content:flex-start;max-width:none;min-height:44px}
+.pc-options[open] .pc-buy{width:100%;margin:0}
+.product-form:has(.pc-options[open]) .pc-from{display:none}
+@media(max-width:749px){
+ .home-lead{
+  grid-template-columns:59% 41%;padding:0 0 0 clamp(14px,4.87vw,27px);
+  min-height:clamp(340px,96.67vw,435px)
+ }
+ .home-copy{padding-top:18px;position:relative;z-index:1}
+ #degustation #DegustationTitle{font-size:clamp(26px,9.355vw,54px)}
+ #degustation .home-story{font-size:clamp(16px,4.615vw,21px);max-width:11.5em}
+ .home-bottle{height:auto;width:124%;margin-left:-24%;padding-top:9px}
+ .home-bottle img{height:clamp(305px,89.74vw,407px)}
+ .home-order{font-size:clamp(12px,3.81vw,14.8px);padding-inline:clamp(8px,calc(10vw - 24px),15px)}
+ #essig-balsamico-entdecken{padding-inline:clamp(14px,4.62vw,25px)}
+ #essig-balsamico-entdecken .pc-grid{row-gap:36px}
+ .home-range #BtVinegarHeading{font-size:clamp(22px,7.18vw,32px)}
+}
+@media(max-width:369px){
+ .home-copy{padding-top:10px}
+ #degustation .home-place{font-size:9px;margin-bottom:11px}
+ .home-order{gap:4px}
+ .home-order svg{width:16px}
+ #degustation .home-price{gap:5px;font-size:14px}
+ .home-copy .bt-degu-request-link,.home-range a{font-size:12.5px}
+ #essig-balsamico-entdecken .pc-title{font-size:14px}
+}
