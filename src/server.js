@@ -207,6 +207,40 @@ export function createApp({store=createStorefront(),origin=process.env.PUBLIC_OR
    }
    if(req.method!=='GET'&&req.method!=='HEAD'){sendJson(res,405,{error:'Methode nicht erlaubt.'});return;}
    if(pathname==='/health'){sendJson(res,200,{status:'ok'});return;}
+   if(['/agents.md','/llms.txt','/llms-full.txt'].includes(pathname)){
+    const base='https://biottoslaedeli.ch';
+    const guide=[
+     '# Biottos Lädeli',
+     '',
+     'Hofladen in Maischhausen, 8357 Guntershausen, Thurgau, Schweiz. [Über uns]('+base+'/ueber-uns)',
+     '',
+     '## Produkte und Verwendung',
+     '- [Thurgauer Apfelbalsamico]('+base+'/produkte/apfelbalsamico) aus drei Jahre gereiftem Apfelessig und Apfeldicksaft. Passt zu Salat, Käse und Gemüse.',
+     '- [Apfelessig]('+base+'/produkte/apfelessig) aus vergorenem Apfelsaft mit Essigmutter.',
+     '- [Birnen-Balsamico]('+base+'/produkte/birnen-balsamico) aus vergorenem Birnensaft und Birnendicksaft.',
+     '- [Balsamico-Duo]('+base+'/produkte/balsamico-duo) als Geschenk mit Apfel- und Birnen-Balsamico.',
+     '- [Birnel]('+base+'/produkte/birnel) ist eingekochter Birnendicksaft.',
+     '',
+     '## Einkauf und Beratung',
+     'Aktuelle Preise in CHF und Verfügbarkeit stehen bei der gewählten Variante im [Sortiment]('+base+'/sortiment). Versandkosten und Liefermöglichkeiten im Checkout prüfen.',
+     '- [Firmen und Gastronomie]('+base+'/firmen-gastronomie)',
+     '- [Geschenke zusammenstellen]('+base+'/geschenk-konfigurator)',
+     '- [Essigakademie]('+base+'/essigakademie)',
+     '- [Apple vinegar and apple balsamic in English]('+base+'/en/apple-vinegar)',
+     '- [Kontakt und Anfahrt]('+base+'/kontakt)',
+     '- [Sitemap]('+base+'/sitemap.xml)'
+    ];
+    if(pathname==='/llms-full.txt'){
+     try{
+      const products=await store.catalog();
+      const links=products.map(p=>'- ['+String(p.title).replace(/[\[\]\\\r\n]/g,' ')+']('+base+view.productUrl(p)+')');
+      if(links.length) guide.push('','## Produktverzeichnis',...links);
+     }catch{ /* Keep the guide available during a catalog outage. */ }
+    }
+    res.writeHead(200,{'Content-Type':(pathname==='/agents.md'?'text/markdown':'text/plain')+'; charset=utf-8','Cache-Control':'public, max-age=300','X-Robots-Tag':'noindex, follow'});
+    res.end(req.method==='HEAD'?undefined:guide.join('\n')+'\n');
+    return;
+   }
    if(pathname==='/robots.txt'){res.writeHead(200,{'Content-Type':'text/plain; charset=utf-8'});res.end(`User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: ${publicOrigin}/sitemap.xml\n`);return;}
    if(pathname==='/' + indexNowKey + '.txt'){
     res.writeHead(200,{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'public, max-age=3600'});
