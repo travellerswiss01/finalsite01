@@ -1,0 +1,453 @@
+[
+  {
+    "name": "Berner Rosen",
+    "origin": "Oppligen BE, um 1888",
+    "season": "September",
+    "taste": "Unter der dunkelroten Schale steckt feines, saftiges Fleisch mit einer an Himbeeren erinnernden Note.",
+    "use": "Tafelobst, Küche",
+    "url": "https://www.prospecierara.ch/pflanzen/sortenfinder/OB-11012",
+    "source": "ProSpecieRara",
+    "images": [
+      {
+        "author": "Jörgens.Mi/Wikipedia",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Berner_Rosenapfel_(apple)_jm179333.jpg",
+        "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Berner_Rosenapfel_(apple)_jm179333.jpg/960px-Berner_Rosenapfel_(apple)_jm179333.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "caption": "Frucht"
+      }
+    ]
+  },
+  {
+    "name": "Boskoop",
+    "origin": "Boskoop, Niederlande, 1856",
+    "season": "Mittelspät",
+    "taste": "Eine grosse Frucht mit ausgeprägter Säure und kräftigem Aroma. Auch als Schöner von Boskoop bekannt.",
+    "use": "Most, Backen, Kochen, Tafelobst",
+    "url": "https://www.fructus.ch/sorten/aepfel/auswahl/boskoop/",
+    "source": "FRUCTUS",
+    "images": [
+      {
+        "author": "National Fruit Collection, Brogdale",
+        "license": "OGL 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Belle_de_Boskoop_(LA_67A)_on_tree%2C_National_Fruit_Collection_(acc._1973-169).jpg",
+        "img": "https://upload.wikimedia.org/wikipedia/commons/8/89/Belle_de_Boskoop_(LA_67A)_on_tree%2C_National_Fruit_Collection_(acc._1973-169).jpg",
+        "terms": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/2/",
+        "caption": "Am Ast"
+      }
+    ]
+  },
+  {
+    "name": "Brünnerling",
+    "origin": "Österreich, in der Schweiz besonders im St. Galler Rheintal verbreitet",
+    "season": "Mittelspät",
+    "taste": "Gross, mit roter Wange auf grüngelbem Grund. Feine Aromatik mit gut eingebundener Säure.",
+    "use": "Most, Kochen, Tafelobst",
+    "url": "https://www.fructus.ch/sorten/aepfel/auswahl/bruennerling/",
+    "source": "FRUCTUS",
+    "images": []
+  },
+  {
+    "name": "Champagnerrenette",
+    "origin": "Vermutlich Champagne, Frankreich",
+    "season": "Genussreif nach Neujahr",
+    "taste": "Flache Form, saftiges Fleisch und eine an Wein erinnernde Säure. Die Süsse tritt in den Hintergrund.",
+    "use": "Most, Dörren, Tafelobst",
+    "url": "https://de.wikipedia.org/wiki/Champagnerrenette",
+    "source": "Wikipedia",
+    "images": [
+      {
+        "author": "Jörgens.Mi/Wikipedia",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Champagnerrenette_(apple)_jm26576.jpg",
+        "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Champagnerrenette_(apple)_jm26576.jpg/960px-Champagnerrenette_(apple)_jm26576.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "caption": "Frucht"
+      }
+    ]
+  },
+  {
+    "name": "Elstar",
+    "origin": "Niederlande, nach der Versuchsstation Elst benannt",
+    "season": "September",
+    "taste": "Aromatisch, sehr saftig und fein säuerlich. Eine Kreuzung aus Golden Delicious und Ingrid Marie.",
+    "use": "Tafelobst, Backen, Mus",
+    "url": "https://de.wikipedia.org/wiki/Elstar",
+    "source": "Wikipedia",
+    "images": [
+      {
+        "author": "National Fruit Collection, Brogdale",
+        "license": "OGL 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Elstar_on_tree%2C_National_Fruit_Collection_(acc._1974-005).jpg",
+        "img": "https://upload.wikimedia.org/wikipedia/commons/9/98/Elstar_on_tree%2C_National_Fruit_Collection_(acc._1974-005).jpg",
+        "terms": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/2/",
+        "caption": "Am Ast"
+      },
+      {
+        "author": "Helge Klaus Rieder",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Elstar_Freilichtmuseum_Roscheider_Hof_Ganzer_Baum_H1.jpg",
+        "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Elstar_Freilichtmuseum_Roscheider_Hof_Ganzer_Baum_H1.jpg/960px-Elstar_Freilichtmuseum_Roscheider_Hof_Ganzer_Baum_H1.jpg",
+        "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "caption": "Baum"
+      },
+      {
+        "author": "Jörgens.Mi/Wikipedia",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Elstar_(Apfel)_jm26872.jpg",
+        "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Elstar_(Apfel)_jm26872.jpg/960px-Elstar_(Apfel)_jm26872.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "caption": "Frucht"
+      }
+    ]
+  },
+  {
+    "name": "Engishofer",
+    "origin": "Engishofen TG, seit dem 19. Jahrhundert bekannt",
+    "season": "Spät bis sehr spät",
+    "taste": "Fein aromatischer Mostapfel mit deutlicher Säure. Für Cider ist seine bittersaure Note interessant.",
+    "use": "Most, Cider",
+    "url": "https://www.fructus.ch/sorten/aepfel/auswahl/engishofer/",
+    "source": "FRUCTUS",
+    "images": []
+  },
+  {
+    "name": "Florina",
+    "origin": "Angers, Frankreich",
+    "season": "Ende September",
+    "taste": "Saftig, mild und leicht duftend. Die rote Schale kann violett schimmern. Mit der Lagerung tritt die Süsse hervor.",
+    "use": "Tafelobst, Saft",
+    "url": "https://www.bogl-bw.de/florina/",
+    "source": "BOGL",
+    "images": [
+      {
+        "author": "Jörgens.Mi/Wikipedia",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Florina_(apple)_jm155658.jpg",
+        "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Florina_(apple)_jm155658.jpg/960px-Florina_(apple)_jm155658.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "caption": "Frucht"
+      }
+    ]
+  },
+  {
+    "name": "Gelbjoggler",
+    "origin": "Nordostschweiz, historisch im Thurgau vor 1900",
+    "season": "Mitte September",
+    "taste": "Frühe Mostobstsorte mit eigenständigem Aroma und gelb-grün-roter Schale.",
+    "use": "Most",
+    "url": "https://www.prospecierara.ch/pflanzen/sortenfinder/OB-11690",
+    "source": "ProSpecieRara · Didier Zurn",
+    "images": []
+  },
+  {
+    "name": "Glockenapfel",
+    "origin": "Europa, genauer Ursprung unbekannt",
+    "season": "Oktober",
+    "taste": "An seiner Glockenform zu erkennen. Knackig und saftig, mit frischer Säure. Besonders gut ab Neujahr.",
+    "use": "Tafelobst, Backen",
+    "url": "https://www.prospecierara.ch/pflanzen/sortenfinder/OB-11049",
+    "source": "ProSpecieRara",
+    "images": [
+      {
+        "author": "Jörgens.Mi/Wikipedia",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Glockenapfel_(Apfel)_jm26734.jpg",
+        "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Glockenapfel_(Apfel)_jm26734.jpg/960px-Glockenapfel_(Apfel)_jm26734.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "caption": "Frucht"
+      }
+    ]
+  },
+  {
+    "name": "Goldparmäne",
+    "origin": "Vermutlich Normandie, Frankreich",
+    "season": "Mitte bis Ende September",
+    "taste": "Süssfruchtig und fein gewürzt, mit goldroter Flammung. Später wird das Fleisch weicher.",
+    "use": "Tafelobst",
+    "url": "https://www.bogl-bw.de/goldparmaene/",
+    "source": "BOGL",
+    "images": [
+      {
+        "author": "Helge Klaus Rieder",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Goldparm%C3%A4ne_Freilichtmuseum_Roscheider_Hof_Ganzer_Baum_H7.jpg",
+        "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Goldparm%C3%A4ne_Freilichtmuseum_Roscheider_Hof_Ganzer_Baum_H7.jpg/960px-Goldparm%C3%A4ne_Freilichtmuseum_Roscheider_Hof_Ganzer_Baum_H7.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "caption": "Baum"
+      },
+      {
+        "author": "Jörgens.Mi/Wikipedia",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Goldparm%C3%A4ne_(MB)_(apple)_jm179363.jpg",
+        "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Goldparm%C3%A4ne_(MB)_(apple)_jm179363.jpg/960px-Goldparm%C3%A4ne_(MB)_(apple)_jm179363.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "caption": "Frucht"
+      }
+    ]
+  },
+  {
+    "name": "Goro",
+    "origin": "Wädenswil ZH, 1950er-Jahre",
+    "season": "Mitte September",
+    "taste": "Knackig und süss mit leichter Säure. Die Eltern sind Golden Delicious und Schweizer Orangenapfel.",
+    "use": "Tafelobst",
+    "url": "https://www.prospecierara.ch/pflanzen/sortenfinder/OB-11052",
+    "source": "ProSpecieRara",
+    "images": []
+  },
+  {
+    "name": "Granny Smith",
+    "origin": "Ryde bei Sydney, Australien",
+    "season": "Herbst",
+    "taste": "Leuchtend grün, fest und knackig. Die deutliche Säure bleibt im Gedächtnis.",
+    "use": "Tafelobst, Salat, Strudel, Saft",
+    "url": "https://www.suedtirolerapfel.com/de/unsere-aepfel/apfelsorten/12-granny-smith.html",
+    "source": "Südtiroler Apfel",
+    "images": [
+      {
+        "author": "Jörgens.Mi/Wikipedia",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Granny_Smith_(Apfel)_jm26868.jpg",
+        "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Granny_Smith_(Apfel)_jm26868.jpg/960px-Granny_Smith_(Apfel)_jm26868.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "caption": "Frucht"
+      }
+    ]
+  },
+  {
+    "name": "Grauer Hordapfel",
+    "origin": "Thurgau, 1861 in der kantonalen Obststatistik erwähnt",
+    "season": "Mittelspät",
+    "taste": "Kleine Früchte mit dunkelroten Partien, säuerlichem Saft und feinem Aroma.",
+    "use": "Most",
+    "url": "https://www.fructus.ch/sorten/aepfel/auswahl/grauer-hordapfel/",
+    "source": "FRUCTUS",
+    "images": []
+  },
+  {
+    "name": "Heimenhofer",
+    "origin": "Ursprung ungeklärt, 1903 im Thurgau erwähnt",
+    "season": "Spät",
+    "taste": "Ausgewogener Geschmack. Die mittelgrossen Äpfel tragen Rot auf grüngelber Grundfarbe.",
+    "use": "Most, Kochen, Tafelobst",
+    "url": "https://www.fructus.ch/sorten/aepfel/auswahl/heimenhofer/",
+    "source": "FRUCTUS",
+    "images": []
+  },
+  {
+    "name": "Idared",
+    "origin": "Moscow, Idaho, USA",
+    "season": "Ende Oktober",
+    "taste": "Festes, helles Fruchtfleisch, eher mild mit frischer Säure. Ein Winterapfel aus Jonathan und Wagnerapfel.",
+    "use": "Tafelobst, Lagern",
+    "url": "https://www.ogv-grossbottwar.de/obstsortengarten/sortenportraits/idared/",
+    "source": "OGV Grossbottwar",
+    "images": [
+      {
+        "author": "National Fruit Collection, Brogdale",
+        "license": "OGL 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Idared_(LA)_on_tree%2C_National_Fruit_Collection_(acc._1976-146).jpg",
+        "img": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Idared_(LA)_on_tree%2C_National_Fruit_Collection_(acc._1976-146).jpg",
+        "terms": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/2/",
+        "caption": "Am Ast"
+      },
+      {
+        "author": "Silverije",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Stablo_jabuke_Idared_u_cvatu.jpg",
+        "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Stablo_jabuke_Idared_u_cvatu.jpg/960px-Stablo_jabuke_Idared_u_cvatu.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "caption": "Baum"
+      },
+      {
+        "author": "Frank C. Müller",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Apfel_075_Idared_(fcm).jpg",
+        "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Apfel_075_Idared_(fcm).jpg/960px-Apfel_075_Idared_(fcm).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "caption": "Frucht"
+      }
+    ]
+  },
+  {
+    "name": "Jakob Lebel",
+    "origin": "Frankreich, um 1825",
+    "season": "Ende September bis Mitte Oktober",
+    "taste": "Saftig, leicht säuerlich und eher mürbe. Die breite Frucht zeigt rote Streifen auf grüngelber Haut.",
+    "use": "Backen, Dörren",
+    "url": "https://www.prospecierara.ch/pflanzen/sortenfinder/OB-11065",
+    "source": "ProSpecieRara",
+    "images": [
+      {
+        "author": "Jörgens.Mi/Wikipedia",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Jakob_Lebel_(apple)_jm179965.jpg",
+        "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Jakob_Lebel_(apple)_jm179965.jpg/960px-Jakob_Lebel_(apple)_jm179965.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "caption": "Frucht"
+      }
+    ]
+  },
+  {
+    "name": "James Grieve",
+    "origin": "Schottland, ab 1880 verbreitet",
+    "season": "Anfang September",
+    "taste": "Feines, lockeres Fruchtfleisch und deutliches Aroma. Die Schale ist orangerot gestreift.",
+    "use": "Tafelobst",
+    "url": "https://www.prospecierara.ch/pflanzen/sortenfinder/OB-11067",
+    "source": "ProSpecieRara",
+    "images": [
+      {
+        "author": "National Fruit Collection, Brogdale",
+        "license": "OGL 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:James_Grieve_(LA)_on_tree%2C_National_Fruit_Collection_(acc._1974-349).jpg",
+        "img": "https://upload.wikimedia.org/wikipedia/commons/0/09/James_Grieve_(LA)_on_tree%2C_National_Fruit_Collection_(acc._1974-349).jpg",
+        "terms": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/2/",
+        "caption": "Am Ast"
+      },
+      {
+        "author": "Jörgens.Mi/Wikipedia",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:James_Grieve_jm55270.jpg",
+        "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/James_Grieve_jm55270.jpg/960px-James_Grieve_jm55270.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "caption": "Frucht"
+      }
+    ]
+  },
+  {
+    "name": "Jonathan",
+    "origin": "Bei Esopus, New York, USA",
+    "season": "Oktober",
+    "taste": "Saftig und würzig, mit Süsse und Säure. Unter der roten Schale ist das Fruchtfleisch gelblich weiss.",
+    "use": "Tafelobst, Küche, Saft",
+    "url": "https://www.prospecierara.ch/pflanzen/sortenfinder/OB-11070",
+    "source": "ProSpecieRara",
+    "images": [
+      {
+        "author": "National Fruit Collection, Brogdale",
+        "license": "OGL 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Jonathan_(EMLA_1)_on_tree%2C_National_Fruit_Collection_(acc._1979-164).jpg",
+        "img": "https://upload.wikimedia.org/wikipedia/commons/7/71/Jonathan_(EMLA_1)_on_tree%2C_National_Fruit_Collection_(acc._1979-164).jpg",
+        "terms": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/2/",
+        "caption": "Am Ast"
+      },
+      {
+        "author": "Jörgens.Mi/Wikipedia",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Jonathan_(apple)_jm179279.jpg",
+        "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Jonathan_(apple)_jm179279.jpg/960px-Jonathan_(apple)_jm179279.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "caption": "Frucht"
+      }
+    ]
+  },
+  {
+    "name": "Kanadarenette",
+    "origin": "Vermutlich Frankreich, 1771 beschrieben",
+    "season": "Oktober",
+    "taste": "Kräftiges Aroma und viel Saft. Typisch sind die raue Schale und eine etwas unregelmässige Form.",
+    "use": "Tafelobst, Küche",
+    "url": "https://www.obstsorten-bw.de/fileadmin/Dateien/Sortenbeschreibungen/Kanadarenette_KOB.pdf",
+    "source": "Obstsorten BW",
+    "images": [
+      {
+        "author": "Silverije",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Jabuka_kanada.jpg",
+        "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Jabuka_kanada.jpg/960px-Jabuka_kanada.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "caption": "Frucht"
+      }
+    ]
+  },
+  {
+    "name": "Klarapfel",
+    "origin": "Riga, Lettland",
+    "season": "Juli",
+    "taste": "Früher, saftiger und säuerlicher Apfel. Die Schale wird von grün zu gelblich. Er hält sich nur kurz.",
+    "use": "Tafelobst, Kochen, Backen",
+    "url": "https://www.prospecierara.ch/pflanzen/sortenfinder/OB-11076",
+    "source": "ProSpecieRara",
+    "images": [
+      {
+        "author": "National Fruit Collection, Brogdale",
+        "license": "OGL 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:White_Transparent_on_tree%2C_National_Fruit_Collection_(acc._2000-096).jpg",
+        "img": "https://upload.wikimedia.org/wikipedia/commons/e/e8/White_Transparent_on_tree%2C_National_Fruit_Collection_(acc._2000-096).jpg",
+        "terms": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/2/",
+        "caption": "Am Ast"
+      }
+    ]
+  },
+  {
+    "name": "Königlicher Kurzstiel",
+    "origin": "Vermutlich Niederlande, 1613 erwähnt",
+    "season": "Ende September",
+    "taste": "Knackig, würzig und süss mit lebhafter Säure. Der goldgelbe Apfel gewinnt im Lager bis Dezember an Genussreife.",
+    "use": "Tafelobst, Dörren",
+    "url": "https://www.prospecierara.ch/pflanzen/sortenfinder/OB-11077",
+    "source": "ProSpecieRara",
+    "images": []
+  },
+  {
+    "name": "Maigold",
+    "origin": "Wädenswil ZH, 1944",
+    "season": "",
+    "taste": "Knackig, saftig und süss.",
+    "use": "",
+    "url": "https://commons.wikimedia.org/wiki/File:Cross_section_of_Maigold,_National_Fruit_Collection_(acc._1971-036).jpg",
+    "source": "National Fruit Collection",
+    "images": [
+      {
+        "author": "National Fruit Collection, Brogdale",
+        "license": "OGL 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Cross_section_of_Maigold%2C_National_Fruit_Collection_(acc._1971-036).jpg",
+        "img": "https://upload.wikimedia.org/wikipedia/commons/7/75/Cross_section_of_Maigold%2C_National_Fruit_Collection_(acc._1971-036).jpg",
+        "terms": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/2/",
+        "caption": "Querschnitt"
+      }
+    ]
+  },
+  {
+    "name": "René",
+    "origin": "Dresden-Pillnitz, Deutschland",
+    "season": "Mitte Oktober",
+    "taste": "Säuerlich, mit cremefarbenem Fruchtfleisch und hellen Schalenpunkten.",
+    "use": "",
+    "url": "https://ira.agroscope.ch/de-ch/Cms/Einzelpublikation/Download?einzelpublikationId=39033#page=28",
+    "source": "Agroscope · Sortenblatt S. 28",
+    "images": []
+  },
+  {
+    "name": "Schneiderapfel",
+    "origin": "Kanton Zürich, seit 1746 belegt",
+    "season": "Anfang Oktober",
+    "taste": "Saftig, süss-säuerlich und mild gewürzt. Die grüngelbe Schale hat oft eine rote Wange.",
+    "use": "Most, Kochen",
+    "url": "https://www.prospecierara.ch/pflanzen/sortenfinder/OB-11005",
+    "source": "ProSpecieRara",
+    "images": []
+  },
+  {
+    "name": "Usterapfel",
+    "origin": "Region Uster ZH, der Überlieferung nach aus den Niederlanden",
+    "season": "Ende September",
+    "taste": "Sehr süss und säurearm. Im Kompott kommt seine Würze besonders gut zur Geltung.",
+    "use": "Kompott, Dörren",
+    "url": "https://www.prospecierara.ch/pflanzen/sortenfinder/OB-11131",
+    "source": "ProSpecieRara",
+    "images": []
+  },
+  {
+    "name": "Waldhöfler",
+    "origin": "Thurgau, um 1850",
+    "season": "Ende Oktober",
+    "taste": "Kleine, dunkelrot marmorierte Frucht. Im festen Fleisch stecken viel Saft, kräftige Säure und eine herbe Note.",
+    "use": "Most",
+    "url": "https://www.prospecierara.ch/pflanzen/sortenfinder/OB-11133",
+    "source": "ProSpecieRara",
+    "images": []
+  }
+]

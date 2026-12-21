@@ -286,6 +286,7 @@ export function createApp({store=createStorefront(),origin=process.env.PUBLIC_OR
    }
    if(Object.hasOwn(discoveryPages,editorialPath)){
     if(pathname!==editorialPath){res.writeHead(301,{Location:editorialPath});res.end();return;}
+    if(editorialPath==='/sortenbuch')res.setHeader('Content-Security-Policy',String(res.getHeader('Content-Security-Policy')).replace("img-src 'self'","img-src 'self' https://upload.wikimedia.org"));
     const {content,...metadata}=discoveryPages[editorialPath];
     res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'});
     res.end(req.method==='HEAD'?undefined:view.shell(content,{...metadata,path:editorialPath,origin:publicOrigin}));return;

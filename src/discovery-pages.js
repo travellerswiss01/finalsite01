@@ -26,7 +26,9 @@ export const pressReports = [
   }
 ];
 
+import {book} from './sortenbuch.js';
 export const discoveryPages = {
+  '/sortenbuch': book,
   '/firmengeschenke-thurgau': {
     title: 'Firmengeschenke aus dem Thurgau',
     description: 'Drei Geschenkideen aus Maischhausen für Ihr Team und Ihre Kundschaft. Fragen Sie uns nach Verfügbarkeit, Grusskarte und Versand.',

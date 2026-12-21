@@ -1,0 +1,18 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {discoveryPages} from '../src/discovery-pages.js';
+import {home,productPage,shell} from '../src/render.js';
+import {normalizedProduct} from './fixtures.js';
+test('Sortenbuch is reachable in both menus, on the home page and from the apple balsamico',()=>{
+ const page=discoveryPages['/sortenbuch'];
+ const html=shell(page.content,{...page,path:'/sortenbuch'});
+ assert.equal((html.match(/<h1[ >]/g)||[]).length,1);
+ assert.equal((html.match(/href="\/sortenbuch"/g)||[]).length,2);
+ assert.match(html,/Gelbjoggler/);
+ assert.match(html,/Regenapfel/);
+ assert.doesNotMatch(html,/APF-\d|\bHofnotiz|Baum-Nr|Later Up My Gold|Kitzorans/);
+ const apple={...normalizedProduct,handle:'apfelbalsamico',title:'Apfelbalsamico'};
+ assert.match(home([apple]),/href="\/sortenbuch"/);
+ assert.match(productPage(apple),/Entdecke unsere Apfelsorten/);
+ assert.doesNotMatch(productPage({...apple,handle:'apfelessig'}),/Entdecke unsere Apfelsorten/);
+});
