@@ -16,3 +16,11 @@ test('Sortenbuch is reachable in both menus, on the home page and from the apple
  assert.match(productPage(apple),/Entdecke unsere Apfelsorten/);
  assert.doesNotMatch(productPage({...apple,handle:'apfelessig'}),/Entdecke unsere Apfelsorten/);
 });
+test('Tomatenkapitel enthält alle Hofnamen mit getrennten Bildnachweisen',()=>{
+ const content=discoveryPages['/sortenbuch'].content.split('id="tomaten"')[1].split('class="sb-sources"')[0];
+ assert.equal(content.match(/<article /g).length,20);
+ assert.match(content,/Süsse von Ungarn/);
+ assert.match(content,/Basler Röteli/);
+ assert.equal(content.match(/<img /g).length,content.match(/creativecommons.org/g).length);
+ assert.doesNotMatch(content,/<form|<button/);
+});
