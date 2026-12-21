@@ -28,6 +28,60 @@ export const pressReports = [
 
 import {book} from './sortenbuch.js';
 export const discoveryPages = {
+  '/pages/genusswelt': {
+    title: 'Käse und Balsamico kombinieren | Biottos Genusswelt',
+    description: 'Welcher Balsamico passt zu Schweizer Käse? Entdecke zwei Degustationen mit Appenzeller, Emmentaler AOP und Thurgauer Früchten bei Biottos Lädeli.',
+    content: `<article class="container journal-article">
+      <nav class="breadcrumbs" aria-label="Brotkrumennavigation"><a href="/">Startseite</a> / Biottos Genusswelt</nav>
+      <header class="journal-intro"><p class="journal-kicker">Biottos Genusswelt · Käse und Balsamico</p><h1>Ein Käse. Zwei Bissen.</h1><p class="journal-deck">Probier den Käse zuerst pur, dann mit einem Tropfen Balsamico. Welches Aroma bleibt am längsten?</p></header><section class="journal-article-header"><a href="/pages/appenzeller-kaese-balsamico"><img src="https://cdn.shopify.com/s/files/1/0967/9559/0922/files/Appenzeller__cheese.jpg?v=1797897110" alt="Appenzeller am Stück mit rot-blauer Rindenetikette und dünnen Käsescheiben" width="1024" height="768" decoding="async"></a><div><p class="journal-kicker">01 · Würzig und fruchtig</p><h2>Appenzeller® mit Birne</h2><p>Die Birne bringt Süsse, die Baumnuss eine feine Bitterkeit. Ein Tropfen Birnen-Balsamico verbindet beides mit der Würze des Käses.</p><a href="/pages/appenzeller-kaese-balsamico">Zum Appenzeller-Apéro →</a></div></section><section class="journal-article-header"><a href="/pages/emmentaler-kaese-balsamico"><img src="https://cdn.shopify.com/s/files/1/0967/9559/0922/files/Emmentaler.jpg?v=1797897110" alt="Schweizer Emmentaler mit grossen runden Löchern und goldener Rinde" width="948" height="800" decoding="async"></a><div><p class="journal-kicker">02 · Mild und nussig</p><h2>Emmentaler AOP mit Apfel</h2><p>Knackiger Apfel, geröstete Haselnüsse und ein Tropfen Apfelbalsamico auf warmem Ruchbrot lassen der feinen Nussnote des Käses Platz.</p><a href="/pages/emmentaler-kaese-balsamico">Zu den Emmentaler-Schnitten →</a></div></section>
+      <div class="journal-body">
+        <h2>Vom Käsekessi zum Obstgarten</h2><p>Sepp Zehnder ist Milchtechnologe EFZ und hat selbst Appenzeller® und Emmentaler hergestellt. Heute macht er bei Biottos Lädeli in Maischhausen Balsamico. In der Genusswelt verbindet er beides.</p>
+        <p>Für den nächsten Vergleich schneidest du zwei verschiedene Äpfel auf. Probiere zuerst einen säuerlichen, dann einen süssen Schnitz zum gleichen Stück Käse. Welche Sorte lässt dem Käse mehr Platz?</p>
+        <p><a href="/sortenbuch">Thurgauer Äpfel im Sortenarchiv entdecken →</a></p>
+        <p><small>Fotografie · <a href="https://commons.wikimedia.org/wiki/File:Appenzeller_(cheese).jpg">Appenzeller · Jon Sullivan</a> (gemeinfrei) &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:Emmentaler.jpg">Emmentaler · Dominik Hundhammer</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></p>
+      </div>
+    </article>`
+  },
+  '/pages/appenzeller-kaese-balsamico': {
+    title: 'Was passt zu Appenzeller Käse? | Birne und Balsamico',
+    description: 'Birne, Baumnuss oder Apfel? Entdecke, was zu mildem und kräftigem Appenzeller Käse passt, mit einem einfachen Apéro für zwei und Birnen-Balsamico.',
+    content: `<article class="container journal-article">
+      <nav class="breadcrumbs" aria-label="Brotkrumennavigation"><a href="/">Startseite</a> / <a href="/pages/genusswelt">Biottos Genusswelt</a></nav>
+      <div class="journal-article-header"><div><p class="journal-kicker">Schweizer Käse · 01</p><h1>Was passt zu Appenzeller® Käse?</h1><p class="journal-deck">Die Birne bringt Süsse, die Baumnuss eine feine Bitterkeit. Ein Tropfen Birnen-Balsamico verbindet beides mit der Würze des Käses.</p></div><div><img src="https://cdn.shopify.com/s/files/1/0967/9559/0922/files/Appenzeller__cheese.jpg?v=1797897110" alt="Appenzeller am Stück mit rot-blauer Rindenetikette und dünnen Käsescheiben" width="1024" height="768" decoding="async"></div>
+      <div class="journal-body">
+        <h2>Welche Reife liegt auf deinem Brett?</h2><p>Appenzeller® wird mit einer Kräutersulz gepflegt. Je nach Reife lohnt es sich, die Beilage zu wechseln.</p>
+        <p><strong>Mild-Würzig · mindestens 3 Monate</strong><br>Schneide eine feste Birne hauchdünn auf. Gib den Balsamico auf die Birne und lass den Käse pur. So kannst du die Frucht beim zweiten Bissen weglassen und direkt vergleichen.</p>
+        <p><strong>Kräftig-Würzig · 4 bis 5 Monate</strong><br>Nimm eine saftigere Birne und einen halben Baumnusskern. Die leicht herbe Nuss setzt der Süsse einen Kontrast entgegen.</p>
+        <h2>Ein kleiner Apéro für zwei</h2><p>Schneide 80 g Appenzeller® in sechs Stücke. Verteile sechs Birnenschnitze fächerförmig auf einem Teller. Lege den Käse daneben und brich drei Baumnusskerne darüber. Serviere den Birnen-Balsamico in einem kleinen Schälchen zum Eintauchen.</p>
+        <h2>Passt auch Apfelbalsamico dazu?</h2><p>Ja. Wenn dir die reife Birne zu süss ist, probiere einen säuerlichen Apfelschnitz mit einem Tropfen <a href="/produkte/apfelbalsamico">Apfelbalsamico</a>. Lass die Nuss für diesen Vergleich weg.</p>
+        <small>Reifeangaben von Appenzeller® · <a href="https://www.appenzeller.ch/de-ch/shop/Appenzeller-Mild-Wuerzig/360000.3">Mild-Würzig</a> und <a href="https://www.appenzeller.ch/de-ch/shop/Appenzeller-Kraeftig-Wuerzig/360002.1">Kräftig-Würzig</a></small><p>Aus unserer Manufaktur · <a href="/produkte/birnen-balsamico">Birnen-Balsamico entdecken</a></p>
+        <h2>Zum Vergleichen</h2><p><a href="/pages/emmentaler-kaese-balsamico">Emmentaler AOP mit Apfel →</a></p>
+        <p><small>Sepp Zehnder · Milchtechnologe EFZ · Biottos Lädeli</small></p>
+        <p><small>Fotografie · <a href="https://commons.wikimedia.org/wiki/File:Appenzeller_(cheese).jpg">Appenzeller · Jon Sullivan</a> (gemeinfrei)</small></p>
+      </div>
+    </article>`
+  },
+  '/pages/emmentaler-kaese-balsamico': {
+    title: 'Was passt zu Emmentaler AOP? | Apfel und Balsamico',
+    description: 'Probiere Emmentaler AOP mit Apfel, Haselnüssen und Apfelbalsamico. Mit Rezept für knusprige Emmentaler-Schnitten und Tipps zur Apfelwahl.',
+    content: `<article class="container journal-article">
+      <nav class="breadcrumbs" aria-label="Brotkrumennavigation"><a href="/">Startseite</a> / <a href="/pages/genusswelt">Biottos Genusswelt</a></nav>
+      <div class="journal-article-header"><div><p class="journal-kicker">Schweizer Käse · 02</p><h1>Was passt zu Emmentaler AOP?</h1><p class="journal-deck">Knackiger Apfel, geröstete Haselnüsse und ein Tropfen Apfelbalsamico auf warmem Ruchbrot lassen der feinen Nussnote des Käses Platz.</p></div><div><img src="https://cdn.shopify.com/s/files/1/0967/9559/0922/files/Emmentaler.jpg?v=1797897110" alt="Schweizer Emmentaler mit grossen runden Löchern und goldener Rinde" width="948" height="800" decoding="async"></div>
+      <div class="journal-body">
+        <h2>Warum der erste Tropfen aufs Brot gehört</h2><p>Beim milden Emmentaler AOP kann kräftige Säure die feine Nussnote überdecken. Gib einen Tropfen Apfelbalsamico auf die Brotkrume. Sie nimmt ihn auf, während du den Käse beim ersten Kontakt mit der Zunge noch pur schmeckst.</p>
+        <p>Für den Einstieg eignet sich Emmentaler AOP Mild/Classic. Er reift mindestens vier Monate. Bei einem länger gereiften Stück kannst du die Süsse einer reifen Birne mit der Frische des Apfels vergleichen.</p>
+        <h2>Knusprige Emmentaler-Schnitten für zwei</h2><p>Röste zwei dünne Scheiben Ruchbrot und halbiere sie. Schneide einen halben Apfel in feine Spalten und hobele 60 g Emmentaler AOP in breite Streifen.</p>
+        <p>Gib auf zwei der vier Brotstücke je einen Tropfen Apfelbalsamico. Belege alle vier mit Apfel und Käse. Zum Schluss zerdrückst du ein paar geröstete Haselnüsse darüber. Vergleiche die beiden Varianten direkt.</p>
+        <h2>Welcher Apfel passt am besten?</h2><p>Für einen frischen Biss empfehlen wir einen festen, säuerlichen Apfel. Ist dein Apfel schon sehr sauer, probiere zuerst nur das Brot mit Käse und Frucht. Vielleicht reicht dir die Säure bereits.</p>
+        <p><a href="/sortenbuch">Thurgauer Äpfel im Sortenarchiv entdecken →</a></p>
+        <p><small>Zur Reifung · <a href="https://www.emmentaler.ch/de/sorte/mild-classic">Emmentaler Switzerland, Mild/Classic</a></small></p>
+        <p>Aus unserer Manufaktur · <a href="/produkte/apfelbalsamico">Apfelbalsamico entdecken</a></p>
+        <h2>Zum Vergleichen</h2><p><a href="/pages/appenzeller-kaese-balsamico">Appenzeller® mit Birne →</a></p>
+        <p><small>Sepp Zehnder · Milchtechnologe EFZ · Biottos Lädeli</small></p>
+        <p><small>Fotografie · <a href="https://commons.wikimedia.org/wiki/File:Emmentaler.jpg">Emmentaler · Dominik Hundhammer</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></p>
+      </div>
+    </article>`
+  },
   '/sortenbuch': book,
   '/firmengeschenke-thurgau': {
     title: 'Firmengeschenke aus dem Thurgau',
