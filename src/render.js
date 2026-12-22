@@ -229,7 +229,7 @@ export function shell(content,{path='/',title='Geschenke aus dem Thurgau',descri
  const academy=path==='/essigakademie'||path.startsWith('/essigakademie/');
  const academyAssets=academy?[
   ...(path==='/essigakademie'?['<script type="module" src="/assets/academy-studio.js?v=1"></script>']:[]),
-  '<link rel="stylesheet" href="/assets/academy.css?v=biottos-b1">',
+  '<link rel="stylesheet" href="/assets/academy.css?v=genuss-2212">',
   ...(path==='/essigakademie/weltkarte'?['<link rel="stylesheet" href="/assets/academy-map.css?v=2">','<script type="module" src="/assets/academy-map.js?v=2"></script>']:[]),
   ...(path==='/essigakademie/degustationsbuch'?['<script type="module" src="/assets/academy-diary.js?v=1"></script>']:[]),
  ].join(''):'';
@@ -554,7 +554,7 @@ export function corporateGifts(){return `<section class="container page-content 
 function kitchenNotes(path) {
  const notes = {
   '/essigakademie': [
-   ['Welcher ist der beste Essig der Schweiz?', 'Was kommt auf den Tisch? Für einen Kartoffelsalat mit Bouillon empfehlen wir Apfelessig. Gib einen Löffel an die noch warmen Kartoffeln und schmecke nach zehn Minuten nochmals ab. Zu salzigem Hartkäse probieren wir zuerst einen Tropfen fruchtigen Balsamico. Einen allgemeinen Testsieger küren wir bei Biottos Lädeli nicht.'],
+   ['Welcher ist der beste Essig der Schweiz?', 'Für warmen Kartoffelsalat empfehlen wir Apfelessig, zu würzigem Käse Birnen-Balsamico. Welcher Essig am besten passt, entscheidet das Gericht.'],
    ['/apfelessig-apfelbalsamico','Apfelessig und Balsamico vergleichen']
   ],
   '/pages/genusswelt': [
