@@ -68,3 +68,20 @@ footer a[href="/bildnachweise"],.gw-sources li{font-size:14px;line-height:1.65}
 @media(min-width:860px){.gw-feature{grid-template-columns:1.1fr 1fr;align-items:start}.gw-feature img{aspect-ratio:6/5}.gw-detail{padding-top:30px}}
 @media(min-width:1050px){.gw-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:679px){.gw img{aspect-ratio:4/3}}
+
+/* Vier grosse Käseporträts, danach die kompakte Auswahl */
+.gw .gw-grid .gw-card img{border-radius:5px}
+.gw .gw-card:focus-visible{outline:3px solid #15382e;outline-offset:5px}
+@media(min-width:1050px){
+.gw .gw-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:44px 24px}
+.gw-grid>.gw-card:nth-child(-n+4){grid-column:span 2}
+.gw-grid>.gw-card:nth-child(n+5) h2{font-size:23px}
+}
+@media(max-width:679px){
+.gw .gw-grid{row-gap:28px}
+.gw-grid>.gw-card:nth-child(n+5){display:grid;grid-template-columns:30% minmax(0,1fr);gap:4px 16px;align-content:center;border-top:1px solid #dae2dc;padding-top:20px}
+.gw-grid>.gw-card:nth-child(n+5) img{grid-row:1/3;aspect-ratio:1;align-self:center}
+.gw-grid>.gw-card:nth-child(n+5) .gw-label{margin:0;align-self:end;letter-spacing:.09em}
+.gw-grid>.gw-card:nth-child(n+5) h2{padding:0;font-size:clamp(20px,5.4vw,25px)}
+.gw-grid>.gw-card:nth-child(n+5) .gw-arrow{display:none}
+}
