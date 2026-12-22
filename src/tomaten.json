@@ -1,7 +1,7 @@
 [
   {
     "name": "Green Zebra",
-    "taste": "Gelbe Streifen ziehen sich über die grüne Schale. Auch reif bleibt das Fruchtfleisch grün. Dünne Scheiben bringen Farbe und frische Säure auf den Teller.",
+    "taste": "Auch eine reife Green Zebra bleibt innen grün. Über die Schale ziehen sich gelbe Streifen. In dünnen Scheiben bringt sie eine frische Säure in den Tomatensalat.",
     "source": "https://wurzelwerk-shop.com/de-ch/collections/alle-sorten/products/salattomate-green-zebra",
     "photo": {
       "url": "https://commons.wikimedia.org/wiki/File:TomateGreenZebra.jpg",
@@ -14,7 +14,7 @@
   },
   {
     "name": "Schwarze Krim",
-    "taste": "Die breite, leicht abgeflachte Fleischtomate reift dunkelrot bis braun. Am Stiel bleibt oft ein grüner Kranz. In dicken Scheiben schmeckt sie besonders saftig.",
+    "taste": "Schneide die Schwarze Krim ruhig etwas dicker auf. So schmeckst du, wie saftig diese breite Fleischtomate ist. Die Schale wird dunkelrot bis braun, rund um den Stiel bleibt oft ein grüner Kranz.",
     "source": "https://www.kientzler-garten.de/Gourmetzauber/tomate-schwarze-krim.php",
     "photo": {
       "url": "https://commons.wikimedia.org/wiki/File:Black_krim_tomato.jpg",
@@ -27,7 +27,7 @@
   },
   {
     "name": "Berner Rose",
-    "taste": "Auf unserer Liste steht «Berner Rosen». Die rosarote Tomate hat eine feine Haut und weiches, saftiges Fleisch. Sie passt gut auf geröstetes Brot.",
+    "taste": "Rosarot, dünnhäutig und saftig. Auf geröstetem Brot zieht der Saft der Berner Rose gleich in die Krume. In unseren Aufzeichnungen steht sie als «Berner Rosen».",
     "source": "https://umg.ch/de/produkte/tomate-rose-de-berne/",
     "photo": {
       "url": "https://commons.wikimedia.org/wiki/File:Tomate_Berner_Rose_01_(fcm).jpg",
@@ -40,7 +40,7 @@
   },
   {
     "name": "Ochsenherz",
-    "taste": "Breite Schultern und eine schmalere Spitze geben dieser Fleischtomate ihren Namen. Sie hat wenige Kerne und eignet sich für eine dicke Sauce.",
+    "taste": "Vom breiten Stielansatz läuft das Ochsenherz zu einer schmalen Spitze aus. Das Fruchtfleisch hat wenig Kerne und lässt sich zu einer sämigen Sauce einkochen.",
     "source": "https://www.prospecierara.ch/pflanzen/sortenfinder/GE-672",
     "photo": {
       "url": "https://commons.wikimedia.org/wiki/File:Pirmasens-Tomate-Ochsenherz-10-2026-gje.jpg",
@@ -53,7 +53,7 @@
   },
   {
     "name": "Moneymaker",
-    "taste": "Eine klassische rote, runde Salattomate. Auf unserem Blatt steht sie bei den Fleischtomaten. Ihre gleichmässigen Scheiben passen gut ins Sandwich.",
+    "taste": "Aus der runden Moneymaker lassen sich gleichmässige Scheiben fürs Sandwich schneiden. Die rote Salattomate steht auf unserer Hofliste bei den Fleischtomaten.",
     "source": "https://www.tomatensamen.com/tomateninfo/moneymaker-tomate/",
     "photo": {
       "url": "https://commons.wikimedia.org/wiki/File:Solanum_lycopersicum_%27Moneymaker%27_%28tomato%29%2C_fruit_%28SaatPilot%29.jpg",
@@ -66,17 +66,17 @@
   },
   {
     "name": "Cherry Zuckertraube",
-    "taste": "Viele kleine rote Früchte wachsen an einer langen Rispe. Ihr süsses Aroma kommt direkt vom Strauch besonders gut zur Geltung.",
+    "taste": "An einer langen Rispe hängen viele kleine rote Tomaten. Am besten probierst du die Zuckertraube direkt vom Strauch, wenn ihre Süsse besonders gut zur Geltung kommt.",
     "source": "https://www.tomatenfreak.com/shop/cocktailtomate/tomate-zuckertraube/"
   },
   {
     "name": "Süsse von Ungarn",
-    "taste": "Die Hofliste zeigt rote, fleischige Früchte in unterschiedlichen Grössen. Bei Zollinger gibt es eine eigene Selektion Z. Welche Linie bei uns wächst, ist offen.",
+    "taste": "Unsere Aufzeichnungen zeigen rote, fleischige Tomaten in verschiedenen Grössen. Ob bei uns die Selektion Z von Zollinger wächst, wissen wir noch nicht.",
     "source": "https://www.zollinger.bio/de/shop/tomate-susse-von-ungarn-selektion-z-1204"
   },
   {
     "name": "Cherry rot",
-    "taste": "Klein, rund und rot. Halbiert geben die Früchte ihren Saft an einen Brotsalat ab. Auf den Blättern auch als «Cherry Rot» geführt.",
+    "taste": "Im Brotsalat geben die kleinen roten Tomaten ihren Saft an die gerösteten Brotwürfel ab. Dafür genügt es, sie einmal zu halbieren. Auf unserer Liste findest du sie auch als «Cherry Rot».",
     "source": null,
     "photo": {
       "url": "https://commons.wikimedia.org/wiki/File:Cherry_tomatoes_red_and_green_2009_16x9.jpg",
@@ -89,7 +89,7 @@
   },
   {
     "name": "Cherry gelb",
-    "taste": "Die kleinen gelben Früchte leuchten zwischen den Blättern. «Gelbe Cherry» und «Cherry Gelb» führen wir hier zusammen.",
+    "taste": "Zwischen den grünen Blättern leuchten kleine gelbe Früchte. Auf unseren Sortenblättern stehen dafür zwei Namen, «Gelbe Cherry» und «Cherry Gelb».",
     "source": null,
     "photo": {
       "url": "https://commons.wikimedia.org/wiki/File:Yellow_cherry_tomatoes.jpg",
@@ -102,7 +102,7 @@
   },
   {
     "name": "Schwarze Cherry",
-    "taste": "Kleine dunkelrote bis braune Früchte an Rispen. Das Foto zeigt die Sorte Black Cherry zum Vergleich. Der genaue Name unserer Linie ist offen.",
+    "taste": "An den Rispen reifen kleine Früchte von Dunkelrot bis Braun. Zum Vergleich zeigen wir die Sorte Black Cherry. Wie unsere eigene Linie genau heisst, ist noch offen.",
     "source": "https://premiumseeds.eu/de/produkt/tomate-black-cherry/",
     "photo": {
       "url": "https://commons.wikimedia.org/wiki/File:Tomate_%28_Black_Cherry%29_Cl_J_Weber01.jpg",
@@ -115,7 +115,7 @@
   },
   {
     "name": "Rispentomate",
-    "taste": "Mehrere Früchte sitzen an einem verzweigten Stiel. Die Bezeichnung beschreibt, wie die Tomaten zusammen geerntet werden.",
+    "taste": "An einem verzweigten Stiel hängen mehrere Tomaten beieinander. Wenn wir von Rispentomaten sprechen, meinen wir die Früchte, die zusammen an diesem Stiel geerntet werden.",
     "source": null,
     "photo": {
       "url": "https://commons.wikimedia.org/wiki/File:3-tomaten-2.jpg",
@@ -128,7 +128,7 @@
   },
   {
     "name": "Balkontomate",
-    "taste": "Auf dem Blatt sieht man einen dicht verzweigten Busch mit vielen kleinen Früchten. Der Name weist auf den Anbau im Topf hin.",
+    "taste": "Auf unserem Sortenblatt trägt ein dicht verzweigter Busch viele kleine Tomaten. Der Hofname deutet darauf hin, dass die Pflanze für einen Topf gedacht ist.",
     "source": null,
     "photo": {
       "url": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%BE%D0%BC%D0%B8%D0%B4%D0%BE%D1%80%D1%8B_%D0%BD%D0%B0_%D0%B1%D0%B0%D0%BB%D0%BA%D0%BE%D0%BD%D0%B5_%2848121460192%29.jpg",
@@ -141,7 +141,7 @@
   },
   {
     "name": "Orangegelbe Mittlere",
-    "taste": "Eine runde Tomate zwischen Gelb und Orange, auf der Hofliste «Orange gelbe Mittlere». In Scheiben lässt sie sich gut mit grün gestreiften Tomaten kombinieren.",
+    "taste": "Neben der grün gestreiften Green Zebra kommen die gelborangen Scheiben besonders schön zur Geltung. Diese runde Tomate steht als «Orange gelbe Mittlere» auf unserer Liste.",
     "source": null,
     "photo": {
       "url": "https://commons.wikimedia.org/wiki/File:Orange_tomato_%286951843461%29.jpg",
@@ -154,37 +154,37 @@
   },
   {
     "name": "Dattel gelb",
-    "taste": "Kleine, länglich ovale Früchte mit gelber Schale. Der Form verdanken die Datteltomaten ihren Namen. Längs halbiert passen sie auf eine Focaccia.",
+    "taste": "Die kleinen gelben Tomaten erinnern in ihrer länglichen Form an Datteln. Halbiere sie der Länge nach und lege sie mit der Schnittfläche nach oben auf die Focaccia.",
     "source": null
   },
   {
     "name": "Dattel orange",
-    "taste": "Die orange Variante steht auf unserem Blatt neben der gelben. Die kleinen länglichen Früchte hängen in Gruppen und eignen sich für Ofentomaten.",
+    "taste": "Die orangefarbenen Datteltomaten hängen in kleinen Gruppen am Stiel. Zusammen mit den gelben, die auf unserem Blatt gleich danebenstehen, passen sie gut aufs Ofenblech.",
     "source": null
   },
   {
     "name": "Basler Röteli",
-    "taste": "Das Foto auf der Hofliste zeigt kleine, nach oben schmaler werdende Früchte. Eine Verwandtschaft mit dem Baselbieter Röteli ist bislang ungeklärt.",
+    "taste": "Auf unserem Foto werden die kleinen Früchte nach oben hin schmaler. Ob unser Basler Röteli mit dem Baselbieter Röteli verwandt ist, konnten wir bisher nicht klären.",
     "source": "https://tomatenfinden.de/baselbieter-roeteli.html"
   },
   {
     "name": "Froschkönig (orange)",
-    "taste": "Die orange Salattomate könnte zu «Froschkönigs Goldkugel» passen. Für eine sichere Zuordnung fehlt die ursprüngliche Saatgutbezeichnung.",
+    "taste": "Unsere orange Salattomate erinnert an «Froschkönigs Goldkugel». Für eine sichere Zuordnung fehlt uns der ursprüngliche Name auf dem Saatgutsäckli.",
     "source": "https://chilifee.de/epages/6785a7bf-b9bd-45fa-b711-164bd13875ab.sf/de_DE/?ObjectPath=%2FShops%2F6785a7bf-b9bd-45fa-b711-164bd13875ab%2FProducts%2F1499"
   },
   {
     "name": "Russische",
-    "taste": "Die auffällig tiefen Rippen reichen vom Stielansatz weit über die roten Früchte. Der kurze Hofname lässt die genaue Sorte und ihre Herkunft offen.",
+    "taste": "Tiefe Rippen ziehen sich vom Stiel über die roten Früchte. «Russische» nennen wir sie auf dem Hof. Welche Sorte es ist und woher sie stammt, bleibt offen.",
     "source": null
   },
   {
     "name": "Sibirische",
-    "taste": "Auf dem Hofblatt hängen runde, glatte Tomaten in mehreren Reifestufen. Ob damit die Sorte Siberia gemeint ist, bleibt offen.",
+    "taste": "Auf unserem Sortenblatt hängen glatte, runde Tomaten in verschiedenen Reifestufen nebeneinander. Ob sich hinter dem Hofnamen die Sorte Siberia verbirgt, wissen wir noch nicht.",
     "source": "https://www.ethno-botanik.org/tomaten/siberia/"
   },
   {
     "name": "Schwarze Mittlere",
-    "taste": "Die mittelgrossen Früchte haben dunkle Schultern und einen rotbraunen unteren Teil. Unsere Liste führt sie getrennt von der Schwarzen Krim.",
+    "taste": "Oben an den Schultern sind die mittelgrossen Früchte dunkel, weiter unten rotbraun. In unserem Hofarchiv hat diese Tomate einen eigenen Eintrag neben der Schwarzen Krim.",
     "source": null
   }
 ]
