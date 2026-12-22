@@ -1,0 +1,36 @@
+
+#otto20{color:#183e2d;line-height:1.55;font-size:16px;max-width:1080px;margin:auto}
+#otto20 *{box-sizing:border-box}#otto20 header{background:#faf8f1;padding:30px 6%;text-align:center}
+#otto20 small{color:#795329;font-size:12px;letter-spacing:1px}
+#otto20 h2,#otto20 h3{font:normal 26px/1.16 Georgia,serif;margin:8px 0;color:#183e2d}
+#otto20 h2{font-size:clamp(30px,5vw,48px)}
+#otto20 form,#otto20 section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:18px;margin:20px 0}
+#otto20 input,#otto20 select,#otto20 button{width:100%;border:1px solid #9fada3;border-radius:8px;padding:12px;font:inherit;background:white;color:inherit;min-height:48px}
+#otto20 button{background:#183e2d;color:white;cursor:pointer}
+#otto20 article{border:1px solid #dedfd5;padding:18px;border-radius:14px;min-width:0}
+#otto20 summary{cursor:pointer;padding:10px 0;font-weight:600;color:#77422b;display:list-item}
+#otto20 article[hidden]{display:none}
+#otto20 .bild{width:min(100%,210px);aspect-ratio:1;border-radius:50%;margin:0 auto 18px;background-repeat:no-repeat}
+#otto20 .t1{background-image:url(/assets/otto-tafel-1.webp)}#otto20 .t2{background-image:url(/assets/otto-tafel-2.webp)}#otto20 .t3{background-image:url(/assets/otto-tafel-3.webp)}
+
+#otto20 .a1{background-size:738.4615384615385% auto;background-position:17.771084337349397% 20.434782608695652%}
+#otto20 .a2{background-size:743.2258064516129% auto;background-position:42.37713139418255% 21.180304127443883%}
+#otto20 .a3{background-size:685.7142857142857% auto;background-position:66.5650406504065% 20.614035087719298%}
+#otto20 .a4{background-size:768% auto;background-position:19.760479041916167% 46.24819624819625%}
+#otto20 .a5{background-size:720% auto;background-position:43.44758064516129% 46.29360465116279%}
+#otto20 .a6{background-size:768% auto;background-position:67.06586826347305% 46.32034632034632%}
+#otto20 .a7{background-size:853.3333333333334% auto;background-position:20.00983284169125% 73.76873661670236%}
+#otto20 .a8{background-size:669.7674418604652% auto;background-position:43.87755102040816% 75.43988269794721%}
+#otto20 .a9{background-size:768% auto;background-position:67.86427145708583% 75.10822510822511%}
+#otto20 .a10{background-size:805.5944055944055% auto;background-position:81.51635282457879% 65.64967695620962%}
+#otto20 .a11{background-size:743.2258064516129% auto;background-position:61.63490471414243% 47.900072411296165%}
+#otto20 .a12{background-size:720% auto;background-position:83.06451612903226% 49.200581395348834%}
+#otto20 .a13{background-size:622.7027027027027% auto;background-position:15.667011375387798% 18.171724648408585%}
+#otto20 .a14{background-size:789.0410958904109% auto;background-position:43.439363817097416% 17.841726618705035%}
+#otto20 .a15{background-size:698.1818181818181% auto;background-position:70.87132725430598% 16.666666666666668%}
+#otto20 .a16{background-size:800% auto;background-position:20.33730158730159% 45.617816091954026%}
+#otto20 .a17{background-size:960% auto;background-position:25.1937984496124% 65.96045197740114%}
+#otto20 .a18{background-size:886.1538461538462% auto;background-position:49.217221135029355% 65.22048364153628%}
+#otto20 .a19{background-size:859.7014925373135% auto;background-position:73.57563850687623% 64.62196861626248%}
+#otto20 .a20{background-size:960% auto;background-position:27.51937984496124% 83.89830508474576%}
+#otto20 form[hidden]{display:none}#otto20 [hidden]{display:none!important}#otto20 article{margin:0;overflow-wrap:anywhere}#otto20 section{align-items:start}#otto20 form>*{min-width:0}#otto20 summary{min-height:44px}#otto20 .bild{display:block;max-width:100%}@media(max-width:600px){#otto20 form{grid-template-columns:1fr 1fr;gap:8px}#otto20 input{grid-column:1/-1}#otto20 button,#otto20 select{padding:8px 4px}#otto20 header{padding:20px 10px}#otto20 section{grid-template-columns:minmax(0,1fr)}}
