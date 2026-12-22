@@ -30,10 +30,25 @@ import {book} from './sortenbuch.js';
 export const discoveryPages = {
   '/pages/genusswelt': {
     title: 'Welcher Essig passt zu welchem Käse? | Biottos Genusswelt',
-    description: 'Welcher Balsamico passt zu Schweizer Käse? Entdecke zwei Degustationen mit Appenzeller, Emmentaler AOP und Thurgauer Früchten bei Biottos Lädeli.',
+    description: 'Zwölf Schweizer Käse von Appenzeller bis Tête de Moine mit Apfel- oder Birnen-Balsamico kombinieren. Mit Rezepten für zwei und Tipps zur Käseplatte.',
     content: `<article class="container journal-article">
       <nav class="breadcrumbs" aria-label="Brotkrumennavigation"><a href="/">Startseite</a> / Biottos Genusswelt</nav>
-      <header class="journal-intro"><p class="journal-kicker">Biottos Genusswelt · Käse und Balsamico</p><h1>Ein Käse. Zwei Bissen.</h1><p class="journal-deck">Probier den Käse zuerst pur, dann mit einem Tropfen Balsamico. Welches Aroma bleibt am längsten?</p></header><section class="journal-article-header"><a href="/pages/appenzeller-kaese-balsamico"><img src="https://cdn.shopify.com/s/files/1/0967/9559/0922/files/Appenzeller__cheese.jpg?v=1797897110" alt="Appenzeller am Stück mit rot-blauer Rindenetikette und dünnen Käsescheiben" width="1024" height="768" decoding="async"></a><div><p class="journal-kicker">01 · Würzig und fruchtig</p><h2>Appenzeller® mit Birne</h2><p>Die Birne bringt Süsse, die Baumnuss eine feine Bitterkeit. Ein Tropfen Birnen-Balsamico verbindet beides mit der Würze des Käses.</p><a href="/pages/appenzeller-kaese-balsamico">Zum Appenzeller-Apéro →</a></div></section><section class="journal-article-header"><a href="/pages/emmentaler-kaese-balsamico"><img src="https://cdn.shopify.com/s/files/1/0967/9559/0922/files/Emmentaler.jpg?v=1797897110" alt="Schweizer Emmentaler mit grossen runden Löchern und goldener Rinde" width="948" height="800" decoding="async"></a><div><p class="journal-kicker">02 · Mild und nussig</p><h2>Emmentaler AOP mit Apfel</h2><p>Knackiger Apfel, geröstete Haselnüsse und ein Tropfen Apfelbalsamico auf warmem Ruchbrot lassen der feinen Nussnote des Käses Platz.</p><a href="/pages/emmentaler-kaese-balsamico">Zu den Emmentaler-Schnitten →</a></div></section>
+      <header class="journal-intro"><p class="journal-kicker">Biottos Genusswelt · Käse und Balsamico</p><h1>Zwölf Käse. Zwei Balsamicos.</h1><p class="journal-deck">Probier den Käse zuerst pur, dann mit einem Tropfen Balsamico. Welches Aroma bleibt am längsten?</p></header>
+      <div class="journal-body"><p><strong>Zu Apfelbalsamico</strong><br><a href="/pages/emmentaler-kaese-balsamico">Emmentaler AOP</a> · <a href="/pages/tete-de-moine-balsamico">Tête de Moine AOP</a> · <a href="/pages/vacherin-fribourgeois-balsamico">Vacherin Fribourgeois AOP</a> · <a href="/pages/schweizer-tilsiter-balsamico">Schweizer Tilsiter</a> · <a href="/pages/walliser-raclette-balsamico">Walliser Raclette AOP</a> · <a href="/pages/glarner-schabziger-balsamico">Glarner Schabziger</a></p>
+      <p><strong>Zu Birnen-Balsamico</strong><br><a href="/pages/appenzeller-kaese-balsamico">Appenzeller®</a> · <a href="/pages/gruyere-balsamico">Le Gruyère AOP</a> · <a href="/pages/sbrinz-balsamico">Sbrinz AOP</a> · <a href="/pages/vacherin-mont-d-or-balsamico">Vacherin Mont-d’Or AOP</a> · <a href="/pages/etivaz-balsamico">L’Etivaz AOP</a> · <a href="/pages/tomme-vaudoise-balsamico">Tomme Vaudoise</a></p></div>
+      <div class="journal-grid">
+        <article class="journal-card"><a class="journal-photo" href="/pages/gruyere-balsamico"><img loading="eager" src="https://cdn.shopify.com/s/files/1/0967/9559/0922/files/20150125_Le_Gruy_C3_A8re_AOP_R_C3_A9serve_-_Der_Schweizer_-_WikiLovesCheese_Vienna_8836.jpg?v=1797897872&amp;width=960" width="4114" height="2743" alt="Gruyère AOP Réserve mit körniger Rinde"></a><div class="journal-card-copy"><p class="journal-kicker">Birnen-Balsamico</p><h2><a href="/pages/gruyere-balsamico">Le Gruyère AOP</a></h2><p>Mit Birne und Thymian</p><a class="journal-read" href="/pages/gruyere-balsamico">Zu Le Gruyère AOP →</a></div></article>
+        <article class="journal-card"><a class="journal-photo" href="/pages/tete-de-moine-balsamico"><img loading="eager" src="https://cdn.shopify.com/s/files/1/0967/9559/0922/files/Girolle_tete_de_moine.jpg?v=1797897803&amp;width=960" width="720" height="480" alt="Eine Girolle schabt eine Rosette vom Tête de Moine"></a><div class="journal-card-copy"><p class="journal-kicker">Apfelbalsamico</p><h2><a href="/pages/tete-de-moine-balsamico">Tête de Moine AOP</a></h2><p>Rosetten auf Apfel</p><a class="journal-read" href="/pages/tete-de-moine-balsamico">Zu Tête de Moine AOP →</a></div></article>
+        <article class="journal-card"><a class="journal-photo" href="/pages/sbrinz-balsamico"><img loading="lazy" src="https://cdn.shopify.com/s/files/1/0967/9559/0922/files/Sbrinz.jpg?v=1797897803&amp;width=960" width="620" height="564" alt="Stücke von fünf Jahre gereiftem Sbrinz auf einem Holzbrett"></a><div class="journal-card-copy"><p class="journal-kicker">Birnen-Balsamico</p><h2><a href="/pages/sbrinz-balsamico">Sbrinz AOP</a></h2><p>Möckli mit Baumnüssen</p><a class="journal-read" href="/pages/sbrinz-balsamico">Zu Sbrinz AOP →</a></div></article>
+        <article class="journal-card"><a class="journal-photo" href="/pages/vacherin-fribourgeois-balsamico"><img loading="lazy" src="https://cdn.shopify.com/s/files/1/0967/9559/0922/files/VF_mi-sal_C3_A92.jpg?v=1797897860&amp;width=960" width="5184" height="3456" alt="Vacherin Fribourgeois im Anschnitt"></a><div class="journal-card-copy"><p class="journal-kicker">Apfelbalsamico</p><h2><a href="/pages/vacherin-fribourgeois-balsamico">Vacherin Fribourgeois AOP</a></h2><p>Lauchcroûtons mit Vacherin</p><a class="journal-read" href="/pages/vacherin-fribourgeois-balsamico">Zu Vacherin Fribourgeois AOP →</a></div></article>
+        <article class="journal-card"><a class="journal-photo" href="/pages/vacherin-mont-d-or-balsamico"><img loading="lazy" src="https://cdn.shopify.com/s/files/1/0967/9559/0922/files/Vacherin_Mont_d_27OR1.jpg?v=1797897862&amp;width=960" width="5184" height="3456" alt="Vacherin Mont-d’Or auf einer dunklen Platte"></a><div class="journal-card-copy"><p class="journal-kicker">Birnen-Balsamico</p><h2><a href="/pages/vacherin-mont-d-or-balsamico">Vacherin Mont-d’Or AOP</a></h2><p>Warme Kartoffeln und Birne</p><a class="journal-read" href="/pages/vacherin-mont-d-or-balsamico">Zu Vacherin Mont-d’Or AOP →</a></div></article>
+        <article class="journal-card"><a class="journal-photo" href="/pages/schweizer-tilsiter-balsamico"><img loading="lazy" src="https://cdn.shopify.com/s/files/1/0967/9559/0922/files/Tilsiter_vert.jpg?v=1797897823&amp;width=960" width="5184" height="3456" alt="Milder Schweizer Tilsiter mit grüner Etikette"></a><div class="journal-card-copy"><p class="journal-kicker">Apfelbalsamico</p><h2><a href="/pages/schweizer-tilsiter-balsamico">Schweizer Tilsiter</a></h2><p>Knackiger Käsesalat</p><a class="journal-read" href="/pages/schweizer-tilsiter-balsamico">Zu Schweizer Tilsiter →</a></div></article>
+        <article class="journal-card"><a class="journal-photo" href="/pages/walliser-raclette-balsamico"><img loading="lazy" src="https://cdn.shopify.com/s/files/1/0967/9559/0922/files/Raclette_20190720_1256.jpg?v=1797897804&amp;width=960" width="3641" height="2048" alt="Raclette am offenen Feuer im Wallis"></a><div class="journal-card-copy"><p class="journal-kicker">Apfelbalsamico</p><h2><a href="/pages/walliser-raclette-balsamico">Walliser Raclette AOP</a></h2><p>Mit Apfel und roten Zwiebeln</p><a class="journal-read" href="/pages/walliser-raclette-balsamico">Zu Walliser Raclette AOP →</a></div></article>
+        <article class="journal-card"><a class="journal-photo" href="/pages/glarner-schabziger-balsamico"><img loading="lazy" src="https://cdn.shopify.com/s/files/1/0967/9559/0922/files/Zigerbr_C3_BCt.jpg?v=1797897803&amp;width=960" width="768" height="1024" alt="Zigerbrüt mit Glarner Schabziger"></a><div class="journal-card-copy"><p class="journal-kicker">Apfelbalsamico</p><h2><a href="/pages/glarner-schabziger-balsamico">Glarner Schabziger</a></h2><p>Zigerbrüt mit Radiesli</p><a class="journal-read" href="/pages/glarner-schabziger-balsamico">Zu Glarner Schabziger →</a></div></article>
+        <article class="journal-card"><a class="journal-photo" href="/pages/etivaz-balsamico"><img loading="lazy" src="https://cdn.shopify.com/s/files/1/0967/9559/0922/files/Etivaz.jpg?v=1797897806&amp;width=960" width="5184" height="3456" alt="L’Etivaz mit Naturrinde auf einer Schieferplatte"></a><div class="journal-card-copy"><p class="journal-kicker">Birnen-Balsamico</p><h2><a href="/pages/etivaz-balsamico">L’Etivaz AOP</a></h2><p>Mit Dörrbirne und Roggenbrot</p><a class="journal-read" href="/pages/etivaz-balsamico">Zu L’Etivaz AOP →</a></div></article>
+        <article class="journal-card"><a class="journal-photo" href="/pages/tomme-vaudoise-balsamico"><img loading="lazy" src="https://cdn.shopify.com/s/files/1/0967/9559/0922/files/Tomme-IMG_5359.jpg?v=1797897806&amp;width=960" width="5616" height="3744" alt="Tomme Vaudoise zur Degustation an den Swiss Cheese Awards"></a><div class="journal-card-copy"><p class="journal-kicker">Birnen-Balsamico</p><h2><a href="/pages/tomme-vaudoise-balsamico">Tomme Vaudoise</a></h2><p>Nüsslisalat mit Birne</p><a class="journal-read" href="/pages/tomme-vaudoise-balsamico">Zu Tomme Vaudoise →</a></div></article>
+      </div>
+      <section class="journal-article-header"><a href="/pages/appenzeller-kaese-balsamico"><img src="https://cdn.shopify.com/s/files/1/0967/9559/0922/files/Appenzeller__cheese.jpg?v=1797897110" alt="Appenzeller am Stück mit rot-blauer Rindenetikette und dünnen Käsescheiben" width="1024" height="768" decoding="async"></a><div><p class="journal-kicker">01 · Würzig und fruchtig</p><h2>Appenzeller® mit Birne</h2><p>Die Birne bringt Süsse, die Baumnuss eine feine Bitterkeit. Ein Tropfen Birnen-Balsamico verbindet beides mit der Würze des Käses.</p><a href="/pages/appenzeller-kaese-balsamico">Zum Appenzeller-Apéro →</a></div></section><section class="journal-article-header"><a href="/pages/emmentaler-kaese-balsamico"><img src="https://cdn.shopify.com/s/files/1/0967/9559/0922/files/Emmentaler.jpg?v=1797897110" alt="Schweizer Emmentaler mit grossen runden Löchern und goldener Rinde" width="948" height="800" decoding="async"></a><div><p class="journal-kicker">02 · Mild und nussig</p><h2>Emmentaler AOP mit Apfel</h2><p>Knackiger Apfel, geröstete Haselnüsse und ein Tropfen Apfelbalsamico auf warmem Ruchbrot lassen der feinen Nussnote des Käses Platz.</p><a href="/pages/emmentaler-kaese-balsamico">Zu den Emmentaler-Schnitten →</a></div></section>
       <div class="journal-body">
         <h2>Welcher Essig passt zu welchem Käse?</h2>
         <p>Zu mildem Emmentaler AOP empfehlen wir Apfelbalsamico auf einem Apfelschnitz. Zu würzigem Appenzeller® passt ein Tropfen Birnen-Balsamico auf einer Baumnuss. Für frischen Ziegenkäse auf Salat eignet sich Apfelessig in der Sauce.</p>
@@ -42,7 +57,217 @@ export const discoveryPages = {
         <h2>Vom Käsekessi zum Obstgarten</h2><p>Sepp Zehnder ist Milchtechnologe EFZ und hat selbst Appenzeller® und Emmentaler hergestellt. Heute macht er bei Biottos Lädeli in Maischhausen Balsamico. In der Genusswelt verbindet er beides.</p>
         <p>Für den nächsten Vergleich schneidest du zwei verschiedene Äpfel auf. Probiere zuerst einen säuerlichen, dann einen süssen Schnitz zum gleichen Stück Käse. Welche Sorte lässt dem Käse mehr Platz?</p>
         <p><a href="/sortenbuch">Thurgauer Äpfel im Sortenarchiv entdecken →</a></p>
-        <p><small>Fotografie · <a href="https://commons.wikimedia.org/wiki/File:Appenzeller_(cheese).jpg">Appenzeller · Jon Sullivan</a> (gemeinfrei) &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:Emmentaler.jpg">Emmentaler · Dominik Hundhammer</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></p>
+        <p><small>Weitere Fotos · <a href="https://commons.wikimedia.org/wiki/File:20150125_Le_Gruy%C3%A8re_AOP_R%C3%A9serve_-_Der_Schweizer_-_WikiLovesCheese_Vienna_8836.jpg">Le Gruyère AOP · Ailura</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/at/deed.en">CC BY-SA 3.0 at</a>) · <a href="https://commons.wikimedia.org/wiki/File:Girolle_tete_de_moine.jpg">Tête de Moine AOP · PY. Stucki</a> (<a href="https://creativecommons.org/licenses/by-sa/1.0">CC BY-SA 1.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Sbrinz.jpg">Sbrinz AOP · Mussklprozz at German Wikipedia</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:VF_mi-sal%C3%A92.JPG">Vacherin Fribourgeois AOP · Guy Waterval</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Vacherin_Mont_d%27OR1.JPG">Vacherin Mont-d’Or AOP · Guy Waterval</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Tilsiter_vert.JPG">Schweizer Tilsiter · Softenpoche</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Raclette_20190720_1256.jpg">Walliser Raclette AOP · Ka23 13</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Zigerbr%C3%BCt.jpg">Glarner Schabziger · Flyout</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Etivaz.jpg">L’Etivaz AOP · Guy Waterval</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Tomme-IMG_5359.JPG">Tomme Vaudoise · Rama</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/fr/deed.en">CC BY-SA 3.0 fr</a>)<br>Fotografie · <a href="https://commons.wikimedia.org/wiki/File:Appenzeller_(cheese).jpg">Appenzeller · Jon Sullivan</a> (gemeinfrei) &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:Emmentaler.jpg">Emmentaler · Dominik Hundhammer</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></p>
+      </div>
+    </article>`
+  },
+  '/pages/gruyere-balsamico': {
+    title: 'Was passt zu Le Gruyère AOP? Birnen-Balsamico & Tipps',
+    description: 'Zu Gruyère passen Birnen-Balsamico, eine feste Birne und ein Hauch Thymian. Besonders fein auf geröstetem Baumnussbrot.',
+    content: `<article class="container journal-article">
+      <nav class="breadcrumbs" aria-label="Brotkrumennavigation"><a href="/">Startseite</a> / <a href="/pages/genusswelt">Biottos Genusswelt</a></nav>
+      <header class="journal-article-header">
+        <div><p class="journal-kicker">Schweizer Käse · 03</p><h1>Was passt zu Le Gruyère AOP?</h1><p class="journal-deck">Zu Gruyère passen Birnen-Balsamico, eine feste Birne und ein Hauch Thymian. Besonders fein auf geröstetem Baumnussbrot.</p></div>
+        <div><img loading="eager" src="https://cdn.shopify.com/s/files/1/0967/9559/0922/files/20150125_Le_Gruy_C3_A8re_AOP_R_C3_A9serve_-_Der_Schweizer_-_WikiLovesCheese_Vienna_8836.jpg?v=1797897872&amp;width=960" width="4114" height="2743" alt="Gruyère AOP Réserve mit körniger Rinde"></div>
+      </header>
+      <div class="journal-body">
+        <h2>Wie viel Frucht verträgt Gruyère?</h2><p>Der würzige Gruyère braucht wenig Begleitung. Schneide die Birne dünner als den Käse. So nimmt sie ihm beim Kauen nicht den Platz, und die Säure erreicht dich erst beim zweiten Bissen.</p>
+        <p class="journal-kicker">Für zwei Personen</p><h2>Baumnussbrot mit Gruyère</h2>
+        <p>Röste zwei Scheiben Baumnussbrot trocken in der Pfanne. Lass sie kurz ausdampfen und teile sie in je drei Stücke.</p><p>Verteile 70 g Gruyère und sechs dünne Birnenscheiben darauf. Setze auf jede Birne einen kleinen Tropfen Birnen-Balsamico.</p>
+        <h2>Beim Degustieren</h2><p>Reibe ein Blatt Thymian zwischen den Fingern und gib es nur auf die Hälfte der Brote. Welche Variante lässt den Käse länger nachklingen?</p>
+        <p>Aus Maischhausen · <a href="/produkte/birnen-balsamico">Birnen-Balsamico von Biottos Lädeli</a></p>
+        <p>Weiterprobieren · <a href="/pages/sbrinz-balsamico">Sbrinz AOP</a> oder <a href="/pages/appenzeller-kaese-balsamico">Appenzeller®</a></p>
+        <p><small><a href="https://www.schweizerkaese.ch/unser-schweizer-kaese/cheesefinder/detail/le-gruyere-aop-classic">Sorteninformationen · Schweizer Käse</a><br>Foto · <a href="https://commons.wikimedia.org/wiki/File:20150125_Le_Gruy%C3%A8re_AOP_R%C3%A9serve_-_Der_Schweizer_-_WikiLovesCheese_Vienna_8836.jpg">Le Gruyère AOP · Ailura</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/at/deed.en">CC BY-SA 3.0 at</a>)</small></p>
+        <p class="journal-back"><a href="/pages/genusswelt">← Alle zwölf Käse entdecken</a></p>
+      </div>
+    </article>`
+  },
+  '/pages/tete-de-moine-balsamico': {
+    title: 'Was passt zu Tête de Moine AOP? Apfelbalsamico & Tipps',
+    description: 'Zu Tête de Moine empfehlen wir Apfelbalsamico auf hauchdünnen Apfelscheiben. Die geschabten Rosetten bleiben dabei luftig.',
+    content: `<article class="container journal-article">
+      <nav class="breadcrumbs" aria-label="Brotkrumennavigation"><a href="/">Startseite</a> / <a href="/pages/genusswelt">Biottos Genusswelt</a></nav>
+      <header class="journal-article-header">
+        <div><p class="journal-kicker">Schweizer Käse · 04</p><h1>Was passt zu Tête de Moine AOP?</h1><p class="journal-deck">Zu Tête de Moine empfehlen wir Apfelbalsamico auf hauchdünnen Apfelscheiben. Die geschabten Rosetten bleiben dabei luftig.</p></div>
+        <div><img loading="eager" src="https://cdn.shopify.com/s/files/1/0967/9559/0922/files/Girolle_tete_de_moine.jpg?v=1797897803&amp;width=960" width="720" height="480" alt="Eine Girolle schabt eine Rosette vom Tête de Moine"></div>
+      </header>
+      <div class="journal-body">
+        <h2>Wohin mit dem Balsamico?</h2><p>Eine Girolle schabt den Halbhartkäse aus dem Jura zu feinen Rosetten. Zwischen den Falten bleibt viel Luft. Giesst du den Balsamico darüber, fallen die zarten Ränder schnell zusammen. Würze deshalb nur die Unterlage.</p>
+        <p class="journal-kicker">Für zwei Personen</p><h2>Sechs kleine Apfelblüten</h2>
+        <p>Schneide aus der Mitte eines festen Apfels sechs dünne Scheiben. Entferne das Kerngehäuse und tupfe die Schnittflächen trocken.</p><p>Verstreiche je einen Tropfen Apfelbalsamico auf den Scheiben. Setze erst kurz vor dem Servieren eine Rosette auf jede Scheibe.</p>
+        <h2>Beim Degustieren</h2><p>Streue einige geröstete Haselnusssplitter neben die Rosetten. So kannst du beim Probieren zwischen weich und knackig wechseln.</p>
+        <p>Aus Maischhausen · <a href="/produkte/apfelbalsamico">Apfelbalsamico von Biottos Lädeli</a></p>
+        <p>Weiterprobieren · <a href="/pages/tomme-vaudoise-balsamico">Tomme Vaudoise</a> oder <a href="/pages/emmentaler-kaese-balsamico">Emmentaler AOP</a></p>
+        <p><small><a href="https://www.schweizerkaese.ch/unser-schweizer-kaese/cheesefinder/detail/tete-de-moine-aop-classic">Sorteninformationen · Schweizer Käse</a><br>Foto · <a href="https://commons.wikimedia.org/wiki/File:Girolle_tete_de_moine.jpg">Tête de Moine AOP · PY. Stucki</a> (<a href="https://creativecommons.org/licenses/by-sa/1.0">CC BY-SA 1.0</a>)</small></p>
+        <p class="journal-back"><a href="/pages/genusswelt">← Alle zwölf Käse entdecken</a></p>
+      </div>
+    </article>`
+  },
+  '/pages/sbrinz-balsamico': {
+    title: 'Was passt zu Sbrinz AOP? Birnen-Balsamico & Tipps',
+    description: 'Birnen-Balsamico passt zu Sbrinz, weil seine Fruchtsüsse die salzige Würze auffängt. Probier dazu Baumnüsse und frische Birne.',
+    content: `<article class="container journal-article">
+      <nav class="breadcrumbs" aria-label="Brotkrumennavigation"><a href="/">Startseite</a> / <a href="/pages/genusswelt">Biottos Genusswelt</a></nav>
+      <header class="journal-article-header">
+        <div><p class="journal-kicker">Schweizer Käse · 05</p><h1>Was passt zu Sbrinz AOP?</h1><p class="journal-deck">Birnen-Balsamico passt zu Sbrinz, weil seine Fruchtsüsse die salzige Würze auffängt. Probier dazu Baumnüsse und frische Birne.</p></div>
+        <div><img loading="eager" src="https://cdn.shopify.com/s/files/1/0967/9559/0922/files/Sbrinz.jpg?v=1797897803&amp;width=960" width="620" height="564" alt="Stücke von fünf Jahre gereiftem Sbrinz auf einem Holzbrett"></div>
+      </header>
+      <div class="journal-body">
+        <h2>Sbrinz brechen oder hobeln?</h2><p>Der extraharte Innerschweizer Käse lässt sich in Möckli brechen oder fein hobeln. In den Bruchstellen eines Möcklis bleibt ein winziger Tropfen haften. Bei einer dünnen Rolle genügt schon der Kontakt mit einer gewürzten Birnenspalte.</p>
+        <p class="journal-kicker">Für zwei Personen</p><h2>Ein Apéro ohne Besteck</h2>
+        <p>Brich 80 g Sbrinz in mundgerechte Stücke. Lege eine halbe Birne in schmalen Spalten und vier halbierte Baumnüsse dazu.</p><p>Streiche mit der Rückseite eines Teelöffels eine Spur Birnen-Balsamico auf den Teller. Ziehe nur eine Ecke des Käses hindurch.</p>
+        <h2>Beim Degustieren</h2><p>Probiere dieselbe Menge Käse einmal am Stück und einmal gehobelt. Achte darauf, wann du die Salzigkeit am deutlichsten wahrnimmst.</p>
+        <p>Aus Maischhausen · <a href="/produkte/birnen-balsamico">Birnen-Balsamico von Biottos Lädeli</a></p>
+        <p>Weiterprobieren · <a href="/pages/etivaz-balsamico">L’Etivaz AOP</a> oder <a href="/pages/appenzeller-kaese-balsamico">Appenzeller®</a></p>
+        <p><small><a href="https://www.schweizerkaese.ch/unser-schweizer-kaese/cheesefinder/detail/sbrinz-aop">Sorteninformationen · Schweizer Käse</a><br>Foto · <a href="https://commons.wikimedia.org/wiki/File:Sbrinz.jpg">Sbrinz AOP · Mussklprozz at German Wikipedia</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>)</small></p>
+        <p class="journal-back"><a href="/pages/genusswelt">← Alle zwölf Käse entdecken</a></p>
+      </div>
+    </article>`
+  },
+  '/pages/vacherin-fribourgeois-balsamico': {
+    title: 'Was passt zu Vacherin Fribourgeois AOP? Apfelbalsamico & Tipps',
+    description: 'Zu Vacherin Fribourgeois passt Apfelbalsamico auf gedünstetem Lauch. Dazu genügt ein Stück knuspriges Brot.',
+    content: `<article class="container journal-article">
+      <nav class="breadcrumbs" aria-label="Brotkrumennavigation"><a href="/">Startseite</a> / <a href="/pages/genusswelt">Biottos Genusswelt</a></nav>
+      <header class="journal-article-header">
+        <div><p class="journal-kicker">Schweizer Käse · 06</p><h1>Was passt zu Vacherin Fribourgeois AOP?</h1><p class="journal-deck">Zu Vacherin Fribourgeois passt Apfelbalsamico auf gedünstetem Lauch. Dazu genügt ein Stück knuspriges Brot.</p></div>
+        <div><img loading="eager" src="https://cdn.shopify.com/s/files/1/0967/9559/0922/files/VF_mi-sal_C3_A92.jpg?v=1797897860&amp;width=960" width="5184" height="3456" alt="Vacherin Fribourgeois im Anschnitt"></div>
+      </header>
+      <div class="journal-body">
+        <h2>Passt Balsamico ins Fondue?</h2><p>Vacherin Fribourgeois schmilzt besonders fein und gehört ins Freiburger Fondue. Wir servieren die Säure separat. So bleibt der Geschmack im Caquelon unverändert und jeder kann den Kontrast selbst dosieren.</p>
+        <p class="journal-kicker">Für zwei Personen</p><h2>Lauchcroûtons mit Vacherin</h2>
+        <p>Schneide den weissen Teil einer kleinen Lauchstange in Ringe. Wasche sie und dünste sie mit etwas Butter weich.</p><p>Nimm die Pfanne vom Herd und rühre einen halben Teelöffel Apfelbalsamico unter. Verteile den Lauch auf vier warmen Brotscheiben und belege sie mit 80 g Vacherin.</p>
+        <h2>Beim Degustieren</h2><p>Lass eine der Scheiben ohne Lauch. Vergleiche den schmelzenden Käse auf dem noch warmen Brot mit der süsslichen Lauchfüllung.</p>
+        <p>Aus Maischhausen · <a href="/produkte/apfelbalsamico">Apfelbalsamico von Biottos Lädeli</a></p>
+        <p>Weiterprobieren · <a href="/pages/vacherin-mont-d-or-balsamico">Vacherin Mont-d’Or AOP</a> oder <a href="/pages/emmentaler-kaese-balsamico">Emmentaler AOP</a></p>
+        <p><small><a href="https://www.schweizerkaese.ch/unser-schweizer-kaese/cheesefinder/detail/vacherin-fribourgeois-aop">Sorteninformationen · Schweizer Käse</a><br>Foto · <a href="https://commons.wikimedia.org/wiki/File:VF_mi-sal%C3%A92.JPG">Vacherin Fribourgeois AOP · Guy Waterval</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>)</small></p>
+        <p class="journal-back"><a href="/pages/genusswelt">← Alle zwölf Käse entdecken</a></p>
+      </div>
+    </article>`
+  },
+  '/pages/vacherin-mont-d-or-balsamico': {
+    title: 'Was passt zu Vacherin Mont-d’Or AOP? Birnen-Balsamico & Tipps',
+    description: 'Zum cremigen Vacherin Mont-d’Or passen kleine Kartoffeln, reife Birne und Birnen-Balsamico. Ein unkompliziertes Winteressen für zwei.',
+    content: `<article class="container journal-article">
+      <nav class="breadcrumbs" aria-label="Brotkrumennavigation"><a href="/">Startseite</a> / <a href="/pages/genusswelt">Biottos Genusswelt</a></nav>
+      <header class="journal-article-header">
+        <div><p class="journal-kicker">Schweizer Käse · 07</p><h1>Was passt zu Vacherin Mont-d’Or AOP?</h1><p class="journal-deck">Zum cremigen Vacherin Mont-d’Or passen kleine Kartoffeln, reife Birne und Birnen-Balsamico. Ein unkompliziertes Winteressen für zwei.</p></div>
+        <div><img loading="eager" src="https://cdn.shopify.com/s/files/1/0967/9559/0922/files/Vacherin_Mont_d_27OR1.jpg?v=1797897862&amp;width=960" width="5184" height="3456" alt="Vacherin Mont-d’Or auf einer dunklen Platte"></div>
+      </header>
+      <div class="journal-body">
+        <h2>Was passt zum weichen Kern?</h2><p>Der Schweizer Vacherin Mont-d’Or hat von Ende September bis April Saison. Sein weiches Inneres lässt sich gut löffeln. Für den Kontrast schneiden wir eine feste Birne in kleine Würfel, die beim Kauen noch Biss haben.</p>
+        <p class="journal-kicker">Für zwei Personen</p><h2>Gschwellti mit Birnenwürfeln</h2>
+        <p>Koche sechs kleine Kartoffeln in der Schale weich. Würfle eine halbe Birne und mische sie mit einem halben Teelöffel Birnen-Balsamico.</p><p>Halbiere die Kartoffeln und drücke die Schnittflächen leicht ein. Setze je einen Löffel Vacherin darauf und gib ein paar Birnenwürfel daneben.</p>
+        <h2>Beim Degustieren</h2><p>Lass den Käse auf der ersten Kartoffel ganz leicht anschmelzen. Probiere den nächsten Löffel direkt mit der kühlen Birne.</p>
+        <p>Aus Maischhausen · <a href="/produkte/birnen-balsamico">Birnen-Balsamico von Biottos Lädeli</a></p>
+        <p>Weiterprobieren · <a href="/pages/vacherin-fribourgeois-balsamico">Vacherin Fribourgeois AOP</a> oder <a href="/pages/appenzeller-kaese-balsamico">Appenzeller®</a></p>
+        <p><small><a href="https://www.schweizerkaese.ch/unser-schweizer-kaese/cheesefinder/detail/vacherin-mont-dor-aop">Sorteninformationen · Schweizer Käse</a><br>Foto · <a href="https://commons.wikimedia.org/wiki/File:Vacherin_Mont_d%27OR1.JPG">Vacherin Mont-d’Or AOP · Guy Waterval</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>)</small></p>
+        <p class="journal-back"><a href="/pages/genusswelt">← Alle zwölf Käse entdecken</a></p>
+      </div>
+    </article>`
+  },
+  '/pages/schweizer-tilsiter-balsamico': {
+    title: 'Was passt zu Schweizer Tilsiter? Apfelbalsamico & Tipps',
+    description: 'Ein Käsesalat mit Schweizer Tilsiter, Gurke und Apfelbalsamico schmeckt frisch und behält auch mit wenig Sauce seinen Biss.',
+    content: `<article class="container journal-article">
+      <nav class="breadcrumbs" aria-label="Brotkrumennavigation"><a href="/">Startseite</a> / <a href="/pages/genusswelt">Biottos Genusswelt</a></nav>
+      <header class="journal-article-header">
+        <div><p class="journal-kicker">Schweizer Käse · 08</p><h1>Was passt zu Schweizer Tilsiter?</h1><p class="journal-deck">Ein Käsesalat mit Schweizer Tilsiter, Gurke und Apfelbalsamico schmeckt frisch und behält auch mit wenig Sauce seinen Biss.</p></div>
+        <div><img loading="eager" src="https://cdn.shopify.com/s/files/1/0967/9559/0922/files/Tilsiter_vert.jpg?v=1797897823&amp;width=960" width="5184" height="3456" alt="Milder Schweizer Tilsiter mit grüner Etikette"></div>
+      </header>
+      <div class="journal-body">
+        <h2>Welcher Tilsiter für den Salat?</h2><p>Für einen milden Salat wählen wir den grünen Tilsiter. Wenn du einen kräftigeren Tilsiter nimmst, probiere die Sauce zuerst mit einem Käsewürfel. Oft braucht sie dann kaum Salz.</p>
+        <p class="journal-kicker">Für zwei Personen</p><h2>Tilsitersalat fürs Znacht</h2>
+        <p>Schneide 120 g Tilsiter in Stängeli. Halbiere eine halbe Salatgurke längs, entferne die Kerne mit einem Löffel und schneide das Fruchtfleisch quer.</p><p>Verrühre einen Teelöffel Apfelbalsamico mit zwei Teelöffeln Rapsöl und etwas mildem Senf. Mische die Sauce erst am Tisch unter Käse und Gurke.</p>
+        <h2>Beim Degustieren</h2><p>Schneide etwas Schnittlauch darüber. Statt Zwiebeln kannst du einige feine Radieslischeiben für eine milde Schärfe nehmen.</p>
+        <p>Aus Maischhausen · <a href="/produkte/apfelbalsamico">Apfelbalsamico von Biottos Lädeli</a></p>
+        <p>Weiterprobieren · <a href="/pages/gruyere-balsamico">Le Gruyère AOP</a> oder <a href="/pages/emmentaler-kaese-balsamico">Emmentaler AOP</a></p>
+        <p><small><a href="https://www.schweizerkaese.ch/unser-schweizer-kaese/tilsiter">Sorteninformationen · Schweizer Käse</a><br>Foto · <a href="https://commons.wikimedia.org/wiki/File:Tilsiter_vert.JPG">Schweizer Tilsiter · Softenpoche</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>)</small></p>
+        <p class="journal-back"><a href="/pages/genusswelt">← Alle zwölf Käse entdecken</a></p>
+      </div>
+    </article>`
+  },
+  '/pages/walliser-raclette-balsamico': {
+    title: 'Was passt zu Walliser Raclette AOP? Apfelbalsamico & Tipps',
+    description: 'Zu Walliser Raclette passen in Apfelbalsamico geschwenkte Zwiebeln. Ihre feine Säure ergänzt den geschmolzenen Käse und die Kartoffeln.',
+    content: `<article class="container journal-article">
+      <nav class="breadcrumbs" aria-label="Brotkrumennavigation"><a href="/">Startseite</a> / <a href="/pages/genusswelt">Biottos Genusswelt</a></nav>
+      <header class="journal-article-header">
+        <div><p class="journal-kicker">Schweizer Käse · 09</p><h1>Was passt zu Walliser Raclette AOP?</h1><p class="journal-deck">Zu Walliser Raclette passen in Apfelbalsamico geschwenkte Zwiebeln. Ihre feine Säure ergänzt den geschmolzenen Käse und die Kartoffeln.</p></div>
+        <div><img loading="eager" src="https://cdn.shopify.com/s/files/1/0967/9559/0922/files/Raclette_20190720_1256.jpg?v=1797897804&amp;width=960" width="3641" height="2048" alt="Raclette am offenen Feuer im Wallis"></div>
+      </header>
+      <div class="journal-body">
+        <h2>Balsamico vor oder nach dem Schmelzen?</h2><p>Der Walliser Raclettekäse AOP wird aus Rohmilch im Wallis hergestellt. Wir lassen seine goldene Oberfläche unberührt. Die Fruchtsäure kommt mit den Zwiebeln erst auf dem Teller dazu.</p>
+        <p class="journal-kicker">Für zwei Personen</p><h2>Eine warme Beilage zum Raclette</h2>
+        <p>Schneide eine kleine rote Zwiebel in Streifen und einen Viertel Apfel in feine Stifte. Dünste die Zwiebel in wenig Rapsöl glasig.</p><p>Gib den Apfel kurz dazu, ziehe die Pfanne vom Herd und schwenke alles mit einem Teelöffel Apfelbalsamico. Serviere die Mischung zu den Gschwellti.</p>
+        <h2>Beim Degustieren</h2><p>Probiere die erste Kartoffel mit Raclette pur und die zweite mit einem Löffel Zwiebeln. Die Apfelstifte sollten noch etwas knacken.</p>
+        <p>Aus Maischhausen · <a href="/produkte/apfelbalsamico">Apfelbalsamico von Biottos Lädeli</a></p>
+        <p>Weiterprobieren · <a href="/pages/schweizer-tilsiter-balsamico">Schweizer Tilsiter</a> oder <a href="/pages/emmentaler-kaese-balsamico">Emmentaler AOP</a></p>
+        <p><small><a href="https://www.schweizerkaese.ch/unser-schweizer-kaese/cheesefinder/detail/raclette-du-valais-aop">Sorteninformationen · Schweizer Käse</a><br>Foto · <a href="https://commons.wikimedia.org/wiki/File:Raclette_20190720_1256.jpg">Walliser Raclette AOP · Ka23 13</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>)</small></p>
+        <p class="journal-back"><a href="/pages/genusswelt">← Alle zwölf Käse entdecken</a></p>
+      </div>
+    </article>`
+  },
+  '/pages/glarner-schabziger-balsamico': {
+    title: 'Was passt zu Glarner Schabziger? Apfelbalsamico & Tipps',
+    description: 'Zu Glarner Schabziger empfehlen wir Apfelbalsamico auf Radiesli. Die knackigen Scheiben geben dem würzigen Zigerbrüt Frische.',
+    content: `<article class="container journal-article">
+      <nav class="breadcrumbs" aria-label="Brotkrumennavigation"><a href="/">Startseite</a> / <a href="/pages/genusswelt">Biottos Genusswelt</a></nav>
+      <header class="journal-article-header">
+        <div><p class="journal-kicker">Schweizer Käse · 10</p><h1>Was passt zu Glarner Schabziger?</h1><p class="journal-deck">Zu Glarner Schabziger empfehlen wir Apfelbalsamico auf Radiesli. Die knackigen Scheiben geben dem würzigen Zigerbrüt Frische.</p></div>
+        <div><img loading="eager" src="https://cdn.shopify.com/s/files/1/0967/9559/0922/files/Zigerbr_C3_BCt.jpg?v=1797897803&amp;width=960" width="768" height="1024" alt="Zigerbrüt mit Glarner Schabziger"></div>
+      </header>
+      <div class="journal-body">
+        <h2>Warum schmeckt Schabziger so anders?</h2><p>Schabzigerklee gibt dem Glarner Spezialkäse seine typische Kräuternote. Schon etwas geriebener Ziger prägt die ganze Butter. Fang mit einer kleinen Menge an und probiere sie direkt auf Brot.</p>
+        <p class="journal-kicker">Für zwei Personen</p><h2>Zigerbutter für vier Brötli</h2>
+        <p>Verrühre 30 g weiche Butter mit einem Teelöffel fein geriebenem Schabziger. Bestreiche damit vier kleine Scheiben Ruchbrot.</p><p>Schneide drei Radiesli in feine Scheiben. Wende sie in wenigen Tropfen Apfelbalsamico und lege sie leicht überlappend auf die Butter.</p>
+        <h2>Beim Degustieren</h2><p>Ist dir die Kräuternote zu intensiv, mische mehr Butter unter. Ein dickerer Belag aus Radiesli bringt zusätzlich Biss.</p>
+        <p>Aus Maischhausen · <a href="/produkte/apfelbalsamico">Apfelbalsamico von Biottos Lädeli</a></p>
+        <p>Weiterprobieren · <a href="/pages/tete-de-moine-balsamico">Tête de Moine AOP</a> oder <a href="/pages/emmentaler-kaese-balsamico">Emmentaler AOP</a></p>
+        <p><small><a href="https://schabziger.ch/produkte/">Sorteninformationen · GESKA</a><br>Foto · <a href="https://commons.wikimedia.org/wiki/File:Zigerbr%C3%BCt.jpg">Glarner Schabziger · Flyout</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>)</small></p>
+        <p class="journal-back"><a href="/pages/genusswelt">← Alle zwölf Käse entdecken</a></p>
+      </div>
+    </article>`
+  },
+  '/pages/etivaz-balsamico': {
+    title: 'Was passt zu L’Etivaz AOP? Birnen-Balsamico & Tipps',
+    description: 'Zu L’Etivaz passen Dörrbirnen, Roggenbrot und Birnen-Balsamico. Die konzentrierte Frucht hält dem würzigen Waadtländer Alpkäse stand.',
+    content: `<article class="container journal-article">
+      <nav class="breadcrumbs" aria-label="Brotkrumennavigation"><a href="/">Startseite</a> / <a href="/pages/genusswelt">Biottos Genusswelt</a></nav>
+      <header class="journal-article-header">
+        <div><p class="journal-kicker">Schweizer Käse · 11</p><h1>Was passt zu L’Etivaz AOP?</h1><p class="journal-deck">Zu L’Etivaz passen Dörrbirnen, Roggenbrot und Birnen-Balsamico. Die konzentrierte Frucht hält dem würzigen Waadtländer Alpkäse stand.</p></div>
+        <div><img loading="eager" src="https://cdn.shopify.com/s/files/1/0967/9559/0922/files/Etivaz.jpg?v=1797897806&amp;width=960" width="5184" height="3456" alt="L’Etivaz mit Naturrinde auf einer Schieferplatte"></div>
+      </header>
+      <div class="journal-body">
+        <h2>Was macht L’Etivaz besonders?</h2><p>In den Waadtländer Alpen entsteht dieser Käse während der Alpsaison von Hand über offenem Feuer. Für die Degustation lohnt es sich, eine Ecke pur zu kosten und erst danach mit der Frucht zu vergleichen.</p>
+        <p class="journal-kicker">Für zwei Personen</p><h2>Dörrbirnen auf Roggenbrot</h2>
+        <p>Schneide eine weiche Dörrbirne in feine Streifen. Ist sie sehr fest, lass sie in wenig warmem Wasser weich werden und tupfe sie ab.</p><p>Mische die Streifen mit einem halben Teelöffel Birnen-Balsamico. Verteile sie auf vier dünnen Stücken Roggenbrot und lege Splitter von insgesamt 70 g L’Etivaz darauf.</p>
+        <h2>Beim Degustieren</h2><p>Tausche bei zwei Broten die Dörrbirne gegen frische Birne aus. Welche Kombination lässt dich zuerst den Käse schmecken?</p>
+        <p>Aus Maischhausen · <a href="/produkte/birnen-balsamico">Birnen-Balsamico von Biottos Lädeli</a></p>
+        <p>Weiterprobieren · <a href="/pages/gruyere-balsamico">Le Gruyère AOP</a> oder <a href="/pages/appenzeller-kaese-balsamico">Appenzeller®</a></p>
+        <p><small><a href="https://www.schweizerkaese.ch/unser-schweizer-kaese/cheesefinder/detail/letivaz-aop">Sorteninformationen · Schweizer Käse</a><br>Foto · <a href="https://commons.wikimedia.org/wiki/File:Etivaz.jpg">L’Etivaz AOP · Guy Waterval</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>)</small></p>
+        <p class="journal-back"><a href="/pages/genusswelt">← Alle zwölf Käse entdecken</a></p>
+      </div>
+    </article>`
+  },
+  '/pages/tomme-vaudoise-balsamico': {
+    title: 'Was passt zu Tomme Vaudoise? Birnen-Balsamico & Tipps',
+    description: 'Zu Tomme Vaudoise passt ein Nüsslisalat mit Birnen-Balsamico und gerösteten Kürbiskernen. Der weiche Käse bleibt dabei im Mittelpunkt.',
+    content: `<article class="container journal-article">
+      <nav class="breadcrumbs" aria-label="Brotkrumennavigation"><a href="/">Startseite</a> / <a href="/pages/genusswelt">Biottos Genusswelt</a></nav>
+      <header class="journal-article-header">
+        <div><p class="journal-kicker">Schweizer Käse · 12</p><h1>Was passt zu Tomme Vaudoise?</h1><p class="journal-deck">Zu Tomme Vaudoise passt ein Nüsslisalat mit Birnen-Balsamico und gerösteten Kürbiskernen. Der weiche Käse bleibt dabei im Mittelpunkt.</p></div>
+        <div><img loading="eager" src="https://cdn.shopify.com/s/files/1/0967/9559/0922/files/Tomme-IMG_5359.jpg?v=1797897806&amp;width=960" width="5616" height="3744" alt="Tomme Vaudoise zur Degustation an den Swiss Cheese Awards"></div>
+      </header>
+      <div class="journal-body">
+        <h2>Wie bleibt die Tomme beim Anrichten ganz?</h2><p>Die Waadtländer Weichkäsespezialität passt besonders gut zu einem kleinen Salat. Schneide sie noch kühl mit einem schmalen Messer und wische die Klinge zwischen den Schnitten ab. So bleiben die Stücke auch bei weicher Mitte in Form.</p>
+        <p class="journal-kicker">Für zwei Personen</p><h2>Ein Salatteller für zwei</h2>
+        <p>Wasche zwei Handvoll Nüsslisalat und schleudere ihn trocken. Röste einen Esslöffel Kürbiskerne ohne Öl und lass sie abkühlen.</p><p>Verrühre einen Teelöffel Birnen-Balsamico mit zwei Teelöffeln Rapsöl. Wende nur die Blätter darin. Verteile die Tomme in Spalten darauf und streue die Kerne darüber.</p>
+        <h2>Beim Degustieren</h2><p>Probiere eine Spalte mit einem Stück frischer Birne. Die saftige Frucht macht aus dem kleinen Salat einen Abschluss für ein Menü.</p>
+        <p>Aus Maischhausen · <a href="/produkte/birnen-balsamico">Birnen-Balsamico von Biottos Lädeli</a></p>
+        <p>Weiterprobieren · <a href="/pages/vacherin-mont-d-or-balsamico">Vacherin Mont-d’Or AOP</a> oder <a href="/pages/appenzeller-kaese-balsamico">Appenzeller®</a></p>
+        <p><small><a href="https://www.schweizerkaese.ch/unser-schweizer-kaese/tomme-vaudoise">Sorteninformationen · Schweizer Käse</a><br>Foto · <a href="https://commons.wikimedia.org/wiki/File:Tomme-IMG_5359.JPG">Tomme Vaudoise · Rama</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/fr/deed.en">CC BY-SA 3.0 fr</a>)</small></p>
+        <p class="journal-back"><a href="/pages/genusswelt">← Alle zwölf Käse entdecken</a></p>
       </div>
     </article>`
   },
