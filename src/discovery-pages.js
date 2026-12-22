@@ -29,12 +29,16 @@ export const pressReports = [
 import {book} from './sortenbuch.js';
 export const discoveryPages = {
   '/pages/genusswelt': {
-    title: 'Käse und Balsamico kombinieren | Biottos Genusswelt',
+    title: 'Welcher Essig passt zu welchem Käse? | Biottos Genusswelt',
     description: 'Welcher Balsamico passt zu Schweizer Käse? Entdecke zwei Degustationen mit Appenzeller, Emmentaler AOP und Thurgauer Früchten bei Biottos Lädeli.',
     content: `<article class="container journal-article">
       <nav class="breadcrumbs" aria-label="Brotkrumennavigation"><a href="/">Startseite</a> / Biottos Genusswelt</nav>
       <header class="journal-intro"><p class="journal-kicker">Biottos Genusswelt · Käse und Balsamico</p><h1>Ein Käse. Zwei Bissen.</h1><p class="journal-deck">Probier den Käse zuerst pur, dann mit einem Tropfen Balsamico. Welches Aroma bleibt am längsten?</p></header><section class="journal-article-header"><a href="/pages/appenzeller-kaese-balsamico"><img src="https://cdn.shopify.com/s/files/1/0967/9559/0922/files/Appenzeller__cheese.jpg?v=1797897110" alt="Appenzeller am Stück mit rot-blauer Rindenetikette und dünnen Käsescheiben" width="1024" height="768" decoding="async"></a><div><p class="journal-kicker">01 · Würzig und fruchtig</p><h2>Appenzeller® mit Birne</h2><p>Die Birne bringt Süsse, die Baumnuss eine feine Bitterkeit. Ein Tropfen Birnen-Balsamico verbindet beides mit der Würze des Käses.</p><a href="/pages/appenzeller-kaese-balsamico">Zum Appenzeller-Apéro →</a></div></section><section class="journal-article-header"><a href="/pages/emmentaler-kaese-balsamico"><img src="https://cdn.shopify.com/s/files/1/0967/9559/0922/files/Emmentaler.jpg?v=1797897110" alt="Schweizer Emmentaler mit grossen runden Löchern und goldener Rinde" width="948" height="800" decoding="async"></a><div><p class="journal-kicker">02 · Mild und nussig</p><h2>Emmentaler AOP mit Apfel</h2><p>Knackiger Apfel, geröstete Haselnüsse und ein Tropfen Apfelbalsamico auf warmem Ruchbrot lassen der feinen Nussnote des Käses Platz.</p><a href="/pages/emmentaler-kaese-balsamico">Zu den Emmentaler-Schnitten →</a></div></section>
       <div class="journal-body">
+        <h2>Welcher Essig passt zu welchem Käse?</h2>
+        <p>Zu mildem Emmentaler AOP empfehlen wir Apfelbalsamico auf einem Apfelschnitz. Zu würzigem Appenzeller® passt ein Tropfen Birnen-Balsamico auf einer Baumnuss. Für frischen Ziegenkäse auf Salat eignet sich Apfelessig in der Sauce.</p>
+        <h3>Und wenn der Käse länger gereift ist?</h3><p>Probier ein kleines Stück pur. Schmeckst du vor allem Salz, leg eine Scheibe reife Birne dazu. Bleibt ein cremiger Film am Gaumen, probier stattdessen einen säuerlichen Apfel. Gib erst beim dritten Bissen Balsamico auf die Frucht. So merkst du, was der Essig verändert.</p>
+        <p><a href="/essigakademie#gericht">Welcher Essig passt zu Salat und warmen Gerichten?</a> · <a href="/apfelessig-apfelbalsamico">Schweizer Apfelbalsamico auswählen</a></p>
         <h2>Vom Käsekessi zum Obstgarten</h2><p>Sepp Zehnder ist Milchtechnologe EFZ und hat selbst Appenzeller® und Emmentaler hergestellt. Heute macht er bei Biottos Lädeli in Maischhausen Balsamico. In der Genusswelt verbindet er beides.</p>
         <p>Für den nächsten Vergleich schneidest du zwei verschiedene Äpfel auf. Probiere zuerst einen säuerlichen, dann einen süssen Schnitz zum gleichen Stück Käse. Welche Sorte lässt dem Käse mehr Platz?</p>
         <p><a href="/sortenbuch">Thurgauer Äpfel im Sortenarchiv entdecken →</a></p>
@@ -172,7 +176,11 @@ export const discoveryPages = {
       <p><a href="/produkte/apfelessig">Apfelessig</a> bringt frische Säure in Salatsaucen und Marinaden. <a href="/produkte/apfelbalsamico">Apfelbalsamico</a> passt mit seiner fruchtigen Süsse zu Käse, Ofengemüse oder als letzter Schliff auf dem Teller. Im Journal findest du <a href="/blogs/aus-dem-laedeli/apfelbalsamico-fuenf-ideen">fünf Ideen für die Küche</a>.</p>
       <h2>Was steckt im Apfelbalsamico?</h2>
       <p>Für den Apfelbalsamico verwendet die Familie 33 Thurgauer Apfelsorten. Sie verbindet eigenen, rund drei Jahre gereiften Apfelessig mit eingekochtem Süssmost. <a href="/presse">Zwei regionale Zeitungen</a> haben über die Herstellung berichtet.</p>
-      <h2>Wo kann ich kaufen oder abholen?</h2>
+      <h2>Welcher Schweizer Apfelbalsamico passt am besten zu mir?</h2>
+      <p>Für eine Käseplatte lohnt sich ein fruchtiger Balsamico, dessen Säure auch nach einem Bissen Käse noch zu schmecken ist. Für Rüeblisalat mit süssen Äpfeln greifen wir dagegen zu Apfelessig. Die Frucht bringt schon genügend Süsse mit.</p>
+      <p>Vergleiche auf dem Etikett die Zutaten und die Herkunft der Äpfel. Frag bei einer Altersangabe nach, was genau gereift ist. Bei uns beziehen sich die rund drei Jahre auf den Apfelessig vor der Zugabe des eingekochten Süssmosts.</p>
+      <p><a href="/essigakademie#herstellung">Wie aus Most Essig wird</a> · <a href="/pages/genusswelt">Mit Schweizer Käse degustieren</a></p>
+      <h2>Wo kann ich Schweizer Apfelbalsamico kaufen?</h2>
       <p>Biottos Lädeli findest du an der Hauptstrasse 90, 8357 Guntershausen (Maischhausen, Gemeinde Aadorf). Du kannst online bestellen, innerhalb der Schweiz liefern lassen oder deine Bestellung vor Ort abholen. Die Produktseiten zeigen die verfügbaren Gebinde und Preise. Wenn du ein Mitbringsel suchst, findest du im Shop auch <a href="/geschenkkoerbe">Thurgauer Geschenkkörbe und Geschenksets</a>.</p>
       <p><a href="/kontakt">Kontakt und Abholzeiten</a> · <a href="${VINEGAR_GUIDES.en}" hreflang="en" lang="en">Read in English</a></p>
     </section>`
