@@ -8,6 +8,7 @@ const photos={
  ],
  apfelbalsamico:[
   ['1000007749.png','100 ml','Vorderseite'],
+  ['apfelbalsamico-250ml-gerade.png','250 ml','Vorderseite'],
   ['apfelbalsamico-500ml-vorderseite-weiss.png','500 ml','Vorderseite'],
   ['apfelbalsamico-500ml-rueckseite-weiss.png','500 ml','Rückseite']
  ],

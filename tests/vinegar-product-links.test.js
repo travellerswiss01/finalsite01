@@ -18,7 +18,7 @@ test('image and label in both views select the pictured 100 ml bottle',()=>{
  const html=home(handles.map((handle,i)=>({handle,title:handle,tags:[],variants:[{title:'100 ml',id:'gid://shopify/ProductVariant/'+(50+i)}]})));
  for(const [i,handle] of handles.entries()){
   const exact='href="/produkte/'+handle+'?variant='+(50+i)+'"';
-  assert.equal(html.split('<div class="bt-degu-history"')[0].split(exact).length-1,2);
+  assert.equal(html.split('<div class="bt-degu-links"')[0].split(exact).length-1,2);
  }
  assert.equal((html.match(/<span class="bt-vinegar-name">/g)||[]).length,6);
 });
