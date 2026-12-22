@@ -1,3 +1,4 @@
+import tomatoEntries from '../src/tomaten.json' with {type:'json'};
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {discoveryPages} from '../src/discovery-pages.js';
@@ -21,6 +22,17 @@ test('Tomatenkapitel enthält alle Hofnamen mit getrennten Bildnachweisen',()=>{
  assert.equal(content.match(/<article /g).length,20);
  assert.match(content,/Süsse von Ungarn/);
  assert.match(content,/Basler Röteli/);
- assert.equal(content.match(/<img /g).length,content.match(/creativecommons.org/g).length);
+ const sources=discoveryPages['/sortenbuch'].content.split('class="sb-sources"')[1];
+ const escapeAttr=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
+ const entries=tomatoEntries.filter(entry=>entry.photo);
+ assert.ok(entries.length>0);
+ assert.equal(content.match(/<img /g).length,entries.length);
+ for(const {name,photo} of entries){
+  assert.ok(content.includes('src="'+escapeAttr(photo.img)+'"'),name);
+  const credit=sources.split('<li><strong>'+escapeAttr(name)+'</strong>')[1]?.split('</li>')[0];
+  assert.ok(credit?.includes('href="'+escapeAttr(photo.url)+'"'),name);
+  assert.match(photo.terms,/^https?:\/\/creativecommons\.org\//);
+  assert.ok(credit.includes('href="'+escapeAttr(photo.terms)+'"'),name);
+ }
  assert.doesNotMatch(content,/<form|<button/);
 });
