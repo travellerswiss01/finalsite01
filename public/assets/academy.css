@@ -145,3 +145,45 @@
 @media (max-width: 400px) {
   .academy .ac-form-grid,.academy .ac-finder { grid-template-columns: 1fr; }
 }
+
+/* Essigakademie – Fotos und Lesespalten */
+.academy.ac-edition{--ac-paper:#fff;--ac-ink:#103528;--ac-rule:#d9e1db;--ac-rust:#765a31;font-size:16px;line-height:1.58;overflow-wrap:anywhere}
+.ac-edition.academy .ac-wrap,.ac-edition .bt-menu>summary{width:min(90%,1160px);margin-inline:auto}
+.ac-edition .ac-wrap{padding-block:24px 54px}
+.ac-edition .ac-wrap>*{scroll-margin-top:120px;min-width:0}
+.ac-edition .ac-deck{margin-bottom:22px}
+.ac-edition .ac-deck h1{font-size:clamp(30px,8.6vw,56px);line-height:1.08;letter-spacing:-.035em;margin:0 0 12px;hyphens:auto;text-wrap:balance}
+.ac-edition .ac-deck .ac-lead{font-size:clamp(16px,2vw,20px);line-height:1.48;margin:0;max-width:60ch}
+.ac-edition.academy .ac-kicker{display:block;font-size:11px;letter-spacing:.14em;color:#74572c;margin-bottom:7px}
+.ac-edition .ac-photos{display:grid;gap:34px 28px;grid-template-columns:minmax(0,1fr)}
+.ac-edition .ac-photos a{display:block;text-decoration:none;color:inherit}
+.ac-edition .ac-cover{margin:0 0 24px}
+.ac-edition .ac-cover img,.ac-edition .ac-manufacture .ac-cover img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;object-position:center}
+.ac-edition .ac-photos .ac-cover{margin-bottom:16px}
+.ac-edition .ac-caption{display:flex;gap:12px;align-items:center;justify-content:space-between;font:normal clamp(24px,6.6vw,32px)/1.12 Georgia,serif;letter-spacing:-.03em}
+.ac-edition .ac-caption span{flex:none;border:1px solid #bbcac0;border-radius:50%;width:38px;text-align:center;font:22px/36px Georgia}
+.ac-edition .ac-photos a:is(:hover,:focus-visible) .ac-caption span{background:#103528;color:white}
+.ac-edition .ac-shortcuts{display:flex;gap:6px 20px;flex-wrap:wrap;margin-top:28px;border-block:1px solid var(--ac-rule);padding:10px 0}
+.ac-edition .ac-shortcuts a,.ac-edition .ac-back a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;gap:6px}
+.ac-edition .ac-back{margin:0 0 10px}
+.ac-edition .ac-wrap:has(>.ac-back){padding-top:6px;max-width:850px}
+.ac-edition .ac-reading{margin-inline:auto;max-width:720px}
+.ac-edition .ac-reading .bt-reading summary h2{font-size:clamp(20px,4.8vw,26px);line-height:1.24;margin:14px 0}
+.ac-edition .ac-kitchen,.ac-edition .ac-origin,.ac-edition .ac-travel{max-width:780px;margin-inline:auto}
+.ac-edition .ac-section h2{line-height:1.15;margin:0 0 18px;text-wrap:balance}
+.ac-edition .ac-kitchen details{border-top:1px solid var(--ac-rule)}
+.ac-edition .ac-kitchen summary,.ac-edition .ac-sources summary{padding:16px 0;cursor:pointer;font-weight:600}
+.ac-edition .ac-sources{padding-top:0;margin-top:22px}
+.ac-edition .ac-origin{padding:clamp(20px,4vw,36px);border-radius:12px;background:#f7f5ef}
+.ac-edition .ac-origin button{background:none;border:1px solid #aab8ae;padding:10px 18px;border-radius:30px;min-height:44px;color:inherit;margin:0 0 16px;cursor:pointer}
+.ac-edition .ac-origin .ac-textlink{display:block}
+.ac-edition .ac-travel .ac-button{margin:0 16px 8px 0}
+.ac-edition .ac-index h2 a{display:block;text-decoration:none;line-height:1.23}
+.ac-edition :is(input,select,textarea){font-size:16px;min-width:0;max-width:100%}
+.ac-edition .ac-form-grid>*,.ac-edition .ac-finder>*,.ac-edition .ac-search label{min-width:0}
+.ac-edition+#genusstipps{width:90%;max-width:720px;margin:0 auto 48px;padding-top:24px;border-top:1px solid #d9e1db;line-height:1.55}
+.ac-edition+#genusstipps h2{font-size:24px;line-height:1.2;margin:12px 0}
+@media(min-width:680px){.ac-edition .ac-photos{grid-template-columns:repeat(2,minmax(0,1fr))}.ac-edition .ac-cover img{aspect-ratio:16/9}.ac-edition .ac-shortcuts{justify-content:center}}
+@media(max-width:679px){.ac-edition .ac-wrap .ac-deck h1{font-size:clamp(26px,8.3vw,35px)}.ac-edition .ac-wrap:has(.ac-photos) .ac-deck h1{font-size:clamp(34px,10vw,42px)}.ac-edition .ac-section{margin-top:40px}.ac-edition .ac-section-heading{flex-wrap:wrap}.ac-edition .ac-search button{min-height:44px}.ac-edition .ac-photos .ac-cover img{max-height:420px}}
+
+.ac-edition .ac-practice{max-width:720px;margin-inline:auto}.ac-edition .ac-practice p{margin-bottom:14px}
