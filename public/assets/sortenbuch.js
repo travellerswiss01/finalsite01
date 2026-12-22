@@ -14,5 +14,10 @@ if(bar){
  for(const link of document.querySelectorAll('.sb-book header a[href="#tomaten"],.sb-book header a[href="#aepfel"]')){
   link.addEventListener('click',()=>{search.value='';filter()});
  }
- bar.hidden=false;search.addEventListener('input',filter);filter();
+ for(const img of document.querySelectorAll('.sb-entry img')){
+    const unavailable=()=>{img.closest('figure').hidden=true};
+    img.addEventListener('error',unavailable);
+    if(img.complete&&!img.naturalWidth)unavailable();
+  }
+  bar.hidden=false;search.addEventListener('input',filter);filter();
 }
