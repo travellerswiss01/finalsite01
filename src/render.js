@@ -319,7 +319,7 @@ function thurgauerChoerbli(products){
  };
  const basket=products.find(item=>item.handle==='thurgauer-choerbli');
  const cards=giftItems('thurgauer-choerbli').map(([name,handle,size])=>[
-  name,displaySize(size),photo(handle,size,name),variantFor(handle,size)
+  name,displaySize(size),photo(handle,size,name),variantFor(handle,size)||{url:'/kontakt',inquiry:true}
  ]);
  const details=`<details class="bt-choerbli-contents"><summary>Inhalt ansehen</summary><ul class="bt-choerbli-items" aria-label="Inhalt des Thurgauer Chörblis">${cards.map(([name,amount,src,link])=>{
   const tile=`${src?'<div class="bt-choerbli-thumb">'+src+'</div>':''}<span><strong>${name}</strong>${amount?'<small>'+amount+'</small>':''}${link?'<span class="bt-choerbli-tile-action">'+(link.inquiry?'Anfragen':link.available?'Einzeln bestellen':'Produkt ansehen')+'</span>':''}</span>`;
@@ -336,7 +336,7 @@ function thurgauerChoerbli(products){
  ${details}<div class="bt-choerbli-actions">${hostedBasketOrder(basket,'Chörbli in den Warenkorb')}</div></div></section>`;
 }
 const featuredGiftBaskets=[
- {handle:'thurgauer-apfelharass',title:'Thurgauer Apfelharass',photo:'https://cdn.shopify.com/s/files/1/0967/9559/0922/files/thurgauer-apfelharass.jpg?v=1797018038',intro:'Vier Spezialitäten rund um den Thurgauer Apfel.',contents:[['Biottos Apfelsaft'],['Öpfelessig','apfelessig','100ml'],['Öpfelbalsamico','apfelbalsamico','100ml'],['Gedörrte Zwetschgen','gedorrte-zwetschgen']]},
+ {handle:'thurgauer-apfelharass',title:'Thurgauer Apfelharass',photo:'https://cdn.shopify.com/s/files/1/0967/9559/0922/files/thurgauer-apfelharass.jpg?v=1797018038',intro:'Vier Spezialitäten rund um den Thurgauer Apfel.',contents:[['Biottos Apfelsaft','sussmost'],['Öpfelessig','apfelessig','100ml'],['Öpfelbalsamico','apfelbalsamico','100ml'],['Gedörrte Zwetschgen','gedorrte-zwetschgen']]},
  {handle:'thurgauer-festtags-harass',title:'Thurgauer Festtags-Harass',photo:'https://cdn.shopify.com/s/files/1/0967/9559/0922/files/thurgauer-festtags-harass.jpg?v=1797018038',intro:'Vom Quittenpunsch bis zum Apfelbalsamico – fünf Spezialitäten fürs Fest.',contents:[['Quittenpunsch','quittenpunsch'],['Birnensaft'],['Birnel','birnel'],['Hausgemachte Brezeli','hausgemachte-brezeli'],['Apfelbalsamico','apfelbalsamico']]}
 ];
 // Shopify set descriptions define the contents. Single-product sizes may differ.
@@ -346,17 +346,17 @@ function giftItems(handle,variant){
   ['Tomatensauce','tomatensauce','250ml'],['Öpfelbalsamico','apfelbalsamico','100ml']
  ];
  if(handle==='birnen-duo') return [['Birnen-Balsamico','birnen-balsamico','100ml'],['Birnenessig',null,'100ml']];
- if(handle==='balsamico-duo'){
+ if(handle==='balsamico-duo'||handle==='apfel-duo'){
   const size=variant?.title.match(/^2\s*[×x]\s*(\d+)\s*ml$/i)?.[1];
   const amount=size?size+'ml':undefined;
-  return [['Apfelbalsamico','apfelbalsamico',amount],['Birnen-Balsamico','birnen-balsamico',amount]];
+  return [['Apfelbalsamico','apfelbalsamico',amount],handle==='apfel-duo'?['Apfelessig','apfelessig',amount]:['Birnen-Balsamico','birnen-balsamico',amount]];
  }
  return featuredGiftBaskets.find(item=>item.handle===handle)?.contents;
 }
 const displaySize=size=>size?.replace(/(\d)ml$/,'$1 ml')||'';
 function giftDetails(product,selected,products=[]){
  if(!giftItems(product.handle))return '';
- const dynamic=product.handle==='balsamico-duo';
+ const dynamic=['balsamico-duo','apfel-duo'].includes(product.handle);
  const variants=dynamic?product.variants:[undefined];
  const current=dynamic&&(selected||variants.find(isPurchasable)||variants[0]);
  const lists=variants.map(variant=>{
@@ -364,8 +364,9 @@ function giftDetails(product,selected,products=[]){
   const rows=giftItems(product.handle,variant).map(([name,handle,size])=>{
    const single=handle&&products.find(p=>p.handle===handle);
    const exact=size&&single?.variants?.find(v=>v.title.replace(/\s/g,'').toLowerCase()===size);
-   const target=single&&(!size||exact)?productUrl(single)+(exact?'?variant='+encodeURIComponent(exact.id.split('/').pop()):''):'';
-   return `<li>${target?`<a href="${escape(target)}">${escape(name)}</a>`:`<span>${escape(name)}</span>`}${size?`<span class="bt-set-size">${escape(displaySize(size))}</span>`:''}</li>`;
+   const inquiry=!handle||(handle==='tomatensauce'&&!exact);
+   const target=inquiry?'/kontakt':exact?productUrl(single)+'?variant='+encodeURIComponent(exact.id.split('/').pop()):'/produkte/'+handle;
+   return `<li><a href="${escape(target)}">${escape(name)}${inquiry?' anfragen':''}</a>${size?`<span class="bt-set-size">${escape(displaySize(size))}</span>`:''}</li>`;
   });
   return `<ul class="bt-set-list" aria-label="Inhalt: ${escape(product.title)}"${state}>${rows.join('')}</ul>`;
  });
@@ -441,7 +442,7 @@ export function listing(products,{q='',category='',gifts=false,search=false,seas
  const tabs=!gifts&&!search?`<nav class="catalog-tabs" aria-label="Sortiment"><a href="/sortiment" ${seasonal?'':'aria-current="page"'}>Alle Produkte</a><a href="/saisonales" ${seasonal?'aria-current="page"':''}>Saisonales</a></nav>`:'';
  const filters=`<form class="catalog-filter" action="${search?'/suche':gifts?'/geschenkkoerbe':seasonal?'/saisonales':'/sortiment'}" method="get"><div><label for="CatalogSearch">Produkt suchen</label><input id="CatalogSearch" type="search" name="q" value="${escape(q)}" placeholder="Zum Beispiel Süssmost"></div>${!gifts?`<div><label for="Category">Kategorie</label><select id="Category" name="kategorie"><option value="">Alle Produkte</option>${categories.map(c=>`<option ${c===category?'selected':''} value="${escape(c)}">${escape(c)}</option>`).join('')}</select></div>`:''}<button class="button" type="submit">${icon('search')}Suchen</button>${q||category?`<a href="${gifts?'/geschenkkoerbe':seasonal?'/saisonales':'/sortiment'}">Alle anzeigen</a>`:''}</form>`;
  const empty=seasonal?'<div class="seasonal-empty"><h2>Neue saisonale Produkte folgen bald</h2><p>Entdecke bis dahin die Spezialitäten aus unserem Sortiment.</p><a class="text-link" href="/sortiment">Alle Produkte ansehen</a></div>':'<p>Keine passenden Produkte gefunden. Probiere einen anderen Suchbegriff.</p>';
- return `<section class="container page-content${shop?' shop-catalog':''}"><div class="bt-heading"><h1>${heading}</h1></div>${gifts?'<p class="editorial">Unsere Geschenkkörbe und Harassen füllen wir in Maischhausen mit Spezialitäten aus dem Thurgau. Du kannst die Auswahl selbst zusammenstellen und dein Geschenk in Guntershausen bei Aadorf abholen.</p><p><a class="journal-read" href="/firmengeschenke">Geschenke für Mitarbeitende und Kunden anfragen →</a></p>':''}${shop?advisor(products):''}${tabs}${shop?`<details class="shop-filters"${q||category?' open':''}><summary>${icon('search')}Suche &amp; Filter ${icon('chevron')}</summary>${filters}</details>`:filters}<p class="results-count">${filtered.length} ${filtered.length===1?'Produkt':'Produkte'}</p><div class="pc-grid" id="produkte">${filtered.map(p=>card(p,{featured:gifts})).join('')||empty}</div>${gifts?`<p class="gift-contact">Du möchtest dein Geschenk individuell zusammenstellen? <a href="/geschenk-konfigurator">Geschenk jetzt konfigurieren</a>.</p>`:''}</section>${gifts&&!q?thurgauerChoerbli(products)+seasonalGiftBaskets(products):''}${category==='Säfte'&&!search&&!seasonal&&!gifts?imageFilm(products.find(p=>/s[üu]ssmost|apfelmost/i.test(p.title))):''}`;
+ return `<section class="container page-content${shop?' shop-catalog':''}"><div class="bt-heading"><h1>${heading}</h1></div>${gifts?'<p class="editorial">Unsere Geschenkkörbe und Harassen füllen wir in Maischhausen mit Spezialitäten aus dem Thurgau. Du kannst die Auswahl selbst zusammenstellen und dein Geschenk in Guntershausen bei Aadorf abholen.</p><p><a class="journal-read" href="/firmengeschenke">Geschenke für Mitarbeitende und Kunden anfragen →</a></p>':''}${shop?advisor(products):''}${tabs}${shop?`<details class="shop-filters"${q||category?' open':''}><summary>${icon('search')}Suche &amp; Filter ${icon('chevron')}</summary>${filters}</details>`:filters}<p class="results-count">${filtered.length} ${filtered.length===1?'Produkt':'Produkte'}</p><div class="pc-grid" id="produkte">${filtered.map(p=>card(p,{featured:gifts,details:giftDetails(p,undefined,products)})).join('')||empty}</div>${gifts?`<p class="gift-contact">Du möchtest dein Geschenk individuell zusammenstellen? <a href="/geschenk-konfigurator">Geschenk jetzt konfigurieren</a>.</p>`:''}</section>${gifts&&!q?thurgauerChoerbli(products)+seasonalGiftBaskets(products):''}${category==='Säfte'&&!search&&!seasonal&&!gifts?imageFilm(products.find(p=>/s[üu]ssmost|apfelmost/i.test(p.title))):''}`;
 }
 export function mostGallery(p,preferredVariant){const selected=preferredVariant||p.variants.find(v=>v.availableForSale)||p.variants[0];return `<div class="product-gallery most-gallery" data-most-gallery aria-label="Süssmost-Gebinde auswählen"><div class="most-gallery-stage" tabindex="0" aria-label="Produktbild. Mit den Pfeiltasten zwischen den Gebinden wechseln.">${image(selected.image||p.featuredImage,{title:`${p.title} · ${selected.title}`,width:1200,loading:'eager',sizes:'(min-width: 900px) 45vw, 90vw',className:'detail-main-image'})}<button type="button" class="most-arrow most-arrow-prev" data-most-step="-1" aria-label="Vorheriges Gebinde" hidden>${icon('chevron')}</button><button type="button" class="most-arrow most-arrow-next" data-most-step="1" aria-label="Nächstes Gebinde" hidden>${icon('chevron')}</button></div><div class="most-gallery-caption"><span class="most-gallery-kicker">DEIN SÜSSMOST</span><p data-most-caption aria-live="polite" aria-atomic="true">${escape(selected.title)}</p><span class="most-gallery-hint">Wähle dein Gebinde</span></div><div class="most-size-controls" role="group" aria-label="Gebindegrösse" hidden>${p.variants.map(v=>`<button type="button" data-most-variant="${escape(v.id.split('/').pop())}" aria-pressed="${v.id===selected.id}">${escape(v.title)}${v.availableForSale?'':' · Ausverkauft'}</button>`).join('')}</div></div>`;}
 export function productGallery(product,preferredVariant){
