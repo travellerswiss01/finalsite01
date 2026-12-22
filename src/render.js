@@ -414,7 +414,7 @@ export function home(products){
  <a href="/sortenbuch">Unsere 33 Apfelsorten</a> · <a href="/ueber-uns">Unsere Familie</a></div></section>
  <section class="hof-story hof-table" id="genusswelt">
  <div><p class="home-place">AUS UNSERER KÜCHE</p><h2>Ein Stück Käse, zwei Bissen</h2><p>Probier einen gereiften Hartkäse zuerst pur. Gib auf das zweite Stück einen Tropfen Apfelbalsamico. Wie verändert sich die Würze?</p><a href="/pages/genusswelt">Zwölf Käse und ihre Begleiter</a></div>
- <div><h2>Geschenke aus Maischhausen</h2><p>Wähle einen fertigen Korb oder stelle deine Lieblingsprodukte selbst zusammen.</p><a href="/geschenkkoerbe">Geschenkkörbe</a> · <a href="/geschenk-konfigurator">Selbst zusammenstellen</a><p><a href="#BtDegustationRequest">Degustation auf dem Hof anfragen</a></p></div></section>
+ <div><h2>Geschenke aus Maischhausen</h2><p>Wähle einen fertigen Korb oder stelle deine Lieblingsprodukte selbst zusammen.</p><a href="/geschenkkoerbe">Geschenkkörbe</a> · <a href="/geschenk-konfigurator">Selbst zusammenstellen</a><p><a href="/genussreise-maischhausen">Hofbesuch und Degustation</a></p></div></section>
  ${pressCoverage()}
  <details class="hof-more"><summary>Hoffilm, Degustation und Produktberater</summary>${tastingDetailPhoto()}${advisor(products)}${imageFilm(products.find(p=>/s[üu]ssmost|apfelmost/i.test(p.title)))}</details>
  <details class="hof-more"><summary>Geschenkkorb und Firmenangebote</summary>${thurgauerChoerbli(products)}<a href="/firmengeschenke">Firmenangebote</a> · <a href="/saisonales">Saisonales</a></details>
