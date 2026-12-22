@@ -160,7 +160,7 @@ test('size variants with matching photos have one ProductGroup and exact linked 
  assert.deepEqual(data(html).map(item=>item['@type']),['ProductGroup','BreadcrumbList']);
  assert.equal(group.url,base);
  assert.equal(group.productGroupID,'1');
- assert.deepEqual(group.brand,{'@type':'Brand',name:'Biottos Lädeli'});
+ assert.deepEqual(group.brand,{'@id':'https://biottoslaedeli.ch/#brand','@type':'Brand',name:'Biottos Lädeli'});
  assert.equal(group.description,sizedBalsamico.description);
  assert.deepEqual(group.variesBy,['https://schema.org/size']);
  assert.equal(group.hasVariant.length,2);

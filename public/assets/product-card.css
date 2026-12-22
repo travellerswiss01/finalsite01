@@ -804,3 +804,9 @@ body .announcement[data-nosnippet]{
 #MainContent .product-detail input,#MainContent .product-detail select{font-size:16px;max-width:100%}
 .header .bt-menu :is(summary,a){min-height:44px}
 }
+
+@media(min-width:1100px){.header .header-actions a.shop-link{display:none!important}}
+.hof-more+.hof-more{margin-top:0}
+.hof-more{margin-bottom:14px;padding:16px 0}
+.hof-more summary{font-weight:600}
+#MainContent .product-detail #bestellen .bt-variant-picker{max-width:475px}
