@@ -53,7 +53,7 @@ export const discoveryPages = {
   '/pages/genusswelt': {
     title: 'Welcher Essig passt zu welchem Käse? | Biottos Genusswelt',
     description: 'Zwölf Schweizer Käse von Appenzeller bis Tête de Moine mit Apfel- oder Birnen-Balsamico kombinieren. Mit Rezepten für zwei und Tipps zur Käseplatte.',
-    content: `<article class="gw"><header><p class="gw-label">Biottos Genusswelt</p><h1>Zwölf Käse.<br>Zwei Balsamicos.</h1><p>Wähle deinen Käse und entdecke das passende Rezept.</p></header>
+    content: `<article class="gw"><header><p class="gw-label">Biottos Genusswelt</p><h1>Zwölf Käse.<br>Zwei Balsamicos.</h1><p>Wähle einen Käse. Wir zeigen dir, welcher Balsamico seine Würze am besten zur Geltung bringt.</p></header>
 <div class="gw-grid"><a class="gw-card" id="birnen-balsamico-0" href="/pages/appenzeller-kaese-balsamico"><img fetchpriority="high" src="https://cdn.shopify.com/s/files/1/0967/9559/0922/files/Appenzeller__cheese.jpg?v=1797897110" alt="Appenzeller am Stück mit rot-blauer Rindenetikette und dünnen Käsescheiben" width="1024" height="768" decoding="async"><span class="gw-label">Birnen-Balsamico</span><h2>Appenzeller®</h2><span class="gw-arrow" aria-hidden="true">→</span></a>
 <a class="gw-card" id="apfelbalsamico-1" href="/pages/emmentaler-kaese-balsamico"><img loading="lazy" src="https://cdn.shopify.com/s/files/1/0967/9559/0922/files/Emmentaler.jpg?v=1797897110" alt="Schweizer Emmentaler mit grossen runden Löchern und goldener Rinde" width="948" height="800" decoding="async"><span class="gw-label">Apfelbalsamico</span><h2>Emmentaler AOP</h2><span class="gw-arrow" aria-hidden="true">→</span></a>
 <a class="gw-card" id="birnen-balsamico-2" href="/pages/gruyere-balsamico"><img loading="lazy" src="https://cdn.shopify.com/s/files/1/0967/9559/0922/files/20150125_Le_Gruy_C3_A8re_AOP_R_C3_A9serve_-_Der_Schweizer_-_WikiLovesCheese_Vienna_8836.jpg?v=1797897872&amp;width=960" width="4114" height="2743" alt="Gruyère AOP Réserve mit körniger Rinde"><span class="gw-label">Birnen-Balsamico</span><h2>Le Gruyère AOP</h2><span class="gw-arrow" aria-hidden="true">→</span></a>
@@ -295,7 +295,7 @@ export const discoveryPages = {
     description: 'Zwei regionale Zeitungen berichten über Biottos Lädeli, die Familie Zehnder und den Apfelbalsamico aus 33 Apfelsorten. Mit Links zu den Originalberichten.',
     content: `<section class="container page-content editorial">
       <h1>Biottos Lädeli in der Presse</h1>
-      <p>Zwei regionale Zeitungen berichten über die Familie Zehnder in Maischhausen und ihren Apfelbalsamico aus 33 Thurgauer Apfelsorten.</p>
+      <p>Wie aus 33 Thurgauer Apfelsorten unser Balsamico entsteht, erzählen zwei Reportagen aus Maischhausen.</p>
       ${pressReports.map(report => `<article>
         <h2>${report.title}</h2>
         <p>${report.outlet} · <time datetime="${report.date}">${report.dateLabel}</time></p>
@@ -312,13 +312,13 @@ export const discoveryPages = {
     alternates: VINEGAR_GUIDES,
     content: `<section class="container page-content editorial">
       <h1>Apfelessig und Apfelbalsamico aus dem Thurgau</h1>
-      <p>Die Familie Zehnder stellt in Maischhausen bei Aadorf Apfelessig und Apfelbalsamico her. Beides findest du direkt bei Biottos Lädeli in Guntershausen oder in unserem Onlineshop.</p>
+      <p>In Maischhausen bei Aadorf stellen wir als Familie Apfelessig und Apfelbalsamico her. Beides bekommst du in unserem Lädeli in Guntershausen und im Onlineshop.</p>
       <h2>Welcher Essig passt zu deinem Gericht?</h2>
       <p><a href="/produkte/apfelessig">Apfelessig</a> bringt frische Säure in Salatsaucen und Marinaden. <a href="/produkte/apfelbalsamico">Apfelbalsamico</a> passt mit seiner fruchtigen Süsse zu Käse, Ofengemüse oder als letzter Schliff auf dem Teller. Im Journal findest du <a href="/blogs/aus-dem-laedeli/apfelbalsamico-fuenf-ideen">fünf Ideen für die Küche</a>.</p>
       <h2>Was steckt im Apfelbalsamico?</h2>
-      <p>Für den Apfelbalsamico verwendet die Familie 33 Thurgauer Apfelsorten. Sie verbindet eigenen, rund drei Jahre gereiften Apfelessig mit eingekochtem Süssmost. <a href="/presse">Zwei regionale Zeitungen</a> haben über die Herstellung berichtet.</p>
+      <p>In unserem Balsamico stecken 33 Thurgauer Apfelsorten. Der Essig reift rund drei Jahre. Die milde Fruchtsüsse kommt vom Süssmost, den wir auf dem Holzherd langsam eindicken lassen. <a href="/presse">Zwei regionale Zeitungen</a> haben über die Herstellung berichtet.</p>
       <h2>Welcher Schweizer Apfelbalsamico passt am besten zu mir?</h2>
-      <p>Für eine Käseplatte lohnt sich ein fruchtiger Balsamico, dessen Säure auch nach einem Bissen Käse noch zu schmecken ist. Für Rüeblisalat mit süssen Äpfeln greifen wir dagegen zu Apfelessig. Die Frucht bringt schon genügend Süsse mit.</p>
+      <p>Zu würzigem Käse mögen wir einen fruchtigen Balsamico, dessen Säure auch nach dem ersten Bissen noch spürbar bleibt. Für Rüeblisalat mit süssen Äpfeln nehmen wir Apfelessig. Die Äpfel bringen schon genug Süsse mit.</p>
       <p>Vergleiche auf dem Etikett die Zutaten und die Herkunft der Äpfel. Frag bei einer Altersangabe nach, was genau gereift ist. Bei uns beziehen sich die rund drei Jahre auf den Apfelessig vor der Zugabe des eingekochten Süssmosts.</p>
       <p><a href="/essigakademie#herstellung">Wie aus Most Essig wird</a> · <a href="/pages/genusswelt">Mit Schweizer Käse degustieren</a></p>
       <h2>Wo kann ich Schweizer Apfelbalsamico kaufen?</h2>
@@ -337,7 +337,7 @@ export const discoveryPages = {
       <h2>Which vinegar should I choose?</h2>
       <p><a href="/produkte/apfelessig" hreflang="de-CH">Apple cider vinegar</a> adds a bright acidity to dressings and marinades. <a href="/produkte/apfelbalsamico" hreflang="de-CH">Apple balsamic vinegar</a> has a fruity sweetness that goes well with cheese and roasted vegetables. Try a few drops just before serving.</p>
       <h2>What goes into the apple balsamic?</h2>
-      <p>The family uses 33 varieties of apple from Thurgau. They blend their own apple cider vinegar, aged for around three years, with reduced sweet apple juice. You can find the original newspaper reports on our <a href="/presse" hreflang="de-CH">press page in German</a>.</p>
+      <p>Our balsamic brings together 33 apple varieties from Thurgau. We slowly reduce sweet apple juice on our wood-fired stove. Its natural sweetness balances the gentle acidity of our own cider vinegar, aged for around three years. Read the original newspaper reports on our <a href="/presse" hreflang="de-CH">press page in German</a>.</p>
       <h2>Can I order online or collect in person?</h2>
       <p>We ship within Switzerland. You can also order online and collect from Biottos Lädeli at Hauptstrasse 90, 8357 Guntershausen (Maischhausen, municipality of Aadorf). The German product pages show the available bottle sizes and prices. The shop also offers <a href="/geschenkkoerbe" hreflang="de-CH">gift baskets and sets from Thurgau</a>.</p>
       <p><a href="/kontakt" hreflang="de-CH">Contact and collection hours</a> · <a href="${VINEGAR_GUIDES['de-CH']}" hreflang="de-CH" lang="de-CH">Auf Deutsch lesen</a></p>

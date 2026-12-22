@@ -125,7 +125,7 @@ function mapMarkup(regions) {
 
 function manuscript(products) {
   return `<div class="ac-manufacture">${cover({src:'/assets/biottos-josef-apfel-720.webp',alt:'Josef Zehnder mit einem Apfel in der Hand',credit:'Foto: Biottos Lädeli'},{eager:true})}
-    <div class="ac-reading"><h2>Vom Apfel zum Balsamico</h2>${facts()}<p>Wir verbinden gereiften Apfelessig aus eigener Ernte mit eingekochtem Süssmost.</p>
+    <div class="ac-reading"><h2>Vom Apfel zum Balsamico</h2>${facts()}<p>Die Äpfel für unseren Essig ernten wir selbst. Zum Balsamico wird er mit der Fruchtsüsse von langsam eingekochtem Süssmost.</p>
     <p>${link(articleUrl(journal[0]),'Herstellung im Detail')}</p><h2>Bei uns in Maischhausen</h2><p>Biottos Lädeli liegt an der Hauptstrasse 90 in 8357 Guntershausen bei Aadorf. Bestellungen kannst du im Lädeli abholen. </p><p>${link('/kontakt','Kontakt und Abholung')}</p></div></div>
     ${journey()}
     ${productCards(productHandles,products,'Essig aus der Manufaktur')}
@@ -160,7 +160,7 @@ function home(data,products) {
  <details><summary>Ofenrüebli · Apfelbalsamico</summary><p>Erst nach dem Rösten ein paar Tropfen darübergeben. Sind die Rüebli schon sehr süss, probiere stattdessen Apfelessig und Petersilie.</p></details>
  <details><summary>Käse · Birnen-Balsamico</summary><p>Zu würzigem Appenzeller passt ein Tropfen auf einer Baumnuss.</p>${link('/pages/genusswelt','Alle zwölf Käse entdecken')}</details></section>
  <section class="ac-section ac-origin" id="herstellung"><div><p class="ac-kicker">Handwerk</p><h2>Wie wird Apfelessig hergestellt?</h2><p>Hefen verwandeln den Zucker im Apfelsaft in Alkohol. Mit Sauerstoff machen Essigsäurebakterien daraus Essigsäure.</p>
- <div><p data-fact aria-live="polite">Für unseren Balsamico mischen wir rund drei Jahre gereiften Apfelessig mit eingekochtem Süssmost.</p></div>${link('/apfelessig-apfelbalsamico','Apfelessig und Balsamico vergleichen')}</div></section>
+ <div><p data-fact aria-live="polite">Unser Apfelessig reift rund drei Jahre. Erst dann geben wir den Apfeldicksaft dazu, den wir auf dem Holzherd aus Süssmost kochen.</p></div>${link('/apfelessig-apfelbalsamico','Apfelessig und Balsamico vergleichen')}</div></section>
  ${tasting().replace(/<img [^>]*>/,'')}
  <div id="aus-dem-laedeli">${productCards(productHandles.slice(0,3),products,'Aus unserer Manufaktur')||link('/sortiment','Unsere Essige')}</div>
  <section class="ac-section ac-travel"><p class="ac-kicker">Essigweltkarte</p><h2>Vom Thurgau bis Japan</h2>${cover(data.regions.find(r=>r.slug==='japan')?.image)}
