@@ -28,6 +28,28 @@ export const pressReports = [
 
 import {book} from './sortenbuch.js';
 export const discoveryPages = {
+  '/bildnachweise': {
+    title: 'Bildnachweise der Genusswelt',
+    description: 'Fotos der Schweizer Käsesorten bei Biottos Lädeli mit Urheberangaben, Originalen und Lizenzen.',
+    content: `<article class="container" style="max-width:48rem;margin:3rem auto;padding-inline:1.25rem;box-sizing:border-box">
+      <a href="/pages/genusswelt">← Zur Genusswelt</a>
+      <h1 style="font-size:clamp(1.7rem,5vw,2.6rem)">Bildnachweise</h1>
+      <h2 style="font-size:1.15rem">Schweizer Käse</h2>
+      <ul style="list-style:none;padding:0;line-height:1.65;color:#30483d;font-size:max(14px,.875rem);overflow-wrap:anywhere">
+        <li style="border-bottom:1px solid #dde5de;padding:.75rem 0"><a style="font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px" href="https://commons.wikimedia.org/wiki/File:Appenzeller_(cheese).jpg">Appenzeller · Jon Sullivan</a> (gemeinfrei)</li>
+        <li style="border-bottom:1px solid #dde5de;padding:.75rem 0"><a style="font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px" href="https://commons.wikimedia.org/wiki/File:Emmentaler.jpg">Emmentaler · Dominik Hundhammer</a> · <a style="font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px" href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li>
+        <li style="border-bottom:1px solid #dde5de;padding:.75rem 0"><a style="font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px" href="https://commons.wikimedia.org/wiki/File:Zigerbr%C3%BCt.jpg">Glarner Schabziger · Flyout</a> (<a style="font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px" href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>)</li>
+        <li style="border-bottom:1px solid #dde5de;padding:.75rem 0"><a style="font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px" href="https://commons.wikimedia.org/wiki/File:Etivaz.jpg">L’Etivaz AOP · Guy Waterval</a> (<a style="font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px" href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>)</li>
+        <li style="border-bottom:1px solid #dde5de;padding:.75rem 0"><a style="font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px" href="https://commons.wikimedia.org/wiki/File:20150125_Le_Gruy%C3%A8re_AOP_R%C3%A9serve_-_Der_Schweizer_-_WikiLovesCheese_Vienna_8836.jpg">Le Gruyère AOP · Ailura</a> (<a style="font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px" href="https://creativecommons.org/licenses/by-sa/3.0/at/deed.en">CC BY-SA 3.0 at</a>)</li>
+        <li style="border-bottom:1px solid #dde5de;padding:.75rem 0"><a style="font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px" href="https://commons.wikimedia.org/wiki/File:Sbrinz.jpg">Sbrinz AOP · Mussklprozz at German Wikipedia</a> (<a style="font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px" href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>)</li>
+        <li style="border-bottom:1px solid #dde5de;padding:.75rem 0"><a style="font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px" href="https://commons.wikimedia.org/wiki/File:Tilsiter_vert.JPG">Schweizer Tilsiter · Softenpoche</a> (<a style="font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px" href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>)</li>
+        <li style="border-bottom:1px solid #dde5de;padding:.75rem 0"><a style="font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px" href="https://commons.wikimedia.org/wiki/File:Girolle_tete_de_moine.jpg">Tête de Moine AOP · PY. Stucki</a> (<a style="font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px" href="https://creativecommons.org/licenses/by-sa/1.0">CC BY-SA 1.0</a>)</li>
+        <li style="border-bottom:1px solid #dde5de;padding:.75rem 0"><a style="font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px" href="https://commons.wikimedia.org/wiki/File:Tomme-IMG_5359.JPG">Tomme Vaudoise · Rama</a> (<a style="font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px" href="https://creativecommons.org/licenses/by-sa/3.0/fr/deed.en">CC BY-SA 3.0 fr</a>)</li>
+        <li style="border-bottom:1px solid #dde5de;padding:.75rem 0"><a style="font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px" href="https://commons.wikimedia.org/wiki/File:VF_mi-sal%C3%A92.JPG">Vacherin Fribourgeois AOP · Guy Waterval</a> (<a style="font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px" href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>)</li>
+        <li style="border-bottom:1px solid #dde5de;padding:.75rem 0"><a style="font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px" href="https://commons.wikimedia.org/wiki/File:Vacherin_Mont_d%27OR1.JPG">Vacherin Mont-d’Or AOP · Guy Waterval</a> (<a style="font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px" href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>)</li>
+        <li style="border-bottom:1px solid #dde5de;padding:.75rem 0"><a style="font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px" href="https://commons.wikimedia.org/wiki/File:Raclette_20190720_1256.jpg">Walliser Raclette AOP · Ka23 13</a> (<a style="font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px" href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>)</li>
+      </ul></article>`
+  },
   '/pages/genusswelt': {
     title: 'Welcher Essig passt zu welchem Käse? | Biottos Genusswelt',
     description: 'Zwölf Schweizer Käse von Appenzeller bis Tête de Moine mit Apfel- oder Birnen-Balsamico kombinieren. Mit Rezepten für zwei und Tipps zur Käseplatte.',
@@ -56,8 +78,8 @@ export const discoveryPages = {
         <p><a href="/essigakademie#gericht">Welcher Essig passt zu Salat und warmen Gerichten?</a> · <a href="/apfelessig-apfelbalsamico">Schweizer Apfelbalsamico auswählen</a></p>
         <h2>Vom Käsekessi zum Obstgarten</h2><p>Sepp Zehnder ist Milchtechnologe EFZ und hat selbst Appenzeller® und Emmentaler hergestellt. Heute macht er bei Biottos Lädeli in Maischhausen Balsamico. In der Genusswelt verbindet er beides.</p>
         <p>Für den nächsten Vergleich schneidest du zwei verschiedene Äpfel auf. Probiere zuerst einen säuerlichen, dann einen süssen Schnitz zum gleichen Stück Käse. Welche Sorte lässt dem Käse mehr Platz?</p>
-        <p><a href="/sortenbuch">Thurgauer Äpfel im Sortenarchiv entdecken →</a></p>
-        <p><small>Weitere Fotos · <a href="https://commons.wikimedia.org/wiki/File:20150125_Le_Gruy%C3%A8re_AOP_R%C3%A9serve_-_Der_Schweizer_-_WikiLovesCheese_Vienna_8836.jpg">Le Gruyère AOP · Ailura</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/at/deed.en">CC BY-SA 3.0 at</a>) · <a href="https://commons.wikimedia.org/wiki/File:Girolle_tete_de_moine.jpg">Tête de Moine AOP · PY. Stucki</a> (<a href="https://creativecommons.org/licenses/by-sa/1.0">CC BY-SA 1.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Sbrinz.jpg">Sbrinz AOP · Mussklprozz at German Wikipedia</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:VF_mi-sal%C3%A92.JPG">Vacherin Fribourgeois AOP · Guy Waterval</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Vacherin_Mont_d%27OR1.JPG">Vacherin Mont-d’Or AOP · Guy Waterval</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Tilsiter_vert.JPG">Schweizer Tilsiter · Softenpoche</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Raclette_20190720_1256.jpg">Walliser Raclette AOP · Ka23 13</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Zigerbr%C3%BCt.jpg">Glarner Schabziger · Flyout</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Etivaz.jpg">L’Etivaz AOP · Guy Waterval</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Tomme-IMG_5359.JPG">Tomme Vaudoise · Rama</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/fr/deed.en">CC BY-SA 3.0 fr</a>)<br>Fotografie · <a href="https://commons.wikimedia.org/wiki/File:Appenzeller_(cheese).jpg">Appenzeller · Jon Sullivan</a> (gemeinfrei) &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:Emmentaler.jpg">Emmentaler · Dominik Hundhammer</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></p>
+        <p><a href="/sortenbuch">Thurgauer Äpfel im Sortenarchiv entdecken&nbsp;→</a></p>
+        
       </div>
     </article>`
   },
@@ -77,7 +99,7 @@ export const discoveryPages = {
         <h2>Beim Degustieren</h2><p>Reibe ein Blatt Thymian zwischen den Fingern und gib es nur auf die Hälfte der Brote. Welche Variante lässt den Käse länger nachklingen?</p>
         <p>Aus Maischhausen · <a href="/produkte/birnen-balsamico">Birnen-Balsamico von Biottos Lädeli</a></p>
         <p>Weiterprobieren · <a href="/pages/sbrinz-balsamico">Sbrinz AOP</a> oder <a href="/pages/appenzeller-kaese-balsamico">Appenzeller®</a></p>
-        <p><small><a href="https://www.schweizerkaese.ch/unser-schweizer-kaese/cheesefinder/detail/le-gruyere-aop-classic">Sorteninformationen · Schweizer Käse</a><br>Foto · <a href="https://commons.wikimedia.org/wiki/File:20150125_Le_Gruy%C3%A8re_AOP_R%C3%A9serve_-_Der_Schweizer_-_WikiLovesCheese_Vienna_8836.jpg">Le Gruyère AOP · Ailura</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/at/deed.en">CC BY-SA 3.0 at</a>)</small></p>
+        <p><small><a href="https://www.schweizerkaese.ch/unser-schweizer-kaese/cheesefinder/detail/le-gruyere-aop-classic">Sorteninformationen · Schweizer Käse</a></small></p>
         <p class="journal-back"><a href="/pages/genusswelt">← Alle zwölf Käse entdecken</a></p>
       </div>
     </article>`
@@ -98,7 +120,7 @@ export const discoveryPages = {
         <h2>Beim Degustieren</h2><p>Streue einige geröstete Haselnusssplitter neben die Rosetten. So kannst du beim Probieren zwischen weich und knackig wechseln.</p>
         <p>Aus Maischhausen · <a href="/produkte/apfelbalsamico">Apfelbalsamico von Biottos Lädeli</a></p>
         <p>Weiterprobieren · <a href="/pages/tomme-vaudoise-balsamico">Tomme Vaudoise</a> oder <a href="/pages/emmentaler-kaese-balsamico">Emmentaler AOP</a></p>
-        <p><small><a href="https://www.schweizerkaese.ch/unser-schweizer-kaese/cheesefinder/detail/tete-de-moine-aop-classic">Sorteninformationen · Schweizer Käse</a><br>Foto · <a href="https://commons.wikimedia.org/wiki/File:Girolle_tete_de_moine.jpg">Tête de Moine AOP · PY. Stucki</a> (<a href="https://creativecommons.org/licenses/by-sa/1.0">CC BY-SA 1.0</a>)</small></p>
+        <p><small><a href="https://www.schweizerkaese.ch/unser-schweizer-kaese/cheesefinder/detail/tete-de-moine-aop-classic">Sorteninformationen · Schweizer Käse</a></small></p>
         <p class="journal-back"><a href="/pages/genusswelt">← Alle zwölf Käse entdecken</a></p>
       </div>
     </article>`
@@ -119,7 +141,7 @@ export const discoveryPages = {
         <h2>Beim Degustieren</h2><p>Probiere dieselbe Menge Käse einmal am Stück und einmal gehobelt. Achte darauf, wann du die Salzigkeit am deutlichsten wahrnimmst.</p>
         <p>Aus Maischhausen · <a href="/produkte/birnen-balsamico">Birnen-Balsamico von Biottos Lädeli</a></p>
         <p>Weiterprobieren · <a href="/pages/etivaz-balsamico">L’Etivaz AOP</a> oder <a href="/pages/appenzeller-kaese-balsamico">Appenzeller®</a></p>
-        <p><small><a href="https://www.schweizerkaese.ch/unser-schweizer-kaese/cheesefinder/detail/sbrinz-aop">Sorteninformationen · Schweizer Käse</a><br>Foto · <a href="https://commons.wikimedia.org/wiki/File:Sbrinz.jpg">Sbrinz AOP · Mussklprozz at German Wikipedia</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>)</small></p>
+        <p><small><a href="https://www.schweizerkaese.ch/unser-schweizer-kaese/cheesefinder/detail/sbrinz-aop">Sorteninformationen · Schweizer Käse</a></small></p>
         <p class="journal-back"><a href="/pages/genusswelt">← Alle zwölf Käse entdecken</a></p>
       </div>
     </article>`
@@ -140,7 +162,7 @@ export const discoveryPages = {
         <h2>Beim Degustieren</h2><p>Lass eine der Scheiben ohne Lauch. Vergleiche den schmelzenden Käse auf dem noch warmen Brot mit der süsslichen Lauchfüllung.</p>
         <p>Aus Maischhausen · <a href="/produkte/apfelbalsamico">Apfelbalsamico von Biottos Lädeli</a></p>
         <p>Weiterprobieren · <a href="/pages/vacherin-mont-d-or-balsamico">Vacherin Mont-d’Or AOP</a> oder <a href="/pages/emmentaler-kaese-balsamico">Emmentaler AOP</a></p>
-        <p><small><a href="https://www.schweizerkaese.ch/unser-schweizer-kaese/cheesefinder/detail/vacherin-fribourgeois-aop">Sorteninformationen · Schweizer Käse</a><br>Foto · <a href="https://commons.wikimedia.org/wiki/File:VF_mi-sal%C3%A92.JPG">Vacherin Fribourgeois AOP · Guy Waterval</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>)</small></p>
+        <p><small><a href="https://www.schweizerkaese.ch/unser-schweizer-kaese/cheesefinder/detail/vacherin-fribourgeois-aop">Sorteninformationen · Schweizer Käse</a></small></p>
         <p class="journal-back"><a href="/pages/genusswelt">← Alle zwölf Käse entdecken</a></p>
       </div>
     </article>`
@@ -161,7 +183,7 @@ export const discoveryPages = {
         <h2>Beim Degustieren</h2><p>Lass den Käse auf der ersten Kartoffel ganz leicht anschmelzen. Probiere den nächsten Löffel direkt mit der kühlen Birne.</p>
         <p>Aus Maischhausen · <a href="/produkte/birnen-balsamico">Birnen-Balsamico von Biottos Lädeli</a></p>
         <p>Weiterprobieren · <a href="/pages/vacherin-fribourgeois-balsamico">Vacherin Fribourgeois AOP</a> oder <a href="/pages/appenzeller-kaese-balsamico">Appenzeller®</a></p>
-        <p><small><a href="https://www.schweizerkaese.ch/unser-schweizer-kaese/cheesefinder/detail/vacherin-mont-dor-aop">Sorteninformationen · Schweizer Käse</a><br>Foto · <a href="https://commons.wikimedia.org/wiki/File:Vacherin_Mont_d%27OR1.JPG">Vacherin Mont-d’Or AOP · Guy Waterval</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>)</small></p>
+        <p><small><a href="https://www.schweizerkaese.ch/unser-schweizer-kaese/cheesefinder/detail/vacherin-mont-dor-aop">Sorteninformationen · Schweizer Käse</a></small></p>
         <p class="journal-back"><a href="/pages/genusswelt">← Alle zwölf Käse entdecken</a></p>
       </div>
     </article>`
@@ -182,7 +204,7 @@ export const discoveryPages = {
         <h2>Beim Degustieren</h2><p>Schneide etwas Schnittlauch darüber. Statt Zwiebeln kannst du einige feine Radieslischeiben für eine milde Schärfe nehmen.</p>
         <p>Aus Maischhausen · <a href="/produkte/apfelbalsamico">Apfelbalsamico von Biottos Lädeli</a></p>
         <p>Weiterprobieren · <a href="/pages/gruyere-balsamico">Le Gruyère AOP</a> oder <a href="/pages/emmentaler-kaese-balsamico">Emmentaler AOP</a></p>
-        <p><small><a href="https://www.schweizerkaese.ch/unser-schweizer-kaese/tilsiter">Sorteninformationen · Schweizer Käse</a><br>Foto · <a href="https://commons.wikimedia.org/wiki/File:Tilsiter_vert.JPG">Schweizer Tilsiter · Softenpoche</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>)</small></p>
+        <p><small><a href="https://www.schweizerkaese.ch/unser-schweizer-kaese/tilsiter">Sorteninformationen · Schweizer Käse</a></small></p>
         <p class="journal-back"><a href="/pages/genusswelt">← Alle zwölf Käse entdecken</a></p>
       </div>
     </article>`
@@ -203,7 +225,7 @@ export const discoveryPages = {
         <h2>Beim Degustieren</h2><p>Probiere die erste Kartoffel mit Raclette pur und die zweite mit einem Löffel Zwiebeln. Die Apfelstifte sollten noch etwas knacken.</p>
         <p>Aus Maischhausen · <a href="/produkte/apfelbalsamico">Apfelbalsamico von Biottos Lädeli</a></p>
         <p>Weiterprobieren · <a href="/pages/schweizer-tilsiter-balsamico">Schweizer Tilsiter</a> oder <a href="/pages/emmentaler-kaese-balsamico">Emmentaler AOP</a></p>
-        <p><small><a href="https://www.schweizerkaese.ch/unser-schweizer-kaese/cheesefinder/detail/raclette-du-valais-aop">Sorteninformationen · Schweizer Käse</a><br>Foto · <a href="https://commons.wikimedia.org/wiki/File:Raclette_20190720_1256.jpg">Walliser Raclette AOP · Ka23 13</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>)</small></p>
+        <p><small><a href="https://www.schweizerkaese.ch/unser-schweizer-kaese/cheesefinder/detail/raclette-du-valais-aop">Sorteninformationen · Schweizer Käse</a></small></p>
         <p class="journal-back"><a href="/pages/genusswelt">← Alle zwölf Käse entdecken</a></p>
       </div>
     </article>`
@@ -224,7 +246,7 @@ export const discoveryPages = {
         <h2>Beim Degustieren</h2><p>Ist dir die Kräuternote zu intensiv, mische mehr Butter unter. Ein dickerer Belag aus Radiesli bringt zusätzlich Biss.</p>
         <p>Aus Maischhausen · <a href="/produkte/apfelbalsamico">Apfelbalsamico von Biottos Lädeli</a></p>
         <p>Weiterprobieren · <a href="/pages/tete-de-moine-balsamico">Tête de Moine AOP</a> oder <a href="/pages/emmentaler-kaese-balsamico">Emmentaler AOP</a></p>
-        <p><small><a href="https://schabziger.ch/produkte/">Sorteninformationen · GESKA</a><br>Foto · <a href="https://commons.wikimedia.org/wiki/File:Zigerbr%C3%BCt.jpg">Glarner Schabziger · Flyout</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>)</small></p>
+        <p><small><a href="https://schabziger.ch/produkte/">Sorteninformationen · GESKA</a></small></p>
         <p class="journal-back"><a href="/pages/genusswelt">← Alle zwölf Käse entdecken</a></p>
       </div>
     </article>`
@@ -245,7 +267,7 @@ export const discoveryPages = {
         <h2>Beim Degustieren</h2><p>Tausche bei zwei Broten die Dörrbirne gegen frische Birne aus. Welche Kombination lässt dich zuerst den Käse schmecken?</p>
         <p>Aus Maischhausen · <a href="/produkte/birnen-balsamico">Birnen-Balsamico von Biottos Lädeli</a></p>
         <p>Weiterprobieren · <a href="/pages/gruyere-balsamico">Le Gruyère AOP</a> oder <a href="/pages/appenzeller-kaese-balsamico">Appenzeller®</a></p>
-        <p><small><a href="https://www.schweizerkaese.ch/unser-schweizer-kaese/cheesefinder/detail/letivaz-aop">Sorteninformationen · Schweizer Käse</a><br>Foto · <a href="https://commons.wikimedia.org/wiki/File:Etivaz.jpg">L’Etivaz AOP · Guy Waterval</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>)</small></p>
+        <p><small><a href="https://www.schweizerkaese.ch/unser-schweizer-kaese/cheesefinder/detail/letivaz-aop">Sorteninformationen · Schweizer Käse</a></small></p>
         <p class="journal-back"><a href="/pages/genusswelt">← Alle zwölf Käse entdecken</a></p>
       </div>
     </article>`
@@ -266,7 +288,7 @@ export const discoveryPages = {
         <h2>Beim Degustieren</h2><p>Probiere eine Spalte mit einem Stück frischer Birne. Die saftige Frucht macht aus dem kleinen Salat einen Abschluss für ein Menü.</p>
         <p>Aus Maischhausen · <a href="/produkte/birnen-balsamico">Birnen-Balsamico von Biottos Lädeli</a></p>
         <p>Weiterprobieren · <a href="/pages/vacherin-mont-d-or-balsamico">Vacherin Mont-d’Or AOP</a> oder <a href="/pages/appenzeller-kaese-balsamico">Appenzeller®</a></p>
-        <p><small><a href="https://www.schweizerkaese.ch/unser-schweizer-kaese/tomme-vaudoise">Sorteninformationen · Schweizer Käse</a><br>Foto · <a href="https://commons.wikimedia.org/wiki/File:Tomme-IMG_5359.JPG">Tomme Vaudoise · Rama</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/fr/deed.en">CC BY-SA 3.0 fr</a>)</small></p>
+        <p><small><a href="https://www.schweizerkaese.ch/unser-schweizer-kaese/tomme-vaudoise">Sorteninformationen · Schweizer Käse</a></small></p>
         <p class="journal-back"><a href="/pages/genusswelt">← Alle zwölf Käse entdecken</a></p>
       </div>
     </article>`
@@ -286,7 +308,7 @@ export const discoveryPages = {
         <small>Reifeangaben von Appenzeller® · <a href="https://www.appenzeller.ch/de-ch/shop/Appenzeller-Mild-Wuerzig/360000.3">Mild-Würzig</a> und <a href="https://www.appenzeller.ch/de-ch/shop/Appenzeller-Kraeftig-Wuerzig/360002.1">Kräftig-Würzig</a></small><p>Aus unserer Manufaktur · <a href="/produkte/birnen-balsamico">Birnen-Balsamico entdecken</a></p>
         <h2>Zum Vergleichen</h2><p><a href="/pages/emmentaler-kaese-balsamico">Emmentaler AOP mit Apfel →</a></p>
         <p><small>Sepp Zehnder · Milchtechnologe EFZ · Biottos Lädeli</small></p>
-        <p><small>Fotografie · <a href="https://commons.wikimedia.org/wiki/File:Appenzeller_(cheese).jpg">Appenzeller · Jon Sullivan</a> (gemeinfrei)</small></p>
+        
       </div>
     </article>`
   },
@@ -302,12 +324,12 @@ export const discoveryPages = {
         <h2>Knusprige Emmentaler-Schnitten für zwei</h2><p>Röste zwei dünne Scheiben Ruchbrot und halbiere sie. Schneide einen halben Apfel in feine Spalten und hobele 60 g Emmentaler AOP in breite Streifen.</p>
         <p>Gib auf zwei der vier Brotstücke je einen Tropfen Apfelbalsamico. Belege alle vier mit Apfel und Käse. Zum Schluss zerdrückst du ein paar geröstete Haselnüsse darüber. Vergleiche die beiden Varianten direkt.</p>
         <h2>Welcher Apfel passt am besten?</h2><p>Für einen frischen Biss empfehlen wir einen festen, säuerlichen Apfel. Ist dein Apfel schon sehr sauer, probiere zuerst nur das Brot mit Käse und Frucht. Vielleicht reicht dir die Säure bereits.</p>
-        <p><a href="/sortenbuch">Thurgauer Äpfel im Sortenarchiv entdecken →</a></p>
+        <p><a href="/sortenbuch">Thurgauer Äpfel im Sortenarchiv entdecken&nbsp;→</a></p>
         <p><small>Zur Reifung · <a href="https://www.emmentaler.ch/de/sorte/mild-classic">Emmentaler Switzerland, Mild/Classic</a></small></p>
         <p>Aus unserer Manufaktur · <a href="/produkte/apfelbalsamico">Apfelbalsamico entdecken</a></p>
         <h2>Zum Vergleichen</h2><p><a href="/pages/appenzeller-kaese-balsamico">Appenzeller® mit Birne →</a></p>
         <p><small>Sepp Zehnder · Milchtechnologe EFZ · Biottos Lädeli</small></p>
-        <p><small>Fotografie · <a href="https://commons.wikimedia.org/wiki/File:Emmentaler.jpg">Emmentaler · Dominik Hundhammer</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></p>
+        
       </div>
     </article>`
   },
