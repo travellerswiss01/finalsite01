@@ -26,3 +26,45 @@
 @media(max-width:650px){.journal-photo-pair,.journal-article-photo .journal-photo-pair{--pair-height:250px}}
 .journal-article-header>*{min-width:0}
 .journal-article-header h1{overflow-wrap:anywhere}
+
+/* Genusswelt */
+.gw{width:min(1160px,90%);margin:0 auto;color:#103528;padding:clamp(28px,5vw,64px) 0;overflow-wrap:anywhere}
+.gw header{margin-bottom:28px}
+.gw h1,.gw h2,.gw p{margin:0;text-wrap:pretty}
+.gw h1,.gw h2{color:#103528;font:normal clamp(32px,8.7vw,60px)/1.08 Georgia,serif;letter-spacing:-.032em;text-wrap:balance}
+.gw p,.gw summary,.gw a{font:16px/1.57 var(--body-font,Arial,sans-serif)}
+.gw header p:last-child{margin-top:14px;max-width:36ch}
+.gw .gw-label{display:block;font:600 11px/1.5 var(--body-font,Arial,sans-serif);text-transform:uppercase;letter-spacing:.15em;color:#78603a;margin:0 0 10px}
+.gw-grid,.gw-feature{display:grid;gap:36px 26px;grid-template-columns:minmax(0,1fr)}
+.gw a{color:inherit;text-decoration:none}
+.gw-card{display:block;position:relative;scroll-margin-top:125px}
+.gw img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block;border-radius:12px;background:#f5f3ed}
+.gw-card .gw-label{margin:17px 44px 5px 0}
+.gw-card h2{font-size:clamp(25px,6.8vw,32px);padding-right:44px}
+.gw-arrow{position:absolute;bottom:2px;right:0;border:1px solid #bac9bd;border-radius:50%;width:38px;height:38px;text-align:center;font:22px/35px Georgia}
+.gw-card:is(:hover,:focus-visible) .gw-arrow{background:#103528;color:white}
+.gw-end{margin:44px auto 0;padding:26px;background:#f7f5ef;border-radius:12px;max-width:700px}
+.gw-end p{font:italic 22px/1.4 Georgia;margin-bottom:14px}
+.gw-detail{padding-top:8px}
+.gw .gw-back,.gw .gw-next{display:inline-block;padding:16px 0;font-size:15px}
+.gw-feature{gap:24px 5%}
+.gw-feature h1{font-size:clamp(31px,8vw,48px)}
+.gw-feature h2{font-size:24px;margin:24px 0 12px;line-height:1.22}
+.gw-feature p+p{margin-top:12px}
+.gw .gw-buy{display:flex;align-items:center;justify-content:space-between;gap:8px;color:white;background:#103528;border-radius:30px;padding:14px 20px;font-size:15px;margin:24px 0}
+.gw details{border-block:1px solid #d9dfda}
+.gw summary{padding:16px 0;cursor:pointer;font-weight:600}
+.gw details[open]{padding-bottom:22px}
+.gw details small{display:block;margin-top:15px}
+.gw details a,.gw .gw-next{text-decoration:underline;text-underline-offset:4px}
+.gw+#genusstipps{width:90%;max-width:680px;margin:0 auto 48px;line-height:1.6}
+.gw+#genusstipps h2{font-size:23px;line-height:1.25;margin:20px 0 10px}
+.gw+#genusstipps p{margin:0 0 16px}
+footer a[href="/bildnachweise"],.gw-sources li{font-size:14px;line-height:1.65}
+.gw-sources{width:90%;max-width:720px;margin:48px auto}
+.gw-sources ul{padding:0;list-style:none}
+.gw-sources li{padding:12px 0;border-bottom:1px solid #ddd}
+@media(min-width:680px){.gw-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gw header{text-align:center}.gw header p:last-child{margin-inline:auto;max-width:none}}
+@media(min-width:860px){.gw-feature{grid-template-columns:1.1fr 1fr;align-items:start}.gw-feature img{aspect-ratio:6/5}.gw-detail{padding-top:30px}}
+@media(min-width:1050px){.gw-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:679px){.gw img{aspect-ratio:4/3}}
