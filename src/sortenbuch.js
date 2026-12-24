@@ -279,7 +279,7 @@ const additions=[
     ]
   },
   {
-    "name": "Kitzorans",
+    "name": "Kitz Orange",
     "use": "Hofname",
     "taste": "Eine mögliche Spur ist Kidds Orange. Diese Kreuzung aus Cox Orange und Red Delicious entstand 1912 in Neuseeland. Rote Deckfarbe und säuerliches Fleisch wären erste Anhaltspunkte. Die Zuordnung bleibt offen.",
     "url": "https://www.fructus.ch/sorten/aepfel/auswahl/kidds-orange/",

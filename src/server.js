@@ -1,3 +1,4 @@
+import {journalReader} from './academy/fermentation.js';
 import {BLOG_PATH,articles,articleUrl,blogIndex,articlePage,plainText} from './blog.js';
 import {createServer as httpServer} from 'node:http';
 import {readFile,stat} from 'node:fs/promises';
@@ -74,7 +75,7 @@ function normalizeStockCheckLines(input){
   return {merchandiseId:line.merchandiseId,quantity:line.quantity};
  });
 }
-export function createApp({store=createStorefront(),origin=process.env.PUBLIC_ORIGIN}={}) {
+export function createApp({store=createStorefront(),readJournal=journalReader(),origin=process.env.PUBLIC_ORIGIN}={}) {
  let lastKnownSitemapProducts=[];
  const loadAcademyContent=async()=>mergeAcademyContent(academySeeds,await store.academyContent?.());
  return httpServer(async(req,res)=>{
@@ -134,6 +135,11 @@ export function createApp({store=createStorefront(),origin=process.env.PUBLIC_OR
     res.writeHead(200,{...assetHeaders,'Content-Type':types[path.extname(requested)]||'application/octet-stream','Content-Length':file.size});res.end(req.method==='HEAD'?undefined:await readFile(requested));return;
    }
    if(pathname.startsWith('/api/')){
+    if(pathname==='/api/gaerprotokoll'){
+     if(req.method!=='GET'){res.setHeader('Allow','GET');sendJson(res,405,{error:'Nur Lesezugriff.'});return;}
+     const data=await readJournal();
+     sendJson(res,data.live?200:503,data);return;
+    }
     let cartId=readCartCookie(req.headers.cookie);
     if(req.method==='GET'&&pathname==='/api/catalog'){
       const products=await store.catalog({includeInventory:true});
@@ -274,11 +280,12 @@ export function createApp({store=createStorefront(),origin=process.env.PUBLIC_OR
      if(pathname!==editorialPath){res.writeHead(301,{Location:editorialPath});res.end();return;}
      const {section,entry}=matched;
      const needsProducts=['','manufaktur','essigfinder','geschmacksatlas'].includes(section)||Boolean(entry?.products?.length);
-     const [products,shop]=await Promise.all([
+     const [products,shop,journal]=await Promise.all([
       needsProducts&&req.method==='GET'?store.catalog().catch(()=>[]):[],
       store.shop().catch(()=>null),
+      section===''&&req.method==='GET'?readJournal():undefined,
      ]);
-     const {content,...metadata}=academyPage(matched,url.searchParams,data,products);
+     const {content,...metadata}=academyPage(matched,url.searchParams,data,products,journal);
      if(pathname===academyDiaryPath)res.setHeader('Content-Security-Policy',String(res.getHeader('Content-Security-Policy')).replace("img-src 'self'","img-src 'self' blob:"));
      res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'});
      res.end(req.method==='HEAD'?undefined:view.shell(content,{...metadata,origin:publicOrigin,shop}));return;

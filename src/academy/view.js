@@ -1,3 +1,4 @@
+import {journalSection} from './fermentation.js';
 import {facts} from '../engravings.js';
 import {journey, tasting} from './studio.js';
 import lexiconData from './lexicon.json' with {type:'json'};
@@ -145,7 +146,7 @@ function illustration(entry,data){
  if(/gaerung|verfahren|sauerstoff|bakterien/.test(entry.slug))return press;
  return /frucht|apfel/.test(entry.slug)?apples:orchard;
 }
-function home(data,products) {
+function home(data,products,fermentation) {
  const paths=[
  ['essigfinder','In der Küche','Essig zum Gericht finden',orchard],
  ['manufaktur','In Maischhausen','Vom Apfel zum Balsamico',press],
@@ -153,8 +154,10 @@ function home(data,products) {
  ['#probieren','Degustation','Mit Sepp probieren',sepp]
  ];
  return `${deck('Biottos Lädeli · Thurgau','Essigakademie','Welcher Essig passt auf deinen Teller?')}
+ <a class="fg-link" href="#gaerprotokoll">Sechs Ansätze im Gärprotokoll <span aria-hidden="true">↓</span></a>
  <nav aria-label="Direkt entdecken" class="ac-photos">${paths.map(([slug,kicker,title,image],i)=>`<a href="${slug.startsWith('#')?slug:route(slug)}">${cover(image,{eager:!i})}<span class="ac-kicker">${kicker}</span><span class="ac-caption">${title}<span aria-hidden="true">→</span></span></a>`).join('')}</nav>
  <nav class="ac-shortcuts" aria-label="Mehr entdecken">${link(route('weltkarte'),'Weltkarte')}${link(route('magazin'),'Magazin')}${link('#aus-dem-laedeli','Unsere Essige')}</nav>
+ ${journalSection(fermentation)}
  <section class="ac-section ac-kitchen" id="gericht"><p class="ac-kicker">Küchentipps</p><h2>Welcher Essig passt zu welchem Gericht?</h2>
  <details><summary>Nüsslisalat · Apfelessig</summary><p>Für zwei Personen einen Teelöffel Apfelessig mit einem halben Teelöffel Senf und einer Prise Salz verrühren. Zwei Teelöffel Rapsöl darunterschlagen.</p></details>
  <details><summary>Ofenrüebli · Apfelbalsamico</summary><p>Erst nach dem Rösten ein paar Tropfen darübergeben. Sind die Rüebli schon sehr süss, probiere stattdessen Apfelessig und Petersilie.</p></details>
@@ -189,7 +192,7 @@ export function matchAcademy(pathname,data=academySeeds) {
   return {section,entry};
 }
 
-export function academyPage({section,entry},params,data,products) {
+export function academyPage({section,entry},params,data,products,fermentation) {
   const [title,description] = entry ? [entry.title||entry.name,entry.intro] : pages[section];
   const current = route(section,entry?.slug);
   const crumb = entry?`<p class="ac-back"><a href="${route(section)}">← ${escape(pages[section][0])}</a></p>`:'';
@@ -206,7 +209,7 @@ export function academyPage({section,entry},params,data,products) {
     body = feature({...entry,image:illustration(entry,data)},related,extra)+productCards(entry.products||[],products);
   } else {
     switch (section) {
-      case '': body=home(data,products); break;
+      case '': body=home(data,products,fermentation); break;
       case 'manufaktur': body=manuscript(products); break;
       case 'lexikon': body=searchList(data.lexicon,{base:route(section),label:'Lexikon durchsuchen',prefill:q}); break;
       case 'magazin': body=`${searchList(data.magazine,{base:route(section),label:'Magazin durchsuchen',prefill:q})}<section class="ac-section"><h2>Aus dem Lädeli</h2><div class="ac-stories">${journal.map(item=>`<article><h3>${link(articleUrl(item),item.title)}</h3></article>`).join('')}</div>${link(PRESS_PATH,'Medienberichte über Biottos Lädeli')}</section>`; break;
@@ -226,7 +229,7 @@ export function academyPage({section,entry},params,data,products) {
     const [photo,heading,tip,href,label]=exercise;
     body+=`<section class="ac-section ac-practice">${cover(photo)}<p class="ac-kicker">Zum Ausprobieren</p><h2>${heading}</h2><p>${tip}</p>${link(href,label)}</section>`;
   }
-  const menu = `<details class="bt-menu"><summary> ${section?pages[section][0]:'Essigakademie'} <span>Alle Themen</span></summary><nav class="ac-nav" aria-label="Essigakademie"><ul>${nav.map(([slug,label])=>`<li><a href="${route(slug)}"${slug===section?` aria-current="${entry?'location':'page'}"`:''}>${label}</a></li>`).join('')}</ul></nav></details>`;
+  const menu = `<details class="bt-menu"><summary> ${section?pages[section][0]:'Essigakademie'} <span>Alle Themen</span></summary><nav class="ac-nav" aria-label="Essigakademie"><ul><li><a href="/essigakademie#gaerprotokoll">Gärprotokoll</a></li>${nav.map(([slug,label])=>`<li><a href="${route(slug)}"${slug===section?` aria-current="${entry?'location':'page'}"`:''}>${label}</a></li>`).join('')}</ul></nav></details>`;
   const topic = entry?'':'Biottos Essigakademie';
   const leadPhoto=!entry&&!q&&({magazin:sepp,lexikon:orchard,manufakturen:data.regions.find(r=>r.slug==='oesterreich')?.image})[section];
   const content = `<div class="academy ac-edition">${menu}<div class="ac-wrap">${crumb}${section?deck(topic,title,description):''}${leadPhoto?cover(leadPhoto,{eager:true}):''}${body}</div></div>`;

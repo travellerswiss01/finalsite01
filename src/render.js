@@ -224,7 +224,7 @@ export function shell(content,{path='/',title='Geschenke aus dem Thurgau',descri
  const canonical=origin+(product?productUrl(product):path);
  const academy=path==='/essigakademie'||path.startsWith('/essigakademie/');
  const academyAssets=academy?[
-  ...(path==='/essigakademie'?['<script type="module" src="/assets/academy-studio.js?v=1"></script>']:[]),
+  ...(path==='/essigakademie'?['<script type="module" src="/assets/academy-studio.js?v=1"></script><link rel="stylesheet" href="/assets/gaerprotokoll.css?v=1"><script type="module" src="/assets/gaerprotokoll.js?v=1"></script>']:[]),
   '<link rel="stylesheet" href="/assets/academy.css?v=genuss-2212">',
   ...(path==='/essigakademie/weltkarte'?['<link rel="stylesheet" href="/assets/academy-map.css?v=2">','<script type="module" src="/assets/academy-map.js?v=2"></script>']:[]),
   ...(path==='/essigakademie/degustationsbuch'?['<script type="module" src="/assets/academy-diary.js?v=1"></script>']:[]),
