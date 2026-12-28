@@ -1,3 +1,4 @@
+import {courseStart,courseOffer} from './course.js';
 import {journalSection} from './fermentation.js';
 import {facts} from '../engravings.js';
 import {journey, tasting} from './studio.js';
@@ -6,7 +7,7 @@ import regionalData from './regions.json' with {type:'json'};
 import profiles from './profiles.json' with {type:'json'};
 import {articles,articleUrl} from '../blog.js';
 import {PRESS_PATH,pressReports} from '../discovery-pages.js';
-import {card,escape,icon} from '../render.js';
+import {card,escape,icon,EMAIL} from '../render.js';
 import {diary,finder,tasteAtlas} from './tools.js';
 
 export const academyPath = '/essigakademie';
@@ -153,9 +154,10 @@ function home(data,products,fermentation) {
  ['lexikon','Essiglexikon','Essig verstehen',apples],
  ['#probieren','Degustation','Mit Sepp probieren',sepp]
  ];
- return `${deck('Biottos Lädeli · Thurgau','Essigakademie','Welcher Essig passt auf deinen Teller?')}
+ return `${courseStart()}
+ ${courseOffer(EMAIL)}
  <a class="fg-link" href="#gaerprotokoll">Sechs Ansätze im Gärprotokoll <span aria-hidden="true">↓</span></a>
- <nav aria-label="Direkt entdecken" class="ac-photos">${paths.map(([slug,kicker,title,image],i)=>`<a href="${slug.startsWith('#')?slug:route(slug)}">${cover(image,{eager:!i})}<span class="ac-kicker">${kicker}</span><span class="ac-caption">${title}<span aria-hidden="true">→</span></span></a>`).join('')}</nav>
+ <nav id="themen" aria-label="Direkt entdecken" class="ac-photos">${paths.map(([slug,kicker,title,image])=>`<a href="${slug.startsWith('#')?slug:route(slug)}">${cover(image)}<span class="ac-kicker">${kicker}</span><span class="ac-caption">${title}<span aria-hidden="true">→</span></span></a>`).join('')}</nav>
  <nav class="ac-shortcuts" aria-label="Mehr entdecken">${link(route('weltkarte'),'Weltkarte')}${link(route('magazin'),'Magazin')}${link('#aus-dem-laedeli','Unsere Essige')}</nav>
  ${journalSection(fermentation)}
  <section class="ac-section ac-kitchen" id="gericht"><p class="ac-kicker">Küchentipps</p><h2>Welcher Essig passt zu welchem Gericht?</h2>
@@ -229,7 +231,7 @@ export function academyPage({section,entry},params,data,products,fermentation) {
     const [photo,heading,tip,href,label]=exercise;
     body+=`<section class="ac-section ac-practice">${cover(photo)}<p class="ac-kicker">Zum Ausprobieren</p><h2>${heading}</h2><p>${tip}</p>${link(href,label)}</section>`;
   }
-  const menu = `<details class="bt-menu"><summary> ${section?pages[section][0]:'Essigakademie'} <span>Alle Themen</span></summary><nav class="ac-nav" aria-label="Essigakademie"><ul><li><a href="/essigakademie#gaerprotokoll">Gärprotokoll</a></li>${nav.map(([slug,label])=>`<li><a href="${route(slug)}"${slug===section?` aria-current="${entry?'location':'page'}"`:''}>${label}</a></li>`).join('')}</ul></nav></details>`;
+  const menu = `<details class="bt-menu"><summary> ${section?pages[section][0]:'Essigakademie'} <span>Alle Themen</span></summary><nav class="ac-nav" aria-label="Essigakademie"><ul><li><a href="/essigakademie#onlinekurs">Onlinekurs</a></li><li><a href="/essigakademie#gaerprotokoll">Gärprotokoll</a></li>${nav.map(([slug,label])=>`<li><a href="${route(slug)}"${slug===section?` aria-current="${entry?'location':'page'}"`:''}>${label}</a></li>`).join('')}</ul></nav></details>`;
   const topic = entry?'':'Biottos Essigakademie';
   const leadPhoto=!entry&&!q&&({magazin:sepp,lexikon:orchard,manufakturen:data.regions.find(r=>r.slug==='oesterreich')?.image})[section];
   const content = `<div class="academy ac-edition">${menu}<div class="ac-wrap">${crumb}${section?deck(topic,title,description):''}${leadPhoto?cover(leadPhoto,{eager:true}):''}${body}</div></div>`;

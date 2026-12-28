@@ -58,3 +58,19 @@ if(fact){
  });
  fact.parentElement.after(next);
 }
+
+for(const sample of document.querySelectorAll('.ac-sample')){
+ const options=sample.querySelector('[data-sample-answers]');
+ const solution=sample.querySelector('[data-sample-solution]');
+ const feedback=solution.querySelector('[data-sample-feedback]');
+ const correct=feedback.textContent;
+ const buttons=options.querySelectorAll('button');
+ solution.hidden=true;
+ solution.setAttribute('aria-live','polite');
+ options.hidden=false;
+ for(const button of buttons)button.addEventListener('click',()=>{
+  for(const other of buttons)other.setAttribute('aria-pressed',String(other===button));
+  solution.hidden=false;
+  feedback.textContent=button.dataset.answer==='true'?'Genau. '+correct:'Probier es so. '+correct;
+ });
+}
