@@ -1,3 +1,4 @@
+import {availableCourse} from './booking.js';
 import {courseStart,courseOffer} from './course.js';
 import {journalSection} from './fermentation.js';
 import {facts} from '../engravings.js';
@@ -147,15 +148,16 @@ function illustration(entry,data){
  if(/gaerung|verfahren|sauerstoff|bakterien/.test(entry.slug))return press;
  return /frucht|apfel/.test(entry.slug)?apples:orchard;
 }
-function home(data,products,fermentation) {
+function home(data,products,fermentation,booking) {
+ const course=availableCourse(products);
  const paths=[
  ['essigfinder','In der Küche','Essig zum Gericht finden',orchard],
  ['manufaktur','In Maischhausen','Vom Apfel zum Balsamico',press],
  ['lexikon','Essiglexikon','Essig verstehen',apples],
  ['#probieren','Degustation','Mit Sepp probieren',sepp]
  ];
- return `${courseStart()}
- ${courseOffer(EMAIL)}
+ return `${courseStart(course)}
+ ${courseOffer(EMAIL,course,booking,course?card(course,{context:'academy-checkout',details:''}):'')}
  <a class="fg-link" href="#gaerprotokoll">Sechs Ansätze im Gärprotokoll <span aria-hidden="true">↓</span></a>
  <nav id="themen" aria-label="Direkt entdecken" class="ac-photos">${paths.map(([slug,kicker,title,image])=>`<a href="${slug.startsWith('#')?slug:route(slug)}">${cover(image)}<span class="ac-kicker">${kicker}</span><span class="ac-caption">${title}<span aria-hidden="true">→</span></span></a>`).join('')}</nav>
  <nav class="ac-shortcuts" aria-label="Mehr entdecken">${link(route('weltkarte'),'Weltkarte')}${link(route('magazin'),'Magazin')}${link('#aus-dem-laedeli','Unsere Essige')}</nav>
@@ -211,7 +213,7 @@ export function academyPage({section,entry},params,data,products,fermentation) {
     body = feature({...entry,image:illustration(entry,data)},related,extra)+productCards(entry.products||[],products);
   } else {
     switch (section) {
-      case '': body=home(data,products,fermentation); break;
+      case '': body=home(data,products,fermentation,params.get('buchung')); break;
       case 'manufaktur': body=manuscript(products); break;
       case 'lexikon': body=searchList(data.lexicon,{base:route(section),label:'Lexikon durchsuchen',prefill:q}); break;
       case 'magazin': body=`${searchList(data.magazine,{base:route(section),label:'Magazin durchsuchen',prefill:q})}<section class="ac-section"><h2>Aus dem Lädeli</h2><div class="ac-stories">${journal.map(item=>`<article><h3>${link(articleUrl(item),item.title)}</h3></article>`).join('')}</div>${link(PRESS_PATH,'Medienberichte über Biottos Lädeli')}</section>`; break;
@@ -235,6 +237,6 @@ export function academyPage({section,entry},params,data,products,fermentation) {
   const topic = entry?'':'Biottos Essigakademie';
   const leadPhoto=!entry&&!q&&({magazin:sepp,lexikon:orchard,manufakturen:data.regions.find(r=>r.slug==='oesterreich')?.image})[section];
   const content = `<div class="academy ac-edition">${menu}<div class="ac-wrap">${crumb}${section?deck(topic,title,description):''}${leadPhoto?cover(leadPhoto,{eager:true}):''}${body}</div></div>`;
-  const noindex = ['q','gericht-finden','vergleichen','profil'].some(key=>params.has(key));
+  const noindex = ['buchung','q','gericht-finden','vergleichen','profil'].some(key=>params.has(key));
   return {content,title,description:description.slice(0,160),path:current,noindex,article:entry&&section==='magazin'?{title,publishedAt:entry.updated}:undefined};
 }

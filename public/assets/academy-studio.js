@@ -74,3 +74,22 @@ for(const sample of document.querySelectorAll('.ac-sample')){
   feedback.textContent=button.dataset.answer==='true'?'Genau. '+correct:'Probier es so. '+correct;
  });
 }
+
+const booking=document.querySelector('.ac-book');
+if(booking){
+ const submit=booking.querySelector('button[type="submit"]');
+ const label=submit.textContent;
+ function ready(){
+  booking.removeAttribute('aria-busy');
+  submit.disabled=false;
+  submit.textContent=label;
+ }
+ booking.addEventListener('submit',event=>{
+  if(submit.disabled){event.preventDefault();return;}
+  booking.setAttribute('aria-busy','true');
+  submit.disabled=true;
+  submit.textContent='Kasse wird geöffnet …';
+  window.setTimeout(ready,20000);
+ });
+ window.addEventListener('pageshow',ready);
+}

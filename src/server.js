@@ -1,3 +1,4 @@
+import {bookingPath,courseBooking,isAcademyCourse} from './academy/booking.js';
 import {journalReader} from './academy/fermentation.js';
 import {BLOG_PATH,articles,articleUrl,blogIndex,articlePage,plainText} from './blog.js';
 import {createServer as httpServer} from 'node:http';
@@ -134,6 +135,7 @@ export function createApp({store=createStorefront(),readJournal=journalReader(),
     }
     res.writeHead(200,{...assetHeaders,'Content-Type':types[path.extname(requested)]||'application/octet-stream','Content-Length':file.size});res.end(req.method==='HEAD'?undefined:await readFile(requested));return;
    }
+   if(pathname===bookingPath)return await courseBooking(req,res,store,new URL(requestOrigin).origin);
    if(pathname.startsWith('/api/')){
     if(pathname==='/api/gaerprotokoll'){
      if(req.method!=='GET'){res.setHeader('Allow','GET');sendJson(res,405,{error:'Nur Lesezugriff.'});return;}
@@ -159,7 +161,7 @@ export function createApp({store=createStorefront(),readJournal=journalReader(),
     const body=await readJson(req);
     if(pathname==='/api/cart/validate-quantities'){
       const lines=normalizeStockCheckLines(body.lines);
-      const products=await store.catalog();
+      const products=(await store.catalog()).filter(product=>!isAcademyCourse(product));
       const variants=new Map(products.flatMap(product=>product.variants.map(variant=>[variant.id,{title:product.title,variant}])));
       for(const line of lines){
         if(!hasPrice(variants.get(line.merchandiseId)?.variant))throw new StorefrontError('Ungültige Produktauswahl.',422);
@@ -184,7 +186,10 @@ export function createApp({store=createStorefront(),readJournal=journalReader(),
     let result;
     if(pathname==='/api/cart/add'){
       const lines=normalizeCartAddLines(body);
-      const variants=(await store.catalog()).flatMap(product=>product.variants);
+      const products=await store.catalog();
+      const courseIds=new Set(products.filter(isAcademyCourse).flatMap(p=>p.variants.map(v=>v.id)));
+      if(lines.some(line=>courseIds.has(line.merchandiseId)))throw new StorefrontError('Buche den Onlinekurs bitte direkt in der Essigakademie.',422);
+      const variants=products.flatMap(product=>product.variants);
       for(const line of lines){const variant=variants.find(item=>item.id===line.merchandiseId);if(!variant||!hasPrice(variant))throw new StorefrontError('Für dieses Produkt folgt der Preis noch. Bitte frage es bei uns an.',422);}
       const greeting=normalizeGreetingCard(body.greetingCard);
       const existingCart=cartId?await store.cart(cartId):null;
@@ -342,6 +347,9 @@ export function createApp({store=createStorefront(),readJournal=journalReader(),
    }else if(productHandle){
     let handle;try{handle=decodeURIComponent(productHandle);}catch{throw new StorefrontError('Ungültige Adresse.',400);}product=(await store.catalog()).find(p=>p.handle===handle);
     if(product){
+     if(isAcademyCourse(product)){
+      res.writeHead(302,{Location:'/essigakademie#onlinekurs','Cache-Control':'no-store'});res.end();return;
+     }
      if(pathname.startsWith('/products/')||pathname.endsWith('/')){res.writeHead(301,{Location:view.productUrl(product)+url.search});res.end();return;}
      const variant=url.searchParams.get('variant');
      const selected=/^\d{1,20}$/.test(variant||'')?product.variants.find(item=>item.id==='gid://shopify/ProductVariant/'+variant):undefined;

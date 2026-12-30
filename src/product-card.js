@@ -1,3 +1,4 @@
+import {isAcademyCourse,availableCourse,bookingPath} from './academy/booking.js';
 import {escape,image,productUrl,variantPrice,cardPhoto,variantOptions,icon,cartAction} from './catalog-ui.js';
 import {isPurchasable,pricePending,hasPrice} from './pricing.js';
 import {variantTitle,galleryPictures} from './gallery.js';
@@ -45,6 +46,17 @@ function giftControls(p,v,handle,pictures){
 // Only pass markup from trusted server renderers in details. Editorial text goes into copy.
 export function productCard(p,{context='catalog',anchor='',heading=2,copy='',details='',preferred,gift=false,hosted='',labelled=false,compact=false}={}){
  if(!p?.variants?.length)return '';
+ if(isAcademyCourse(p)){
+  if(context!=='academy-checkout')return `<p><a class="text-link" href="/essigakademie#onlinekurs">Onlinekurs · ${escape(p.title)}</a></p>`;
+  if(!availableCourse([p]))return '';
+  const [course]=p.variants;
+  return `<form class="ac-book" method="post" action="${bookingPath}">
+   <input type="hidden" name="variant" value="${escape(course.id)}">
+   <input type="hidden" name="price" value="${Number(course.price.amount).toFixed(2)}">
+   <div class="ac-amount"><strong>${variantPrice(course)}</strong><span>Einmalig · Kein Abo</span></div>
+   <button class="pc-buy" type="submit" aria-describedby="ac-delivery">Kurs buchen und zur Kasse</button>
+  </form>`;
+ }
  const v=p.variants.find(x=>x.id===preferred)||p.variants.find(isPurchasable)||p.variants.find(hasPrice)||p.variants[0];
  const handle=escape(p.handle),title=escape(p.title),nameTag=heading===3?'h3':'h2';
  const id='Variant-'+handle+'-'+escape(context);
