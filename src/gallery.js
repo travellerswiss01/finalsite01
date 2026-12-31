@@ -111,6 +111,7 @@ function assetMap(product) {
 export function galleryPictures(product) {
  const variants = product.variants || [];
  const assets = assetMap(product);
+ if(product.handle==='esig-academy-essigkurs' && !assets.size)return [{url:'https://biottoslaedeli.ch/assets/biottos-josef-apfel-720.webp',width:720,height:464,size:'',label:'Sepp Zehnder',altText:'Sepp mit Apfel und Apfelbalsamico im Lädeli'}];
  const entries = photos[product.handle] || [];
  if (product.handle === 'tomatensauce' && assets.has('1000007620.png')) {
   assets.delete('tomatensauce-500ml-vorne-weiss.png');
@@ -137,3 +138,4 @@ export function galleryPictures(product) {
  }
  return pictures;
 }
+
