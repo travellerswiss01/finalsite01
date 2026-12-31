@@ -30,7 +30,7 @@ test('only the home page has the compact banner and the collection shortcut befo
  const html=shell(home(products),{path:'/'});
  assert.match(html,/home-delivery/);
  assert.doesNotMatch(html,/data-notice-toggle/);
- assert.match(html,/class="home-range".*Essig &amp; Balsamico.*href="\/sortiment\?kategorie=Essig%20%26%20Balsamico">Alle ansehen/);
+ assert.match(html,/class="home-range".*Essig &amp; Balsamico.*href="\/essig-balsamico">Alle ansehen/);
  assert.ok(html.indexOf('class="home-range"')<html.indexOf('class="bt-degu-links"'));
  assert.match(shell('',{path:'/sortiment'}),/data-notice-toggle/);
 });

@@ -11,13 +11,13 @@
   },
   {
     "slug": "biottos-birnen-balsamico",
-    "updated": "2026-12-12",
+    "updated": "2026-12-31",
     "name": "Birnen-Balsamico",
     "kind": "Herstellerangabe",
     "handle": "birnen-balsamico",
-    "source": {"title":"Shopify-Produktbeschreibung", "url":"/produkte/birnen-balsamico"},
-    "note": "Biottos Lädeli führt vergorenen Birnensaft und Birnendicksaft als Zutaten auf.",
-    "dimensions": {"sweetness":"Birnendicksaft als Zutat", "acidity":"Gärungsessig aus Birnensaft", "fruitiness":"Birne als Rohstoff", "maturation":"Zwei Jahre Reifezeit"}
+    "source": {"title":"Birnenbalsamico von Biottos Lädeli", "url":"/produkte/birnen-balsamico"},
+    "note": "Der Birnenessig gibt dem Birnenbalsamico seine Säure, der eingekochte Birnensaft seine Süsse.",
+    "dimensions": {"sweetness":"Birnendicksaft als Zutat", "acidity":"Gärungsessig aus Birnensaft", "fruitiness":"Birne als Rohstoff"}
   },
   {
     "slug": "biottos-apfelessig",

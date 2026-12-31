@@ -179,7 +179,7 @@
     },
     {
       "slug": "apfelessig",
-      "title": "Apfelessig",
+      "title": "Was ist Apfelessig?",
       "intro": "Apfelessig entsteht aus vergorenem Apfelsaft, dessen Alkohol durch Essigsäurebakterien oxidiert wird. Apfelsorten und Verarbeitung können den Charakter des fertigen Essigs prägen.",
       "sections": [
         {"title": "Welche Rolle die Äpfel spielen", "text": "Agroscope erfasst bei Schweizer Mostäpfeln unter anderem Eigenschaften wie Zucker und Säure. Im fertigen Essig kommt die durch die Acetifizierung entstandene Essigsäure hinzu. Aussagen über eine Sorte oder den Saft lassen sich deshalb nur mit zusätzlichen Produktdaten auf die Essigflasche übertragen."},
@@ -189,7 +189,7 @@
         {"title": "Agroscope · Aktualisierte Sortenblätter für Schweizer Mostapfelsorten", "url": "https://www.agroscope.admin.ch/de/aktualisierte-sortenblaetter-fuer-schweizer-mostapfelsorten", "type": "Forschungsinstitution"},
         {"title": "FDA · CPG 525.825, Definition von Cider Vinegar", "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/cpg-sec-525825-vinegar-definitions-adulteration-vinegar-eels", "type": "US-Behördenleitlinie"}
       ],
-      "updated": "2026-12-12",
+      "updated": "2026-12-31",
       "related": ["fruchtessig", "birnenessig", "saeure-und-ph", "balsamico"],
       "products": ["apfelessig", "apfelbalsamico"]
     },
@@ -211,8 +211,8 @@
     },
     {
       "slug": "weinessig",
-      "title": "Weinessig",
-      "intro": "Weinessig ist Gärungsessig, der ausschliesslich aus Wein hergestellt wird. Der Ausgangswein gibt der Essigherstellung bereits Alkohol und Bestandteile seines Aromaprofils mit.",
+      "title": "Was ist Weinessig?",
+      "intro": "Weinessig ist ein Gärungsessig aus Rotwein oder Weisswein. Essigsäurebakterien wandeln den Alkohol im Wein mit Hilfe von Sauerstoff in Essigsäure um.",
       "sections": [
         {"title": "Vom Wein zur fertigen Flasche", "text": "Rot- und Weissweinessige können sich durch den Ausgangswein, das Acetifizierungsverfahren und die spätere Reifung unterscheiden. Der Anteil flüchtiger Verbindungen verändert sich während der Verarbeitung. Holzfassreifung eröffnet eine weitere Quelle für aromatische Unterschiede."},
         {"title": "Definitionen im Kontext lesen", "text": "Die schweizerische VLpH und der Kodex der Internationalen Organisation für Rebe und Wein beschreiben Weinessig in ihrem jeweiligen Geltungsrahmen. Technische Grenzwerte aus einer OIV-Definition sollten deshalb mit den für den jeweiligen Markt geltenden Vorschriften abgeglichen werden."}
@@ -222,7 +222,7 @@
         {"title": "OIV · International Code of Oenological Practices, Wine Vinegar", "url": "https://www.oiv.int/standards/international-code-of-oenological-practices/part-i-definitions/products-derived-from-grapes%2C-grape-must-or-wine/wine-vinegar", "type": "Internationale Fachnorm"},
         {"title": "Mas et al. (2014) · Essigsäurebakterien und Weinessig", "url": "https://doi.org/10.1155/2014/394671", "type": "Fachübersicht"}
       ],
-      "updated": "2026-12-12",
+      "updated": "2026-12-31",
       "related": ["oberflaechenverfahren", "sherryessig", "holzfassreifung"],
       "products": []
     },

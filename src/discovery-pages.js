@@ -51,7 +51,7 @@ export const discoveryPages = {
       </ul></article>`
   },
   '/pages/genusswelt': {
-    title: 'Welcher Essig passt zu welchem Käse? | Biottos Genusswelt',
+    title: 'Welcher Balsamico passt zu welchem Käse?',
     description: 'Zwölf Schweizer Käse von Appenzeller bis Tête de Moine mit Apfel- oder Birnen-Balsamico kombinieren. Mit Rezepten für zwei und Tipps zur Käseplatte.',
     content: `<article class="gw"><header><p class="gw-label">Biottos Genusswelt</p><h1>Zwölf Käse.<br>Zwei Balsamicos.</h1><p>Wähle einen Käse. Wir zeigen dir, welcher Balsamico seine Würze am besten zur Geltung bringt.</p></header>
 <div class="gw-grid"><a class="gw-card" id="birnen-balsamico-0" href="/pages/appenzeller-kaese-balsamico"><img fetchpriority="high" src="https://cdn.shopify.com/s/files/1/0967/9559/0922/files/Appenzeller__cheese.jpg?v=1797897110" alt="Appenzeller am Stück mit rot-blauer Rindenetikette und dünnen Käsescheiben" width="1024" height="768" decoding="async"><span class="gw-label">Birnen-Balsamico</span><h2>Appenzeller®</h2><span class="gw-arrow" aria-hidden="true">→</span></a>
@@ -70,7 +70,7 @@ export const discoveryPages = {
 </article>`
   },
   '/pages/gruyere-balsamico': {
-    title: 'Was passt zu Le Gruyère AOP? Birnen-Balsamico & Tipps',
+    title: 'Was passt zu Le Gruyère AOP?',
     description: 'Zu Gruyère passen Birnen-Balsamico, eine feste Birne und ein Hauch Thymian. Besonders fein auf geröstetem Baumnussbrot.',
     content: `<article class="gw gw-detail">
 <a class="gw-back" href="/pages/genusswelt#birnen-balsamico-2">← Alle Käse</a>
@@ -83,7 +83,7 @@ export const discoveryPages = {
 <a class="gw-next" href="/pages/tete-de-moine-balsamico">Weiter zu Tête de Moine AOP&nbsp;→</a></div></div></article>`
   },
   '/pages/tete-de-moine-balsamico': {
-    title: 'Was passt zu Tête de Moine AOP? Apfelbalsamico & Tipps',
+    title: 'Was passt zu Tête de Moine AOP?',
     description: 'Zu Tête de Moine empfehlen wir Apfelbalsamico auf hauchdünnen Apfelscheiben. Die geschabten Rosetten bleiben dabei luftig.',
     content: `<article class="gw gw-detail">
 <a class="gw-back" href="/pages/genusswelt#apfelbalsamico-3">← Alle Käse</a>
@@ -96,7 +96,7 @@ export const discoveryPages = {
 <a class="gw-next" href="/pages/sbrinz-balsamico">Weiter zu Sbrinz AOP&nbsp;→</a></div></div></article>`
   },
   '/pages/sbrinz-balsamico': {
-    title: 'Was passt zu Sbrinz AOP? Birnen-Balsamico & Tipps',
+    title: 'Was passt zu Sbrinz AOP?',
     description: 'Birnen-Balsamico passt zu Sbrinz, weil seine Fruchtsüsse die salzige Würze auffängt. Probier dazu Baumnüsse und frische Birne.',
     content: `<article class="gw gw-detail">
 <a class="gw-back" href="/pages/genusswelt#birnen-balsamico-4">← Alle Käse</a>
@@ -109,7 +109,7 @@ export const discoveryPages = {
 <a class="gw-next" href="/pages/vacherin-fribourgeois-balsamico">Weiter zu Vacherin Fribourgeois AOP&nbsp;→</a></div></div></article>`
   },
   '/pages/vacherin-fribourgeois-balsamico': {
-    title: 'Was passt zu Vacherin Fribourgeois AOP? Apfelbalsamico & Tipps',
+    title: 'Was passt zu Vacherin Fribourgeois AOP?',
     description: 'Zu Vacherin Fribourgeois passt Apfelbalsamico auf gedünstetem Lauch. Dazu genügt ein Stück knuspriges Brot.',
     content: `<article class="gw gw-detail">
 <a class="gw-back" href="/pages/genusswelt#apfelbalsamico-5">← Alle Käse</a>
@@ -122,7 +122,7 @@ export const discoveryPages = {
 <a class="gw-next" href="/pages/vacherin-mont-d-or-balsamico">Weiter zu Vacherin Mont-d’Or AOP&nbsp;→</a></div></div></article>`
   },
   '/pages/vacherin-mont-d-or-balsamico': {
-    title: 'Was passt zu Vacherin Mont-d’Or AOP? Birnen-Balsamico & Tipps',
+    title: 'Was passt zu Vacherin Mont-d’Or AOP?',
     description: 'Zum cremigen Vacherin Mont-d’Or passen kleine Kartoffeln, reife Birne und Birnen-Balsamico. Ein unkompliziertes Winteressen für zwei.',
     content: `<article class="gw gw-detail">
 <a class="gw-back" href="/pages/genusswelt#birnen-balsamico-6">← Alle Käse</a>
@@ -135,7 +135,7 @@ export const discoveryPages = {
 <a class="gw-next" href="/pages/schweizer-tilsiter-balsamico">Weiter zu Schweizer Tilsiter&nbsp;→</a></div></div></article>`
   },
   '/pages/schweizer-tilsiter-balsamico': {
-    title: 'Was passt zu Schweizer Tilsiter? Apfelbalsamico & Tipps',
+    title: 'Was passt zu Schweizer Tilsiter?',
     description: 'Ein Käsesalat mit Schweizer Tilsiter, Gurke und Apfelbalsamico schmeckt frisch und behält auch mit wenig Sauce seinen Biss.',
     content: `<article class="gw gw-detail">
 <a class="gw-back" href="/pages/genusswelt#apfelbalsamico-7">← Alle Käse</a>
@@ -148,7 +148,7 @@ export const discoveryPages = {
 <a class="gw-next" href="/pages/walliser-raclette-balsamico">Weiter zu Walliser Raclette AOP&nbsp;→</a></div></div></article>`
   },
   '/pages/walliser-raclette-balsamico': {
-    title: 'Was passt zu Walliser Raclette AOP? Apfelbalsamico & Tipps',
+    title: 'Was passt zu Walliser Raclette AOP?',
     description: 'Zu Walliser Raclette passen in Apfelbalsamico geschwenkte Zwiebeln. Ihre feine Säure ergänzt den geschmolzenen Käse und die Kartoffeln.',
     content: `<article class="gw gw-detail">
 <a class="gw-back" href="/pages/genusswelt#apfelbalsamico-8">← Alle Käse</a>
@@ -161,7 +161,7 @@ export const discoveryPages = {
 <a class="gw-next" href="/pages/glarner-schabziger-balsamico">Weiter zu Glarner Schabziger&nbsp;→</a></div></div></article>`
   },
   '/pages/glarner-schabziger-balsamico': {
-    title: 'Was passt zu Glarner Schabziger? Apfelbalsamico & Tipps',
+    title: 'Was passt zu Glarner Schabziger?',
     description: 'Zu Glarner Schabziger empfehlen wir Apfelbalsamico auf Radiesli. Die knackigen Scheiben geben dem würzigen Zigerbrüt Frische.',
     content: `<article class="gw gw-detail">
 <a class="gw-back" href="/pages/genusswelt#apfelbalsamico-9">← Alle Käse</a>
@@ -174,7 +174,7 @@ export const discoveryPages = {
 <a class="gw-next" href="/pages/etivaz-balsamico">Weiter zu L’Etivaz AOP&nbsp;→</a></div></div></article>`
   },
   '/pages/etivaz-balsamico': {
-    title: 'Was passt zu L’Etivaz AOP? Birnen-Balsamico & Tipps',
+    title: 'Was passt zu L’Etivaz AOP?',
     description: 'Zu L’Etivaz passen Dörrbirnen, Roggenbrot und Birnen-Balsamico. Die konzentrierte Frucht hält dem würzigen Waadtländer Alpkäse stand.',
     content: `<article class="gw gw-detail">
 <a class="gw-back" href="/pages/genusswelt#birnen-balsamico-10">← Alle Käse</a>
@@ -187,7 +187,7 @@ export const discoveryPages = {
 <a class="gw-next" href="/pages/tomme-vaudoise-balsamico">Weiter zu Tomme Vaudoise&nbsp;→</a></div></div></article>`
   },
   '/pages/tomme-vaudoise-balsamico': {
-    title: 'Was passt zu Tomme Vaudoise? Birnen-Balsamico & Tipps',
+    title: 'Was passt zu Tomme Vaudoise?',
     description: 'Zu Tomme Vaudoise passt ein Nüsslisalat mit Birnen-Balsamico und gerösteten Kürbiskernen. Der weiche Käse bleibt dabei im Mittelpunkt.',
     content: `<article class="gw gw-detail">
 <a class="gw-back" href="/pages/genusswelt#birnen-balsamico-11">← Alle Käse</a>
@@ -200,7 +200,7 @@ export const discoveryPages = {
 <a class="gw-next" href="/pages/appenzeller-kaese-balsamico">Weiter zu Appenzeller®&nbsp;→</a></div></div></article>`
   },
   '/pages/appenzeller-kaese-balsamico': {
-    title: 'Was passt zu Appenzeller Käse? | Birne und Balsamico',
+    title: 'Was passt zu Appenzeller Käse?',
     description: 'Birne, Baumnuss oder Apfel? Entdecke, was zu mildem und kräftigem Appenzeller Käse passt, mit einem einfachen Apéro für zwei und Birnen-Balsamico.',
     content: `<article class="gw gw-detail">
 <a class="gw-back" href="/pages/genusswelt#birnen-balsamico-0">← Alle Käse</a>
@@ -214,7 +214,7 @@ export const discoveryPages = {
 <a class="gw-next" href="/pages/emmentaler-kaese-balsamico">Weiter zu Emmentaler AOP&nbsp;→</a></div></div></article>`
   },
   '/pages/emmentaler-kaese-balsamico': {
-    title: 'Was passt zu Emmentaler AOP? | Apfel und Balsamico',
+    title: 'Was passt zu Emmentaler AOP?',
     description: 'Probiere Emmentaler AOP mit Apfel, Haselnüssen und Apfelbalsamico. Mit Rezept für knusprige Emmentaler-Schnitten und Tipps zur Apfelwahl.',
     content: `<article class="gw gw-detail">
 <a class="gw-back" href="/pages/genusswelt#apfelbalsamico-1">← Alle Käse</a>
@@ -229,10 +229,10 @@ export const discoveryPages = {
   },
   '/sortenbuch': book,
   '/firmengeschenke-thurgau': {
-    title: 'Firmengeschenke aus dem Thurgau',
+    title: 'Thurgauer Firmengeschenke nach Budget',
     description: 'Drei Geschenkideen aus Maischhausen für Ihr Team und Ihre Kundschaft. Fragen Sie uns nach Verfügbarkeit, Grusskarte und Versand.',
     content: `<section class="container page-content bt-business bl-story">
-      <header><small>Aus unserem Hofladen</small><h1>Firmengeschenke aus dem Thurgau</h1><p>Ein Dankeschön fürs Team oder ein Gruss zur Schlüsselübergabe? Diese drei Geschenke stellen wir in Maischhausen zusammen.</p></header><div class="bl-gifts"><figure><a href="/produkte/thurgauer-apfelharass"><img src="https://cdn.shopify.com/s/files/1/0967/9559/0922/files/thurgauer-apfelharass.jpg?v=1797018038" alt="Apfelharass aus dem Hofladen" width="450" height="600"><strong>Thurgauer Apfelharass <span>CHF 45</span></strong></a><p>Apfelsaft, Apfelessig, Apfelbalsamico und gedörrte Zwetschgen.</p></figure>
+      <header><small>Aus unserem Hofladen</small><h1>Drei Firmengeschenke nach Budget</h1><p>Ein Dankeschön fürs Team oder ein Gruss zur Schlüsselübergabe? Diese drei Geschenke stellen wir in Maischhausen zusammen.</p></header><div class="bl-gifts"><figure><a href="/produkte/thurgauer-apfelharass"><img src="https://cdn.shopify.com/s/files/1/0967/9559/0922/files/thurgauer-apfelharass.jpg?v=1797018038" alt="Apfelharass aus dem Hofladen" width="450" height="600"><strong>Thurgauer Apfelharass <span>CHF 45</span></strong></a><p>Apfelsaft, Apfelessig, Apfelbalsamico und gedörrte Zwetschgen.</p></figure>
 <figure><a href="/produkte/thurgauer-choerbli"><img src="/assets/thurgauer-choerbli-920.webp" alt="Chörbli aus dem Hofladen" width="450" height="600"><strong>Thurgauer Chörbli <span>CHF 59</span></strong></a><p>Birnenweggen, Birnenbalsamico, Tomatensauce und Apfelbalsamico.</p></figure>
 <figure><a href="/produkte/thurgauer-festtags-harass"><img src="https://cdn.shopify.com/s/files/1/0967/9559/0922/files/thurgauer-festtags-harass.jpg?v=1797018038" alt="Festtags-Harass aus dem Hofladen" width="450" height="600"><strong>Thurgauer Festtags-Harass <span>CHF 89</span></strong></a><p>Quittenpunsch, Birnensaft, Birnel, Brezeli und Apfelbalsamico.</p></figure></div>
       <div class="bl-note"><h2>Wie viele Menschen möchten Sie beschenken?</h2><p>Nennen Sie uns Stückzahl, Budget pro Geschenk und Wunschtermin. Ob Abholung, persönliche Grusskarte oder Versand an einzelne Adressen – wir prüfen gerne, was möglich ist.</p>
@@ -251,12 +251,14 @@ export const discoveryPages = {
     </section>`
   },
   '/genussreise-maischhausen': {
-    title: 'Vom Apfel zum Balsamico – zu Besuch in Maischhausen',
-    description: 'Private Degustation mit Sepp in Maischhausen. Eine Stunde für bis zu zehn Personen, CHF 190 pro Gruppe.',
+    title: 'Balsamico-Degustation bei Aadorf im Thurgau',
+    description: 'Bei Sepp in Maischhausen bei Aadorf Apfelessig und Apfelbalsamico vergleichen. Private Degustation für bis zu 10 Personen, 1 Stunde, CHF 190 pro Gruppe.',
     content: `<section class="container page-content bt-business bl-story">
-      <div class="bl-pair"><div><small>Thurgauer Gold · Maischhausen</small><h1>Vom Apfel zum Balsamico</h1><p>Sepp schenkt zwei kleine Kostproben ein. Was riechen Sie zuerst? Und wie verändert sich die Säure, wenn zum Apfelessig die Süsse des Apfeldicksafts kommt?</p><p><b>CHF 190 pro Gruppe</b><br>Eine Stunde · bis 10 Personen</p></div><img src="/assets/presse-josef-zwei-flaschen.jpg" width="1600" height="1059" alt="Sepp begrüsst Sie mit zwei Flaschen im Hofladen"></div>
+      <div class="bl-pair"><div><small>Thurgauer Gold · Maischhausen</small><h1>Balsamico-Degustation im Thurgau</h1><p>Sepp schenkt zwei kleine Kostproben ein. Was riechen Sie zuerst? Und wie verändert sich die Säure, wenn zum Apfelessig die Süsse des Apfeldicksafts kommt?</p><p><b>CHF 190 pro Gruppe</b><br>Eine Stunde · bis 10 Personen</p></div><img src="/assets/presse-josef-zwei-flaschen.jpg" width="1600" height="1059" alt="Sepp begrüsst Sie mit zwei Flaschen im Hofladen"></div>
       <div class="bl-note"><h2>Eine Stunde bei uns im Lädeli</h2><p>Wir beginnen mit einem Glas Süssmost. Sepp erzählt von unseren Äpfeln und der Reifezeit. Dann vergleichen wir Apfelessig und Apfelbalsamico – erst den Duft, dann Säure und Süsse.</p><p>Schicken Sie uns zwei mögliche Termine und die Gruppengrösse. Möchten Sie Schweizer Käse dazu probieren? Wir klären den Aufpreis und allfällige Unverträglichkeiten vorab.</p>
-      <a class="business-contact" href="/kontakt">Hofbesuch anfragen</a>
+      <p>Biottos Lädeli · Hauptstrasse 90, 8357 Guntershausen (Maischhausen bei Aadorf)</p>
+      <a class="business-contact" href="/#BtDegustationRequest">Hofbesuch anfragen</a>
+      <p><a href="/kontakt#anfahrt">Anfahrt zum Lädeli</a></p>
       <p><a href="/firmen-gastronomie">Firmen &amp; Gastronomie</a></p></div>
     </section>`
   },

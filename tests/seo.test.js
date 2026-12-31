@@ -174,7 +174,7 @@ test('size variants with matching photos have one ProductGroup and exact linked 
   assert.equal(variant.description,`Gebinde: ${source.title}. ${sizedBalsamico.description}`);
   assert.equal(variant.image,source.image.url);
   assert.equal(variant.url,url);
-  assert.deepEqual(variant.offers,{'@type':'Offer',price:source.price.amount,priceCurrency:'CHF',
+  assert.deepEqual(variant.offers,{'@type':'Offer',seller:{'@type':'Organization','@id':canonicalOrigin+'/#organization',name:'Biottos Lädeli',url:canonicalOrigin+'/'},price:source.price.amount,priceCurrency:'CHF',
    availability:'https://schema.org/'+(source.availableForSale?'InStock':'OutOfStock'),url});
   assert.ok(!('sku' in variant)&&!('gtin' in variant)&&!('mpn' in variant));
  }
@@ -289,3 +289,59 @@ test('both umlaut aliases redirect to the canonical domain and preserve path and
   }
  }finally{app.closeAllConnections();await new Promise(resolve=>app.close(resolve));}
 });
+
+test('the vinegar category is indexable and filters remain distinct',()=>run(async get=>{
+ const dest='/essig-balsamico';
+ const page=await get(dest);
+ assert.equal(page.status,200);
+ assert.equal(meta(page.html,'robots'),undefined);
+ assert.ok(page.html.includes('rel="canonical" href="'+canonicalOrigin+dest+'"'));
+ assert.ok(page.html.includes('data-card="apfelbalsamico"'));
+ assert.ok(!page.html.includes('data-card="birnel"'));
+ assert.ok((await get('/sitemap.xml')).html.includes('<loc>'+canonicalOrigin+dest+'</loc>'));
+ assert.equal(meta((await get('/sortiment?kategorie=Essig%20%26%20Balsamico')).html,'robots'),'noindex');
+},{catalog:async()=>[{...normalizedProduct,handle:'apfelbalsamico',productType:'Essig & Balsamico'},{...normalizedProduct,handle:'birnel',productType:'Spezialitäten'}]}));
+
+test('retired gift baskets redirect to current gifts, without sending obsolete variant IDs',()=>run(async get=>{
+ for(const handle of ['chli-fii','fein-guet','gross-guet']){
+  const old=await get('/produkte/'+handle+'?variant=123&utm_source=brief',{redirect:'manual'});
+  assert.equal(old.status,301);
+  assert.equal(old.headers.get('location'),'/geschenkkoerbe?utm_source=brief');
+ }
+ assert.equal((await get('/produkte/birnen-gemischt')).status,404);
+}));
+
+test('a returning gift is never redirected over a live product',()=>run(async get=>{
+ assert.equal((await get('/produkte/fein-guet',{redirect:'manual'})).status,200);
+},{catalog:async()=>[{...normalizedProduct,handle:'fein-guet'}]}));
+
+test('pickup page and home share a store identity, maps link and public contact details',()=>run(async get=>{
+ const home=data((await get('/')).html).find(s=>s['@type']==='Store');
+ const contact=await get('/kontakt');
+ const store=data(contact.html).find(s=>s['@type']==='Store');
+ assert.deepEqual(store,home);
+ assert.match(store.hasMap,/^https:\/\/www\.google\.com\/maps\/dir\//);
+ assert.match(new URL(store.hasMap).searchParams.get('destination'),/Hauptstrasse 90, 8357 Guntershausen/);
+ assert.ok(contact.html.includes('id="anfahrt"'));
+ assert.ok(contact.html.includes('href="tel:'+store.telephone+'"'));
+ assert.ok(contact.html.includes('Abholbestätigung'));
+ assert.ok(contact.html.includes('href="/genussreise-maischhausen"'));
+}));
+
+test('product pages link to the pickup instructions and the pear profile does not invent an age',()=>run(async get=>{
+ const pear=await get('/produkte/birnen-balsamico');
+ assert.match(pear.html,/Birä Balsamico/);
+ assert.match(pear.html,/href="\/kontakt#anfahrt">kostenlose Abholung bei Aadorf/);
+ assert.match(pear.html,/href="\/produkte\/balsamico-duo"/);
+ assert.doesNotMatch((await get('/essigakademie/geschmacksatlas')).html,/Zwei Jahre Reifezeit/);
+},{catalog:async()=>['birnen-balsamico','balsamico-duo'].map(handle=>({...normalizedProduct,handle}))}));
+
+test('different intents for gift pages and the measured recipe query have distinct answers',()=>run(async get=>{
+ const title=page=>page.html.match(/<title>(.*?)<\/title>/)[1];
+ assert.notEqual(title(await get('/firmengeschenke')),title(await get('/firmengeschenke-thurgau')));
+ const recipe=await get('/blogs/aus-dem-laedeli/nuesslisalat-apfelbalsamico');
+ assert.match(meta(recipe.html,'description'),/50 g/);
+ assert.match(recipe.html,/Für vier Personen nehmen wir 200 g/);
+ const comparison=await get('/blogs/aus-dem-laedeli/apfelessig-oder-apfelbalsamico');
+ assert.match(title(comparison),/Apfelessig statt Balsamico/);
+}));

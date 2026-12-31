@@ -14,7 +14,8 @@ import {academyDiaryPath,academyPage,academyPath,academyRoutes,academySeeds,matc
 import {mergeAcademyContent} from './academy/content.js';
 
 const types={'.woff2':'font/woff2','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.ico':'image/x-icon','.webmanifest':'application/manifest+json'};
-const pageRoutes=new Set(['/','/sortiment','/saisonales','/geschenkkoerbe','/suche','/geschenk-konfigurator','/garten','/kochservice','/kontakt','/firmengeschenke','/ueber-uns','/warenkorb']);
+const retiredGiftHandles=new Set(['chli-fii','fein-guet','gross-guet']);
+const pageRoutes=new Set(['/','/essig-balsamico','/sortiment','/saisonales','/geschenkkoerbe','/suche','/geschenk-konfigurator','/garten','/kochservice','/kontakt','/firmengeschenke','/ueber-uns','/warenkorb']);
 const COOKIE='biottos_cart';
 const emptyCart={totalQuantity:0,lines:{nodes:[],pageInfo:{hasNextPage:false}},cost:{subtotalAmount:{amount:'0',currencyCode:'CHF'},totalAmount:{amount:'0',currencyCode:'CHF'}},checkoutUrl:null};
 export function readCartCookie(header='') { const value=header.split(';').map(s=>s.trim()).find(s=>s.startsWith(COOKIE+'='));if(!value)return null;try{const id=decodeURIComponent(value.slice(COOKIE.length+1));return id.startsWith('gid://shopify/Cart/')&&id.length<1000?id:null;}catch{return null;} }
@@ -218,12 +219,14 @@ export function createApp({store=createStorefront(),readJournal=journalReader(),
     const guide=[
      '# Biottos Lädeli',
      '',
-     'Hofladen in Maischhausen, 8357 Guntershausen, Thurgau, Schweiz. [Über uns]('+base+'/ueber-uns)',
+     'Hofladen der Familie Zehnder in Maischhausen, Gemeinde Aadorf, Thurgau, Schweiz. Abholung an der Hauptstrasse 90, 8357 Guntershausen, nach Bereitstellung Mo–Sa 08:00–21:00 Uhr. Telefon 052 365 36 58. [Über uns]('+base+'/ueber-uns)',
      '',
      '## Produkte und Verwendung',
-     '- [Thurgauer Apfelbalsamico]('+base+'/produkte/apfelbalsamico) aus drei Jahre gereiftem Apfelessig und Apfeldicksaft. Passt zu Salat, Käse und Gemüse.',
+     '- [Sorten vergleichen]('+base+'/essig-balsamico)',
+     '- [Thurgauer Apfelbalsamico]('+base+'/produkte/apfelbalsamico) aus 33 Thurgauer Apfelsorten. Der Apfelessig reift rund drei Jahre. Danach kommt Apfeldicksaft hinzu. Passt zu Salat, Käse und Gemüse.',
      '- [Apfelessig]('+base+'/produkte/apfelessig) aus vergorenem Apfelsaft mit Essigmutter.',
-     '- [Birnen-Balsamico]('+base+'/produkte/birnen-balsamico) aus vergorenem Birnensaft und Birnendicksaft.',
+     '- [Birnenbalsamico]('+base+'/produkte/birnen-balsamico) aus Birnenessig und Birnendicksaft, zu Käse oder Vanilleglace.',
+     '- [Balsamico-Degustation in Maischhausen]('+base+'/genussreise-maischhausen) nach Vereinbarung.',
      '- [Balsamico-Duo]('+base+'/produkte/balsamico-duo) als Geschenk mit Apfel- und Birnen-Balsamico.',
      '- [Birnel]('+base+'/produkte/birnel) ist eingekochter Birnendicksaft.',
      '',
@@ -263,12 +266,15 @@ export function createApp({store=createStorefront(),readJournal=journalReader(),
     }catch(err){
      console.warn('Sitemap: Shopify catalog unavailable; serving last known products or static routes.',err?.message||'Unknown error');
     }
-    const routes=[...new Set(['/','/sortiment','/saisonales','/geschenkkoerbe','/geschenk-konfigurator','/kochservice','/garten','/ueber-uns','/kontakt','/firmengeschenke',BLOG_PATH,...Object.keys(discoveryPages),...articles.map(articleUrl),...academyRoutes(await loadAcademyContent()),...productRoutes])];
+    const routes=[...new Set(['/','/essig-balsamico','/sortiment','/saisonales','/geschenkkoerbe','/geschenk-konfigurator','/kochservice','/garten','/ueber-uns','/kontakt','/firmengeschenke',BLOG_PATH,...Object.keys(discoveryPages),...articles.map(articleUrl),...academyRoutes(await loadAcademyContent()),...productRoutes])];
     const xml=`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${routes.map(route=>`<url><loc>${view.escape(publicOrigin+route)}</loc></url>`).join('')}</urlset>`;
     res.writeHead(200,{'Content-Type':'application/xml; charset=utf-8','Cache-Control':'public, max-age=300'});
     res.end(req.method==='HEAD'?undefined:xml);return;
    }
    // Editorial pages remain available even when the Shopify catalog is offline.
+   if(['/kontakt/','/essig-balsamico/'].includes(pathname)){
+    res.writeHead(301,{Location:pathname.slice(0,-1)+url.search});res.end();return;
+   }
    const editorialPath=pathname.replace(/\/$/,'');
    if(pathname==='/pages/essigakademie'||pathname==='/pages/essigakademie/'){
     res.writeHead(301,{Location:academyPath});res.end();return;
@@ -308,7 +314,7 @@ export function createApp({store=createStorefront(),readJournal=journalReader(),
    if(article){
     let products=[];
     if(req.method==='GET'&&article.purchase?.length){try{products=await store.catalog();}catch{ /* Product links remain usable as a fallback. */ }}
-    const content=view.shell(articlePage(article,view.articlePurchase(article.purchase,products),products),{path:pathname,title:article.title,description:plainText(article.summary),article,origin:publicOrigin});
+    const content=view.shell(articlePage(article,view.articlePurchase(article.purchase,products),products),{path:pathname,title:article.seoTitle||article.title,description:plainText(article.summary),article,origin:publicOrigin});
     res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'});res.end(req.method==='HEAD'?undefined:content);return;
    }
    const productHandle=pathname.match(/^\/(?:produkte|products)\/([^/]+)\/?$/)?.[1];
@@ -317,14 +323,14 @@ export function createApp({store=createStorefront(),readJournal=journalReader(),
     res.writeHead(404,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'});
     res.end(req.method==='HEAD'?undefined:view.shell('<section class="container page-content service-error"><h1>Diese Seite wurde nicht gefunden.</h1><p>Entdecke unsere aktuellen Produkte im Sortiment.</p><a class="button" href="/sortiment">Zum Sortiment</a></section>',{path:pathname,title:'Seite nicht gefunden',origin:publicOrigin,status:404}));return;
    }
-   const shop=await store.shop();let content,title,description,product,status=200;
+   const shop=pathname==='/kontakt'?await store.shop().catch(()=>null):await store.shop();let content,title,description,product,status=200;
    // Descriptions reflect existing page copy; they never change visible content.
    const descriptions={
     '/':'Apfelbalsamico aus 33 Thurgauer Apfelsorten. Entdecke die Spezialität von Biottos Lädeli aus Maischhausen und unsere Geschenkkörbe aus dem Thurgau.',
     '/sortiment':'Entdecke das Sortiment von Biottos Lädeli: Säfte, Essig und Balsamico, Spezialitäten, Dörrfrüchte, Backwaren und Geschenkharassen.',
     '/saisonales':'Entdecke die saisonale Auswahl von Biottos Lädeli. Hier findest du die aktuell als saisonal gekennzeichneten Produkte aus unserem Sortiment.',
     '/geschenkkoerbe':'Thurgauer Geschenkkörbe und regionale Geschenksets entdecken. Mit Apfelbalsamico, Birnenweggen und weiteren Spezialitäten aus Biottos Lädeli.',
-    '/kontakt':'Fragen zu Geschenkharassen, Firmengeschenken oder Abholung in Guntershausen? Kontaktiere Biottos Lädeli per E-Mail für deine individuelle Anfrage.',
+    '/kontakt':'Abholung nach Bestätigung an der Hauptstrasse 90, 8357 Guntershausen bei Aadorf. Mo–Sa 08–21 Uhr. Route planen oder Biottos Lädeli anrufen unter 052 365 36 58.',
     '/ueber-uns':'Lerne Biottos Lädeli kennen: Spezialitäten aus dem Thurgau, Säfte, Essig, Balsamico und Geschenkharassen. Entdecke unser Sortiment.',
     '/suche':'Durchsuche das Sortiment von Biottos Lädeli nach Produkten und Kategorien.',
     '/warenkorb':'Deine ausgewählten Produkte bei Biottos Lädeli prüfen und zur Bestellung weitergehen.'
@@ -336,16 +342,21 @@ export function createApp({store=createStorefront(),readJournal=journalReader(),
    else if(pathname==='/geschenk-konfigurator'){content=view.giftConfigurator(await store.catalog());title='Geschenk zusammenstellen';description='Wähle Thurgauer Spezialitäten und stelle dein persönliches Geschenk zusammen.';}
    else if(pathname==='/garten'){content=view.gardenService();title='Garten & Obstbäume mit Otto';description='Otto, gelernter Baumschulist mit 40 Jahren Erfahrung: Obstbaumschnitt, Sortenberatung und Veredelung. Direkt anrufen: 079 935 00 64.';}
    else if(pathname==='/kochservice'){content=view.cookingService();title='Kochen mit Lucia im Thurgau';description='Kochservice bei dir zu Hause für private Anlässe, Geburtstage und Familienfeiern bis 20 Personen im Kanton Thurgau.';}
+   else if(pathname==='/essig-balsamico'){
+    title='Essig und Balsamico aus dem Thurgau kaufen';
+    description='Apfelessig, Apfelbalsamico oder Birnenbalsamico? Vergleiche die drei Sorten aus Maischhausen. Versand in der Schweiz oder Abholung bei Aadorf.';
+    content=view.listing(await store.catalog(),{category:'Essig & Balsamico',vinegar:true});
+   }
    else if(['/sortiment','/saisonales','/geschenkkoerbe','/suche'].includes(pathname)){
     const q=(url.searchParams.get('q')||'').slice(0,200);const category=(url.searchParams.get('kategorie')||'').slice(0,100);
     const seasonal=pathname==='/saisonales';content=view.listing(await store.catalog(),{q,category,gifts:pathname==='/geschenkkoerbe',search:pathname==='/suche',seasonal});title=seasonal?'Saisonales':pathname==='/geschenkkoerbe'?'Thurgauer Geschenkkörbe & Geschenksets':pathname==='/suche'?'Produkte suchen':'Sortiment';
    }else if(productHandle){
-    let handle;try{handle=decodeURIComponent(productHandle);}catch{throw new StorefrontError('Ungültige Adresse.',400);}product=(await store.catalog()).find(p=>p.handle===handle);
+    let handle;try{handle=decodeURIComponent(productHandle);}catch{throw new StorefrontError('Ungültige Adresse.',400);}const products=await store.catalog();product=products.find(p=>p.handle===handle);
     if(product){
      if(pathname.startsWith('/products/')||pathname.endsWith('/')){res.writeHead(301,{Location:view.productUrl(product)+url.search});res.end();return;}
      const variant=url.searchParams.get('variant');
      const selected=/^\d{1,20}$/.test(variant||'')?product.variants.find(item=>item.id==='gid://shopify/ProductVariant/'+variant):undefined;
-     content=view.productPage(product,selected);
+     content=view.productPage(product,selected,products);
      title=product.title;
      description=(product.description.trim()||product.title).replace(/\s+/g,' ').slice(0,160);
      if(product.handle==='apfelbalsamico'){
@@ -357,9 +368,13 @@ export function createApp({store=createStorefront(),readJournal=journalReader(),
      }
      title=product.seo?.title?.trim()||title;
      description=product.seo?.description?.trim()||description;
+    }else if(retiredGiftHandles.has(handle)){
+     // These gift baskets are archived. Never carry an obsolete variant into a new purchase.
+     const tags=new URLSearchParams([...url.searchParams].filter(([key])=>/^utm_[a-z_]+$/i.test(key)));
+     res.writeHead(301,{Location:'/geschenkkoerbe'+(tags.size?'?'+tags:'')});res.end();return;
     }
    }else if(pathname==='/firmengeschenke'){content=view.corporateGifts();title='Firmengeschenke aus dem Thurgau';description='Regionale Geschenkharassen und Spezialitäten für Mitarbeitende und Kunden. Individuelle Firmengeschenke bei Biottos Lädeli in Guntershausen anfragen.';}
-   else if(pathname==='/kontakt'){content=view.contact();title='Kontakt & individuelle Geschenke';}
+   else if(pathname==='/kontakt'){content=view.contact();title='Kontakt & Abholung bei Aadorf im Thurgau';}
    else if(pathname==='/ueber-uns'){content=view.about();title='Über Biottos Lädeli';}
    else if(pathname==='/warenkorb'){content=view.cartPage();title='Warenkorb';}
    else if(pathname.startsWith('/rechtliches/')){const result=view.legal(shop,pathname.split('/').pop());if(result){content=result.content;title=result.title;description=`${result.title} – Informationen von Biottos Lädeli.`;}}
