@@ -440,7 +440,8 @@ export function listing(products,{q='',category='',gifts=false,search=false,seas
   const first=filtered.findIndex(p=>p.handle==='apfelbalsamico');
   if(first>0)filtered.unshift(filtered.splice(first,1)[0]);
  }
- const shop=!gifts&&!search&&!seasonal;
+ // The two-column shop toolbar needs filters and tabs. A category intro uses the full width.
+ const shop=!gifts&&!search&&!seasonal&&!vinegar;
  const heading=vinegar?'Essig und Balsamico aus dem Thurgau':search?'Produkte suchen':gifts?'Geschenkkörbe und Duos aus dem Thurgau':seasonal?'Saisonales':'Shop';
  const tabs=!gifts&&!search?`<nav class="catalog-tabs" aria-label="Sortiment"><a href="/sortiment" ${seasonal?'':'aria-current="page"'}>Alle Produkte</a><a href="/saisonales" ${seasonal?'aria-current="page"':''}>Saisonales</a></nav>`:'';
  const filters=`<form class="catalog-filter" action="${search?'/suche':gifts?'/geschenkkoerbe':seasonal?'/saisonales':'/sortiment'}" method="get"><div><label for="CatalogSearch">Produkt suchen</label><input id="CatalogSearch" type="search" name="q" value="${escape(q)}" placeholder="Zum Beispiel Süssmost"></div>${!gifts?`<div><label for="Category">Kategorie</label><select id="Category" name="kategorie"><option value="">Alle Produkte</option>${categories.map(c=>`<option ${c===category?'selected':''} value="${escape(c)}">${escape(c)}</option>`).join('')}</select></div>`:''}<button class="button" type="submit">${icon('search')}Suchen</button>${q||category?`<a href="${gifts?'/geschenkkoerbe':seasonal?'/saisonales':'/sortiment'}">Alle anzeigen</a>`:''}</form>`;

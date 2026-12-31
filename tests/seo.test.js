@@ -298,6 +298,8 @@ test('the vinegar category is indexable and filters remain distinct',()=>run(asy
  assert.ok(page.html.includes('rel="canonical" href="'+canonicalOrigin+dest+'"'));
  assert.ok(page.html.includes('data-card="apfelbalsamico"'));
  assert.ok(!page.html.includes('data-card="birnel"'));
+ assert.doesNotMatch(page.html,/class="container page-content shop-catalog"/);
+ assert.match((await get('/sortiment')).html,/class="container page-content shop-catalog"/);
  assert.ok((await get('/sitemap.xml')).html.includes('<loc>'+canonicalOrigin+dest+'</loc>'));
  assert.equal(meta((await get('/sortiment?kategorie=Essig%20%26%20Balsamico')).html,'robots'),'noindex');
 },{catalog:async()=>[{...normalizedProduct,handle:'apfelbalsamico',productType:'Essig & Balsamico'},{...normalizedProduct,handle:'birnel',productType:'Spezialitäten'}]}));
