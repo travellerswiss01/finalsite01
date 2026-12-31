@@ -411,7 +411,10 @@ document.addEventListener('click',async e=>{
    if(!await flushQuantities())return;
    const checkoutUrl=fallbackCart.active?(await fallbackCart.read()).cart.checkoutUrl:(await api('/api/cart/checkout',{})).checkoutUrl;
    if(!checkoutUrl)throw new Error('Bitte prüfe die verfügbaren Varianten in deinem Warenkorb.');
-   location.assign(checkoutUrl);
+   const target=new URL(checkoutUrl,location.origin);
+   const language=document.documentElement.dataset.shopLanguage;
+   if(['fr','it','en','de'].includes(language))target.searchParams.set('locale',language);
+   location.assign(target.href);
   }catch(err){await syncCart().catch(()=>{});error(err.message);}
   finally{setBusy(false);}
  }
