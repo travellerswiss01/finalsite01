@@ -197,7 +197,7 @@ test('an inaccurately sized fallback photo keeps the existing product offers',()
  assert.equal(schema.offers.length,3);
 });
 
-test('homepage local business schema includes verified address, phone and opening hours',()=>{
+test('homepage local business schema distinguishes the verified pickup window from personal service hours',()=>{
  const schemas=data(shell('',{origin:canonicalOrigin}));
  assert.deepEqual(schemas.map(s=>s['@type']),['Store','Organization','WebSite']);
  const [store,organization,website]=schemas;
@@ -206,9 +206,14 @@ test('homepage local business schema includes verified address, phone and openin
  assert.equal(store.name,'Biottos Lädeli');assert.equal(store.telephone,'+41523653658');
  assert.equal(store.address.streetAddress,'Hauptstrasse 90');assert.equal(store.address.postalCode,'8357');
  assert.equal(store.address.addressLocality,'Guntershausen');assert.equal(store.address.addressCountry,'CH');
- assert.equal(store.openingHoursSpecification[0].opens,'08:00');
- assert.equal(store.openingHoursSpecification[0].closes,'21:00');
- assert.deepEqual(store.openingHoursSpecification[0].dayOfWeek,['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']);
+ const pickup=store.makesOffer.itemOffered;
+ assert.equal(store.openingHoursSpecification,undefined);
+ assert.equal(pickup['@type'],'Service');
+ assert.equal(pickup.name,'Abholung nach Bestätigung');
+ assert.equal(pickup.provider['@id'],store['@id']);
+ assert.equal(pickup.hoursAvailable[0].opens,'08:00');
+ assert.equal(pickup.hoursAvailable[0].closes,'21:00');
+ assert.deepEqual(pickup.hoursAvailable[0].dayOfWeek,['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']);
  assert.equal(organization.email,'biottoslaedeli@gmail.com');
  assert.equal(organization.telephone,'+41523653658');
  assert.deepEqual(data(shell('',{origin:canonicalOrigin,status:503})),[]);
@@ -346,4 +351,14 @@ test('different intents for gift pages and the measured recipe query have distin
  assert.match(recipe.html,/Für vier Personen nehmen wir 200 g/);
  const comparison=await get('/blogs/aus-dem-laedeli/apfelessig-oder-apfelbalsamico');
  assert.match(title(comparison),/Apfelessig statt Balsamico/);
+}));
+
+test('pickup hours are attached to the pickup service and the shop explains when to call',()=>run(async get=>{
+ const contact=await get('/kontakt');
+ const store=data(contact.html).find(s=>s['@type']==='Store');
+ assert.equal(store.openingHoursSpecification,undefined);
+ assert.equal(store.makesOffer.itemOffered['@id'],canonicalOrigin+'/kontakt#abholung');
+ assert.match(contact.html,/<p id="abholung">Bestell online/);
+ assert.match(contact.html,/persönliche Beratung im Lädeli/);
+ assert.match(contact.html,/Ruf vor deinem Besuch kurz an/);
 }));

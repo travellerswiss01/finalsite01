@@ -241,7 +241,14 @@ export function shell(content,{path='/',title='Geschenke aus dem Thurgau',descri
  const alternateLinks=Object.entries(alternates||{}).map(([code,route])=>'<link rel="alternate" hreflang="'+escape(code)+'" href="'+escape(origin+route)+'">').join('');
  const structuredData=[];
  if(status===200){
-  if(path==='/'||path==='/kontakt')structuredData.push({'@context':'https://schema.org','@type':'Store','@id':origin+'/#store',name:BRAND,url:origin+'/',email:EMAIL,telephone:PHONE,hasMap:routeToShop,image:origin+'/assets/presse-josef-zwei-flaschen.jpg',mainEntityOfPage:origin+'/kontakt',parentOrganization:{'@id':origin+'/#organization'},description:'Lädeli in Maischhausen (Gemeinde Aadorf, Thurgau) mit regionalen Spezialitäten, Geschenkkörben und Abholung von Onlinebestellungen.',address:{'@type':'PostalAddress',streetAddress:'Hauptstrasse 90',postalCode:'8357',addressLocality:'Guntershausen',addressRegion:'Thurgau',addressCountry:'CH'},openingHoursSpecification:[{'@type':'OpeningHoursSpecification',name:'Abholung nach Bestätigung',dayOfWeek:['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],opens:'08:00',closes:'21:00'}]});
+  if(path==='/'||path==='/kontakt')structuredData.push({'@context':'https://schema.org','@type':'Store','@id':origin+'/#store',name:BRAND,url:origin+'/',email:EMAIL,telephone:PHONE,hasMap:routeToShop,image:origin+'/assets/presse-josef-zwei-flaschen.jpg',mainEntityOfPage:origin+'/kontakt',parentOrganization:{'@id':origin+'/#organization'},description:'Lädeli in Maischhausen (Gemeinde Aadorf, Thurgau) mit regionalen Spezialitäten, Geschenkkörben und Abholung von Onlinebestellungen.',address:{'@type':'PostalAddress',streetAddress:'Hauptstrasse 90',postalCode:'8357',addressLocality:'Guntershausen',addressRegion:'Thurgau',addressCountry:'CH'},makesOffer:{
+   '@type':'Offer',
+   itemOffered:{
+    '@type':'Service','@id':origin+'/kontakt#abholung',name:'Abholung nach Bestätigung',url:origin+'/kontakt#anfahrt',
+    provider:{'@id':origin+'/#store'},
+    hoursAvailable:[{'@type':'OpeningHoursSpecification',dayOfWeek:['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],opens:'08:00',closes:'21:00'}]
+   }
+  }});
   if(path==='/')structuredData.push({'@context':'https://schema.org','@type':'Organization','@id':origin+'/#organization',name:BRAND,brand:{'@type':'Brand','@id':origin+'/#brand',name:BRAND},url:origin+'/',email:EMAIL,telephone:PHONE,logo:origin+'/assets/biottos-apfel-512.png',sameAs:['https://www.instagram.com/biottoslaedeli.ch/','https://www.youtube.com/@biottosladeli']},{'@context':'https://schema.org','@type':'WebSite','@id':origin+'/#website',publisher:{'@id':origin+'/#organization',name:BRAND},name:BRAND,alternateName:'biottoslaedeli.ch',url:origin+'/',inLanguage:['de-CH','en']});
   if(path==='/kontakt')structuredData.push({'@context':'https://schema.org','@type':'FAQPage','@id':canonical+'#fragen',about:{'@id':origin+'/#store'},mainEntity:pickupFaq.map(({question,answer})=>({'@type':'Question',name:question,acceptedAnswer:{'@type':'Answer',text:answer}}))});
   if(article)structuredData.push({'@context':'https://schema.org','@type':'BlogPosting',headline:article.title,datePublished:article.publishedAt,author:{'@type':'Organization','@id':origin+'/#organization',name:BRAND},publisher:{'@type':'Organization','@id':origin+'/#organization',name:BRAND},mainEntityOfPage:canonical,image:article.image?.url});
@@ -500,7 +507,8 @@ export function contact(){
  <section id="anfahrt" aria-labelledby="AnfahrtTitel">
   <h2 id="AnfahrtTitel">Biottos Lädeli in Maischhausen</h2>
   <p>Hauptstrasse 90, 8357 Guntershausen · Gemeinde Aadorf, Thurgau</p>
-  <p>Bestell online und warte auf unsere Abholbestätigung. Danach kannst du deine Bestellung von Montag bis Samstag zwischen 08:00 und 21:00 Uhr kostenlos abholen. Am Sonntag ist geschlossen.</p>
+  <p id="abholung">Bestell online und warte auf unsere Abholbestätigung. Danach kannst du deine Bestellung von Montag bis Samstag zwischen 08:00 und 21:00 Uhr kostenlos abholen. Am Sonntag ist geschlossen.</p>
+  <p>Für eine persönliche Beratung im Lädeli sind wir zu festen Zeiten da. Ruf vor deinem Besuch kurz an, damit du jemanden antriffst.</p>
   <p><a class="journal-read" href="${escape(routeToShop)}">Route in Google Maps planen</a> · <a href="tel:${PHONE}">${PHONE_DISPLAY}</a></p>
   <p><a href="/genussreise-maischhausen">Hofbesuch mit Balsamico-Degustation</a> nach Vereinbarung</p>
  </section>
